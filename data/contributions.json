@@ -1,43 +1,8 @@
 {
   "login": "lucazolvr",
   "source": "https://github.com/users/lucazolvr/contributions",
-  "updatedAt": "2026-11-28T17:40:18.515167+00:00",
+  "updatedAt": "2026-11-29T18:00:00.379021+00:00",
   "days": [
-    {
-      "date": "2025-11-23",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-24",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-25",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-26",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-27",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-28",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-29",
-      "count": 0,
-      "level": 0
-    },
     {
       "date": "2025-11-30",
       "count": 0,
@@ -1855,9 +1820,14 @@
     },
     {
       "date": "2026-11-28",
-      "count": 3,
-      "level": 1
+      "count": 21,
+      "level": 2
+    },
+    {
+      "date": "2026-11-29",
+      "count": 39,
+      "level": 4
     }
   ],
-  "total": 1526
+  "total": 1583
 }
