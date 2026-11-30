@@ -1,7 +1,7 @@
 {
   "source": "https://github.com/users/lucazolvr/contributions",
-  "total": 1583,
-  "dayCount": 365,
+  "total": 1645,
+  "dayCount": 366,
   "days": [
     {
       "date": "2025-11-30",
@@ -1198,7 +1198,7 @@
     {
       "date": "2026-04-28",
       "count": 15,
-      "level": 2,
+      "level": 1,
       "column": 49,
       "lane": 2,
       "distance": 1153.212
@@ -1206,7 +1206,7 @@
     {
       "date": "2026-04-29",
       "count": 27,
-      "level": 3,
+      "level": 2,
       "column": 50,
       "lane": 0,
       "distance": 1176.726
@@ -1222,7 +1222,7 @@
     {
       "date": "2026-05-01",
       "count": 30,
-      "level": 3,
+      "level": 2,
       "column": 50,
       "lane": 2,
       "distance": 1176.726
@@ -1230,7 +1230,7 @@
     {
       "date": "2026-05-02",
       "count": 14,
-      "level": 2,
+      "level": 1,
       "column": 51,
       "lane": 0,
       "distance": 1200.241
@@ -1254,7 +1254,7 @@
     {
       "date": "2026-05-05",
       "count": 13,
-      "level": 2,
+      "level": 1,
       "column": 52,
       "lane": 0,
       "distance": 1223.756
@@ -1286,7 +1286,7 @@
     {
       "date": "2026-05-09",
       "count": 14,
-      "level": 2,
+      "level": 1,
       "column": 53,
       "lane": 1,
       "distance": 1247.27
@@ -1294,7 +1294,7 @@
     {
       "date": "2026-05-10",
       "count": 23,
-      "level": 3,
+      "level": 2,
       "column": 53,
       "lane": 2,
       "distance": 1247.27
@@ -1302,7 +1302,7 @@
     {
       "date": "2026-05-11",
       "count": 13,
-      "level": 2,
+      "level": 1,
       "column": 54,
       "lane": 0,
       "distance": 1270.785
@@ -1310,7 +1310,7 @@
     {
       "date": "2026-05-12",
       "count": 24,
-      "level": 3,
+      "level": 2,
       "column": 54,
       "lane": 1,
       "distance": 1270.785
@@ -1422,7 +1422,7 @@
     {
       "date": "2026-05-26",
       "count": 28,
-      "level": 3,
+      "level": 2,
       "column": 59,
       "lane": 0,
       "distance": 1388.357
@@ -1478,7 +1478,7 @@
     {
       "date": "2026-06-02",
       "count": 23,
-      "level": 3,
+      "level": 2,
       "column": 61,
       "lane": 1,
       "distance": 1435.386
@@ -1622,7 +1622,7 @@
     {
       "date": "2026-06-20",
       "count": 30,
-      "level": 3,
+      "level": 2,
       "column": 67,
       "lane": 1,
       "distance": 1576.473
@@ -1862,7 +1862,7 @@
     {
       "date": "2026-07-20",
       "count": 24,
-      "level": 3,
+      "level": 2,
       "column": 77,
       "lane": 1,
       "distance": 1811.619
@@ -2270,7 +2270,7 @@
     {
       "date": "2026-09-09",
       "count": 27,
-      "level": 3,
+      "level": 2,
       "column": 94,
       "lane": 1,
       "distance": 2211.366
@@ -2278,7 +2278,7 @@
     {
       "date": "2026-09-10",
       "count": 16,
-      "level": 2,
+      "level": 1,
       "column": 94,
       "lane": 2,
       "distance": 2211.366
@@ -2382,7 +2382,7 @@
     {
       "date": "2026-09-23",
       "count": 26,
-      "level": 3,
+      "level": 2,
       "column": 99,
       "lane": 0,
       "distance": 2328.938
@@ -2518,7 +2518,7 @@
     {
       "date": "2026-10-10",
       "count": 12,
-      "level": 2,
+      "level": 1,
       "column": 104,
       "lane": 2,
       "distance": 2446.511
@@ -2526,7 +2526,7 @@
     {
       "date": "2026-10-11",
       "count": 14,
-      "level": 2,
+      "level": 1,
       "column": 105,
       "lane": 0,
       "distance": 2470.026
@@ -2598,7 +2598,7 @@
     {
       "date": "2026-10-20",
       "count": 14,
-      "level": 2,
+      "level": 1,
       "column": 108,
       "lane": 0,
       "distance": 2540.569
@@ -2614,7 +2614,7 @@
     {
       "date": "2026-10-22",
       "count": 14,
-      "level": 2,
+      "level": 1,
       "column": 108,
       "lane": 2,
       "distance": 2540.569
@@ -2662,7 +2662,7 @@
     {
       "date": "2026-10-28",
       "count": 24,
-      "level": 3,
+      "level": 2,
       "column": 110,
       "lane": 2,
       "distance": 2587.598
@@ -2670,7 +2670,7 @@
     {
       "date": "2026-10-29",
       "count": 13,
-      "level": 2,
+      "level": 1,
       "column": 111,
       "lane": 0,
       "distance": 2611.113
@@ -2734,7 +2734,7 @@
     {
       "date": "2026-11-06",
       "count": 37,
-      "level": 4,
+      "level": 3,
       "column": 113,
       "lane": 2,
       "distance": 2658.142
@@ -2742,7 +2742,7 @@
     {
       "date": "2026-11-07",
       "count": 44,
-      "level": 4,
+      "level": 3,
       "column": 114,
       "lane": 0,
       "distance": 2681.656
@@ -2758,7 +2758,7 @@
     {
       "date": "2026-11-09",
       "count": 28,
-      "level": 3,
+      "level": 2,
       "column": 114,
       "lane": 2,
       "distance": 2681.656
@@ -2774,7 +2774,7 @@
     {
       "date": "2026-11-11",
       "count": 44,
-      "level": 4,
+      "level": 3,
       "column": 115,
       "lane": 1,
       "distance": 2705.171
@@ -2830,7 +2830,7 @@
     {
       "date": "2026-11-18",
       "count": 15,
-      "level": 2,
+      "level": 1,
       "column": 117,
       "lane": 2,
       "distance": 2752.2
@@ -2862,7 +2862,7 @@
     {
       "date": "2026-11-22",
       "count": 29,
-      "level": 3,
+      "level": 2,
       "column": 119,
       "lane": 0,
       "distance": 2799.229
@@ -2870,7 +2870,7 @@
     {
       "date": "2026-11-23",
       "count": 31,
-      "level": 3,
+      "level": 2,
       "column": 119,
       "lane": 1,
       "distance": 2799.229
@@ -2878,7 +2878,7 @@
     {
       "date": "2026-11-24",
       "count": 12,
-      "level": 2,
+      "level": 1,
       "column": 119,
       "lane": 2,
       "distance": 2799.229
@@ -2917,10 +2917,18 @@
     },
     {
       "date": "2026-11-29",
-      "count": 39,
+      "count": 67,
       "level": 4,
       "column": 121,
       "lane": 1,
+      "distance": 2846.258
+    },
+    {
+      "date": "2026-11-30",
+      "count": 34,
+      "level": 3,
+      "column": 121,
+      "lane": 2,
       "distance": 2846.258
     }
   ]
