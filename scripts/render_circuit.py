@@ -21,9 +21,12 @@ from urllib.request import Request, urlopen
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
+from race_timing import Lap, LIGHTS, sample
+import race_fx as fx
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "https://github.com/users/lucazolvr/contributions"
-W, H, FPS, FRAMES = 1000, 760, 20, 480
+W, H, FPS, FRAMES = 1000, 836, 20, 480
 COLORS = ("#28292e", "#168889", "#9778e9", "#ff69af", "#d4ff45")
 BG, TEXT, MUTED, ACCENT = "#101012", "#f6f6f6", "#c2c2c8", "#d4ff45"
 
@@ -232,47 +235,78 @@ def walls():
     return [(1,0,LENGTH),(-1,73,440),(-1,516,LENGTH-6)]
 
 
+def fmt(value):
+    return date.fromisoformat(value).strftime('%d/%m/%Y')
+
+
+def summary(data):
+    days = data["days"]
+    streak = longest = 0
+    for day in days:
+        streak = streak+1 if day['count'] else 0
+        longest = max(longest,streak)
+    # A tie goes to the latest date. The average includes every calendar day.
+    best = max(days, key=lambda d: (d["count"],d["date"]))
+    return dict(total=f'{data["total"]:,}'.replace(',', '.'),
+                active=sum(day['count']>0 for day in days),
+                season=days[-1]['date'][:4],
+                best=f'{best["count"]} em {fmt(best["date"])}' if best["count"] else 'Sem atividade',
+                pace=f'{data["total"]/len(days):.2f}'.replace('.',',')+' contrib./dia',
+                streak=f'{longest} dias seguidos' if longest != 1 else '1 dia')
+
+
 def draw_board(data):
     if __package__:
-        from .paddock import Canvas, scene
+        from .paddock import Canvas, scene, gantry, billboard
     else:
-        from paddock import Canvas, scene
+        from paddock import Canvas, scene, gantry, billboard
 
     c = Canvas(W,H,BG)
     scene(c, lambda d, offset: pose(d,offset)[:2])
+    billboard(c, 105, 206, -.52, ('React', 'TS'), font)
+    billboard(c, 797, 165, .31, ('LO', 'Node.js'), font)
     mapping = draw_course(c, data)
+    gantry(c, pose(START, 48)[:2], pose(START, -50)[:2], font, fx.SIGN)
     board = c.finish()
     draw = ImageDraw.Draw(board)
     draw.text((38, 22), "Circuito de Commits", font=font(31, True), fill=TEXT)
     draw.text((39, 68), "Cada bloco representa um dia.", font=font(18), fill=MUTED)
-    active_days = sum(day['count'] > 0 for day in data['days'])
-    streak = longest = 0
-    for day in data['days']:
-        streak = streak+1 if day['count'] else 0
-        longest = max(longest,streak)
-    stats = [(466, f'{data["total"]:,}'.replace(',', '.'), "contribuições", ACCENT),
-             (656, str(active_days), "dias ativos", TEXT),
-             (814, f'{longest} dias', "maior sequência", TEXT)]
-    for x, value, label, color in stats:
+    days = data["days"]
+    stats = summary(data)
+    for x, value, label, color in [(466, stats['total'], "contribuições", ACCENT),
+                                   (664, str(stats['active']), "dias ativos", TEXT),
+                                   (840, stats['season'], "temporada", TEXT)]:
         draw.line((x-27,31,x-27,87), fill='#393a3f')
         draw.text((x,22), value, font=font(33,True),fill=color)
         draw.text((x,68), label, font=font(17),fill=MUTED)
-    draw.text((38, 699), "MENOS", font=font(14, True), fill=MUTED)
-    for index, color in enumerate(COLORS):
-        draw.rounded_rectangle((111+index*26,698,130+index*26,717),radius=3,fill=color)
-    draw.text((250, 699), "MAIS", font=font(14, True), fill=MUTED)
-    def fmt(value):
-        return date.fromisoformat(value).strftime('%d/%m/%Y')
-    days = data["days"]
+    # Three timing splits. The title uses racing vocabulary and the value gives its unit.
+    draw.line((38,688,W-38,688), fill='#343438')
+    for x, label, value in [(38, 'FASTEST LAP', stats['best']),
+                            (392, 'RACE PACE', stats['pace']),
+                            (709, 'BEST STINT', stats['streak'])]:
+        draw.polygon([(x,726),(x+5,726),(x+13,710),(x+8,710)],fill=ACCENT)
+        draw.text((x+22,707),label,font=font(15,True),fill=MUTED)
+        draw.text((x,732),value,font=font(21,True),fill=TEXT)
+    draw.line((38,776,W-38,776), fill='#343438')
+    draw.text((38,795), "MENOS", font=font(14, True), fill=MUTED)
+    for index,color in enumerate(COLORS):
+        draw.rounded_rectangle((111+index*26,794,130+index*26,813),radius=3,fill=color)
+    draw.text((250,795), "MAIS", font=font(14, True), fill=MUTED)
     period = f'{len(days)} dias  ·  {fmt(days[0]["date"])} — {fmt(days[-1]["date"])}'
-    draw.text((W-38,697),period,font=font(17),fill=MUTED,anchor='ra')
-    draw.text((38, 731), f'github.com/lucazolvr · Atualizado em {fmt(data["updatedAt"][:10])}',
-              font=font(14),fill=MUTED)
+    draw.text((W-38,793),period,font=font(17),fill=MUTED,anchor='ra')
     return board, mapping
 
 
+def car_heading(distance):
+    """Use the axle chord to avoid jitter from tiny tangent changes in a bend."""
+    back = pose(distance - 16)
+    front = pose(distance + 16)
+    return math.atan2(front[1] - back[1], front[0] - back[0])
+
+
+LAP = Lap(LENGTH, lambda d: car_heading(START+d))
 CAR_SCALE = 4
-TRAIL = 202.0
+TRAIL = 162.0
 TILE_INK = ("#ff57a7", "#ac7bff", "#38e2fa", "#ffb438", "#caff43", "#688dff")
 SPARK_INK = ("#fffca8", "#ffb838", "#ff489e", "#ff7de8", "#bf89ff", "#72efff")
 
@@ -296,7 +330,7 @@ def tile_lights(day_count):
         if cells:
             # Light up as the rear axle crosses, then cool over several columns.
             lights.append(((column_start(column, step) + step/2 + 29 - START) % LENGTH, cells))
-    return lights
+    return [(LAP.time(d),cells) for d,cells in lights]
 
 
 @lru_cache(maxsize=1)
@@ -307,7 +341,7 @@ def particles():
     # The rear wing is closer to the centre in front and rear views.
     for index in range(-4, 21):
         fraction = max(0, index / 21)
-        lag = 42 + (146 * fraction if index >= 0 else 6 * index)
+        lag = 42 + (120 * fraction if index >= 0 else 6 * index)
         spread = 3.0 + fraction * 7
         dots = []
         for _ in range(9 if index < 10 else 5):
@@ -387,18 +421,20 @@ def reflection_markup(x, y, duration):
     lights = ''.join(f'<circle cx="{shift}" cy="0" r="{LIGHT_RADIUS}" fill="url(#bounce-{i})"/>'
                      for i,(shift, _) in enumerate(REFLECTIONS))
     return (f'<g mask="url(#rails)"><g transform="translate({x:.2f} {y-4:.2f})">'
-            f'<g opacity="0"><set attributeName="opacity" to="1" begin="0s" dur="indefinite"/>'
-            f'<animateMotion rotate="auto" calcMode="paced" dur="{duration:g}s" repeatCount="indefinite">'
-            f'<mpath xlink:href="#lap"/></animateMotion>{lights}</g></g></g>')
+            f'<g opacity="0"><animate attributeName="opacity" values="0;1" '
+            f'begin="{LAP.origin(duration):.7f}s" dur=".12s" fill="freeze"/>'
+            f'{LAP.motion(duration)}{lights}</g></g></g>')
 
 
-def draw_wake(frame, mapping, distance):
-    reflect(frame, distance)
+def draw_wake(frame, mapping, t, since):
+    distance = LAP.distance(t)
+    if since >= .005:
+        reflect(frame, distance)
     light = Image.new("RGBA", frame.size)
     draw = ImageDraw.Draw(light)
     for start, cells in tile_lights(len(mapping)):
-        age = (distance - start) % LENGTH
-        if age >= TRAIL:
+        age = ((t-start) % 1)*LENGTH
+        if age >= TRAIL or since < start:
             continue
         strength = min(age / 12, (TRAIL - age) / (TRAIL - 12))
         for vertices, color in cells:
@@ -407,28 +443,27 @@ def draw_wake(frame, mapping, distance):
     frame.alpha_composite(light)
     light.paste((0, 0, 0, 0), (0, 0, W, H))
     for i, (lag, opacity, dots) in enumerate(particles()):
-        x, y, angle = pose(distance + START - lag)
+        delay = lag/LENGTH
+        if since < delay:
+            continue
+        x, y, angle = pose(START + LAP.distance(t-delay))
         y -= exhaust_height(lag)
         c, s = math.cos(angle), math.sin(angle)
-        phase = (distance / LENGTH * 40 + i * .37) % 1
+        phase = (t * 40 + i * .37) % 1
         pulse = min(1, phase * 6, (1 - phase) * 4)
         drift = 6 - 20 * phase
         for dx, dy, r, color in dots:
             u, v = x + (dx+drift)*c - dy*s, y + (dx+drift)*s + dy*c
             draw.ellipse((u-r, v-r, u+r, v+r), fill=color + f'{round(255 * opacity * pulse):02x}')
     # Only blur the short wake. The rest of the board stays perfectly still.
-    x0, y0, x1, y1 = light.getbbox()
+    extent = light.getbbox()
+    if not extent:
+        return
+    x0, y0, x1, y1 = extent
     bounds = (x0-6, y0-6, x1+6, y1+6)
     glow = light.crop(bounds).filter(ImageFilter.GaussianBlur(2))
     frame.alpha_composite(glow, bounds[:2])
     frame.alpha_composite(light)
-
-
-def car_heading(distance):
-    """Use the axle chord to avoid jitter from tiny tangent changes in a bend."""
-    back = pose(distance - 16)
-    front = pose(distance + 16)
-    return math.atan2(front[1] - back[1], front[0] - back[0])
 
 
 def turntable_keys(samples):
@@ -437,7 +472,7 @@ def turntable_keys(samples):
 
     times, offsets = [], []
     for k in range(samples + 1):
-        direction = view_for(car_heading(START + LENGTH*k/samples))
+        direction = view_for(car_heading(START + LAP.distance(k/samples)))
         x, y = cell(direction)
         offset = f'{-x} {-y}'
         if not offsets or offset != offsets[-1] or k == samples:
@@ -446,17 +481,36 @@ def turntable_keys(samples):
     return ';'.join(times), ';'.join(offsets)
 
 
-def draw_frame(board, car, mapping, progress, *, wake=True):
-    from monoposto import ORIGIN, view_for
+def draw_car(frame, car, distance, heat):
+    from monoposto import ORIGIN, rotors, view_for
 
+    x, y, _ = pose(START+distance)
+    index = view_for(car_heading(START+distance))
+    xy = (round(x-ORIGIN[0]), round(y-ORIGIN[1]))
+    frame.alpha_composite(car[1][index], xy)
+    if heat > .005:
+        fx.mix(frame, rotors()[1][index], xy, heat)
+
+
+def draw_frame(board, car, mapping, progress, *, wake=True, number=1, since=1.):
     frame = board.convert("RGBA")
-    distance = progress * LENGTH
+    t = progress % 1
+    distance = LAP.distance(t)
+    fx.draw_sign(frame, number)
     if wake:
-        draw_wake(frame, mapping, distance)
-    x, y, _ = pose(distance + START)
-    _, sprites = car
-    sprite = sprites[view_for(car_heading(distance + START))]
-    frame.alpha_composite(sprite, (round(x-ORIGIN[0]), round(y-ORIGIN[1])))
+        draw_wake(frame, mapping, t, since)
+        fx.draw_crowd(frame, t, since)
+        x,y,angle = pose(START+distance)
+        fx.skid(frame,x,y,angle,t,sample(LAP.times, fx.bursts(LAP), t))
+    draw_car(frame, car, distance, LAP.brake(t) if wake else 0)
+    return frame.convert("RGB")
+
+
+def grid_frame(board, car, seconds, duration):
+    frame = board.convert("RGBA")
+    fx.draw_sign(frame, 1, fx.red_count(seconds))
+    f = (seconds-LIGHTS)/(LAP.launch*duration)
+    draw_car(frame,car,LAP.grid(f),0)
     return frame.convert("RGB")
 
 
@@ -474,12 +528,12 @@ def motion_path():
 
 
 def wake_markup(day_count, duration):
-    # A single repeating timeline, including the tail of the previous lap at t=0.
+    # Begin each light on the first crossing. Subsequent laps share the same clock.
     clock = f'dur="{duration:g}s" repeatCount="indefinite"'
     tiles = []
     for start, cells in tile_lights(day_count):
-        delay = duration * (1 - start / LENGTH)
-        tiles.append(f'<g opacity="0"><animate attributeName="opacity" begin="-{delay:.6f}s" '
+        delay = LAP.origin(duration)+duration*start
+        tiles.append(f'<g opacity="0"><animate attributeName="opacity" begin="{delay:.6f}s" '
                      f'values="0;1;0;0" keyTimes="0;{12/LENGTH:.7f};{TRAIL/LENGTH:.7f};1" {clock}/>')
         for vertices, color in cells:
             points = ' '.join(f'{x:.1f},{y:.1f}' for x, y in vertices)
@@ -487,10 +541,10 @@ def wake_markup(day_count, duration):
         tiles.append('</g>')
     sparks = []
     for i, (lag, opacity, dots) in enumerate(particles()):
-        delay = duration * (1 - lag / LENGTH)
-        sparks.append(f'<g transform="translate(0 {-exhaust_height(lag):.3f})" opacity="{opacity:.3f}">'
-                      f'<g><animateMotion rotate="auto" calcMode="paced" '
-                      f'begin="-{delay:.6f}s" {clock}><mpath xlink:href="#lap"/></animateMotion>')
+        delay = LAP.origin(duration) + duration * lag/LENGTH
+        sparks.append(f'<g transform="translate(0 {-exhaust_height(lag):.3f})" opacity="0">'
+                      f'<set attributeName="opacity" to="{opacity:.3f}" begin="{delay:.7f}s" dur="indefinite"/>'
+                      f'<g>{LAP.motion(duration,offset=lag/LENGTH)}')
         cycle = (f'begin="-{(i*.37)%1*duration/40:.6f}s" dur="{duration/40:.6f}s" '
                  'repeatCount="indefinite"')
         sparks.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1;1;0" '
@@ -506,7 +560,7 @@ def wake_markup(day_count, duration):
 
 def circuit_markup(board, car, mapping, frames):
     """Use one continuous SVG path for the car and every packet in the wake."""
-    from monoposto import WIDTH, HEIGHT, ORIGIN, COLUMNS, VIEWS
+    from monoposto import WIDTH, HEIGHT, ORIGIN, COLUMNS, VIEWS, rotors
 
     def uri(image):
         buffer = io.BytesIO()
@@ -522,6 +576,11 @@ def circuit_markup(board, car, mapping, frames):
     ox, oy = ORIGIN
     # Oversample at 120 Hz for a smooth change of heading between GIF frames.
     times, offsets = turntable_keys(frames * 6)
+    first_view = offsets.split(';',1)[0]
+    gx,gy,_ = pose(START-LAP.runway)
+    grid = f'{gx-x:.4f} {gy-y:.4f}'
+    begin = LAP.origin(duration)
+    sw,sh = WIDTH*COLUMNS,HEIGHT*(VIEWS//COLUMNS)
     return f'''<style>
     .race-still{{display:none}}
     @media (prefers-reduced-motion:reduce){{.race-moving{{display:none}}.race-still{{display:inline}}}}
@@ -532,26 +591,37 @@ def circuit_markup(board, car, mapping, frames):
   <path id="lap" d="{motion_path()}"/>
   <clipPath id="view-window"><rect x="{-ox}" y="{-oy}" width="{WIDTH}" height="{HEIGHT}"/></clipPath>
   <image id="turntable" x="{-ox}" y="{-oy}" width="{WIDTH*COLUMNS}" height="{HEIGHT*(VIEWS//COLUMNS)}" xlink:href="{uri(sheet)}"/>
-  <g id="parked" clip-path="url(#view-window)"><use xlink:href="#turntable"/></g>
+  <image id="rotors" x="{-ox}" y="{-oy}" width="{sw}" height="{sh}" xlink:href="{uri(rotors()[0])}"/>
+  <g id="parked" clip-path="url(#view-window)"><use transform="translate({first_view})" xlink:href="#turntable"/></g>
 </defs>
 <g class="race-moving">
+  {fx.sign_markup(duration,LAP,uri)}
   {reflection_markup(x, y, duration)}
   <g fill-opacity=".59" stroke-opacity=".88" stroke-width="1">{tiles}</g>
   <g transform="translate({x:.2f} {y:.2f})">
     {sparks}
-    <g>
-      <animateMotion rotate="0" calcMode="paced" dur="{duration:g}s" repeatCount="indefinite"><mpath xlink:href="#lap"/></animateMotion>
-      <g clip-path="url(#view-window)">
-        <g>
-          <animateTransform attributeName="transform" type="translate" calcMode="discrete"
-              keyTimes="{times}" values="{offsets}" dur="{duration:g}s" repeatCount="indefinite"/>
-          <use xlink:href="#turntable"/>
+    {fx.sparks_markup(LAP,duration)}
+    <g transform="translate({grid})">
+      <animateTransform attributeName="transform" type="translate" values="{grid};0 0"
+          keyTimes="0;1" calcMode="spline" keySplines=".333333 0 .666667 .333333"
+          begin="{LIGHTS:g}s" dur="{duration*LAP.launch:.7f}s" fill="freeze"/>
+      <g>
+        {LAP.motion(duration,rotate='0')}
+        <g clip-path="url(#view-window)">
+          <g transform="translate({first_view})">
+            <animateTransform attributeName="transform" type="translate" calcMode="discrete"
+                keyTimes="{times}" values="{offsets}" begin="{begin:.7f}s" dur="{duration:g}s" repeatCount="indefinite"/>
+            <use xlink:href="#turntable"/>
+            <g opacity="0">{LAP.opacity(LAP.heat,duration)}<use xlink:href="#rotors"/></g>
+          </g>
         </g>
       </g>
     </g>
   </g>
 </g>
-<use class="race-still" xlink:href="#parked" transform="translate({x:.2f} {y:.2f})"/>'''
+<g class="race-still">{fx.sign_markup(duration,LAP,uri,static=True)}
+  <use xlink:href="#parked" transform="translate({x:.2f} {y:.2f})"/>
+</g>'''
 
 
 def write_svg(name, document):
@@ -564,10 +634,85 @@ def write_svg(name, document):
 def render_svg(markup):
     write_svg('commit-circuit.svg', f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">
 <title id="title">Circuito de Commits — Lucas de Oliveira</title>
-<desc id="desc">Um monoposto neon passa pelos boxes e arquibancadas. Cada placa representa um dia do calendário de contribuições.</desc>
+<desc id="desc">Um monoposto neon larga sob cinco luzes, acelera na reta e freia nas curvas. Cada placa representa um dia do calendário de contribuições.</desc>
 {markup}
 </svg>''')
 
+
+def preview(board, car, mapping, frames):
+    """Launch, one flying lap and a cooldown lap ending back on the grid."""
+    duration = frames/FPS
+    for index in range(round(LAP.origin(duration)*FPS)):
+        yield grid_frame(board,car,index/FPS,duration)
+    for index in range(frames):
+        t = index/frames
+        yield draw_frame(board,car,mapping,t,since=t)
+    # The SVG keeps running. The finite GIF brakes back to its opening pose
+    # over the final straight, so the loop can restart without teleporting.
+    stop = LAP.time(-LAP.runway)
+    coast = stop - LAP.time(-LAP.runway-74)
+    cut = stop - coast
+    for index in range(round((stop+coast)*frames)):
+        t = index/frames
+        if t < cut:
+            yield draw_frame(board,car,mapping,t,number=2)
+            continue
+        f = min(1,(t-cut)/(2*coast))
+        clock = stop-coast*(1-f)**2
+        distance = LAP.distance(clock)
+        frame = board.convert('RGBA')
+        fx.draw_sign(frame,2)
+        wake = frame.copy()
+        draw_wake(wake,mapping,clock,1.)
+        fx.draw_crowd(wake,clock)
+        frame = Image.blend(frame,wake,(1-f)**1.5)
+        draw_car(frame,car,distance,min(1,f*5,(1-f)*2))
+        yield frame.convert('RGB')
+
+
+def save_preview(board,car,mapping,frames):
+    from PIL import GifImagePlugin
+
+    # One shared palette, with index 255 reserved for unchanged pixels.
+    swatches = draw_frame(board, car, mapping, .12)
+    for index, sprite in enumerate(car[1][::6]):
+        swatches.paste(sprite, (index * sprite.width, 0), sprite)
+    for index, color in enumerate(TILE_INK + SPARK_INK + ('#ff2338','#ff6506','#ffbe47',ACCENT)):
+        ImageDraw.Draw(swatches).rectangle((index*14, 0, index*14+12, 12), fill=color)
+    # Reserve the red lamp gradient, white kerbs and orange disc cores.
+    # A still from a flying lap alone contains too few pixels of these colours.
+    extra = ('#ff2133','#ff6857','#ffb3a2','#b02534','#821d2b','#5e1b27','#381821',
+             '#23151c','#ff7914','#ffbc37','#fff2b0','#dadddf','#eef0f5','#ffffff',ACCENT)
+    palette = swatches.quantize(colors=255-len(extra),method=Image.Quantize.MEDIANCUT)
+    from PIL import ImageColor
+    palette.putpalette(palette.getpalette()[:3*(255-len(extra))] +
+                       [ch for value in extra for ch in ImageColor.getrgb(value)])
+    palette.putpalette(palette.getpalette()[:765]+palette.getpalette()[:3])
+    temporary = ROOT/'assets/commit-circuit.tmp.gif'
+    # Encode one crop at a time instead of holding two laps of full frames in memory.
+    previous = None
+    ms = round(1000/FPS)
+    with temporary.open('wb') as stream:
+        for rgb in preview(board,car,mapping,frames):
+            current = rgb.quantize(palette=palette,dither=Image.Dither.NONE)
+            indices = Image.frombytes('L',current.size,current.tobytes())
+            if previous is None:
+                stream.writelines(GifImagePlugin.getheader(current,info={'loop':0,'optimize':False})[0])
+                parts, xy, delay = current,(0,0),ms
+            else:
+                diff = ImageChops.difference(previous,indices)
+                bbox = diff.getbbox()
+                if not bbox:
+                    delay += ms
+                    continue
+                stream.writelines(GifImagePlugin.getdata(parts,xy,duration=delay,disposal=1,transparency=255))
+                parts, xy, delay = current.crop(bbox),bbox[:2],ms
+                mask = diff.crop(bbox).point([255]+[0]*255)
+                parts.paste(255, (0,0,*parts.size),mask)
+            previous = indices
+        stream.writelines(GifImagePlugin.getdata(parts,xy,duration=delay+300,disposal=1,transparency=255))
+        stream.write(b';')
+    temporary.replace(ROOT/'assets/commit-circuit.gif')
 
 def render(data, frames=FRAMES):
     from render_profile import profile_svgs
@@ -581,22 +726,10 @@ def render(data, frames=FRAMES):
     render_svg(markup)
     for name, document in profile_svgs(markup):
         write_svg(name, document)
-    # One shared palette prevents background flicker and allows tiny GIF delta frames.
-    swatches = draw_frame(board, car, mapping, .12)
-    for index, sprite in enumerate(car[1][::6]):
-        swatches.paste(sprite, (index * sprite.width, 0), sprite)
-    for index, color in enumerate(TILE_INK + SPARK_INK):
-        ImageDraw.Draw(swatches).rectangle((index*14, 0, index*14+12, 12), fill=color)
-    palette = swatches.quantize(colors=256, method=Image.Quantize.MEDIANCUT)
-    sequence = [draw_frame(board, car, mapping, index/frames).quantize(
-        palette=palette, dither=Image.Dither.NONE) for index in range(frames)]
-    temporary = ROOT/'assets/commit-circuit.tmp.gif'
-    sequence[0].save(temporary,save_all=True,append_images=sequence[1:],duration=round(1000/FPS),
-                     loop=0,disposal=1,optimize=True)
-    temporary.replace(ROOT/'assets/commit-circuit.gif')
+    save_preview(board,car,mapping,frames)
     (ROOT/'assets/circuit-map.json').write_text(json.dumps(dict(
         source=SOURCE,total=data['total'],dayCount=len(mapping),days=mapping),indent=2)+'\n',encoding='utf-8')
-    print(f'Rendered {len(mapping)} real days as the road, {data["total"]} contributions, {frames} frames.')
+    print(f'Rendered {len(mapping)} real days as the road, {data["total"]} contributions, {frames} frames per lap.')
 
 
 def main():

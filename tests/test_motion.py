@@ -38,9 +38,11 @@ class MotionTests(unittest.TestCase):
             self.assertGreater(y, 100)
             self.assertLess(v, race.H - 90)
             # The trailing tiles and the nose reflection have different extents.
-            self.assertLess(math.hypot(u-x, v-y), race.TRAIL + 3*race.LIGHT_RADIUS)
-            cx, cy, _ = race.pose(race.START+t*race.LENGTH)
-            self.assertLess(max(abs(u-cx),abs(x-cx),abs(v-cy),abs(y-cy)), race.TRAIL+65)
+            d = race.LAP.distance(t)
+            history = (d-race.LAP.distance(t-race.TRAIL/race.LENGTH))%race.LENGTH
+            self.assertLess(math.hypot(u-x,v-y),history+3*race.LIGHT_RADIUS)
+            cx, cy, _ = race.pose(race.START+d)
+            self.assertLess(max(abs(u-cx),abs(x-cx),abs(v-cy),abs(y-cy)),history+65)
         self.assertIsNone(ImageChops.difference(original, self.board).getbbox())
 
     def test_svg_motions_share_one_closed_path(self):
@@ -49,17 +51,20 @@ class MotionTests(unittest.TestCase):
         path = root.find('.//path[@id="lap"]').get('d')
         self.assertTrue(path.startswith('M0,0L') and path.endswith('Z'))
         motions = root.findall('.//animateMotion')
-        self.assertEqual(len(motions), len(race.particles()) + 2)
+        self.assertEqual(len(motions), len(race.particles()) + 3)
         self.assertIsNotNone(root.find('.//mask[@id="rails"]'))
         self.assertIsNotNone(root.find('.//g[@mask="url(#rails)"]//animateMotion'))
         # The sparks and reflections follow the tangent. Rotating the sprite would tip its wheels.
         self.assertTrue(all(m.get('rotate') == 'auto' for m in motions[:-1]))
         self.assertEqual(motions[-1].get('rotate'), '0')
         for motion in motions:
+            self.assertEqual(motion.get("calcMode"),"linear")
+            self.assertEqual(motion.get("keyPoints"),race.LAP.encode(race.LAP.points))
+            self.assertEqual(motion.get("keyTimes"),race.LAP.encode(race.LAP.times))
             self.assertEqual(motion.get('dur'), '24s')
             self.assertEqual(motion.find('mpath').get('{http://www.w3.org/1999/xlink}href'), '#lap')
         self.assertIn('prefers-reduced-motion:reduce', svg)
-        self.assertIsNotNone(root.find('use[@class="race-still"]'))
+        self.assertIsNotNone(root.find('g[@class="race-still"]/use'))
         self.assertNotIn('kart-', svg)
 
     def test_svg_and_gif_share_all_projected_headings(self):
@@ -77,7 +82,7 @@ class MotionTests(unittest.TestCase):
         sequence = []
         for frame in range(race.FRAMES+1):
             t = frame / race.FRAMES
-            view = view_for(race.car_heading(race.START + race.LENGTH*t))
+            view = view_for(race.car_heading(race.START + race.LAP.distance(t)))
             index = bisect.bisect_right(times, t + 1e-8) - 1
             x, y = cell(view)
             self.assertEqual(positions[index], (-x, -y))
@@ -115,11 +120,63 @@ class MotionTests(unittest.TestCase):
             x,y,_ = race.pose(d + race.START)
             self.assertEqual(frame.getpixel((round(x),round(y))), (0,0,0))
 
+    def test_lap_clock_is_invertible_and_braking_precedes_apex(self):
+        lap = race.LAP
+        self.assertEqual((lap.times[0],lap.times[-1]),(0,1))
+        self.assertTrue(all(b>a for a,b in zip(lap.times,lap.times[1:])))
+        for k in range(1200):
+            t = k/1200
+            self.assertAlmostEqual(lap.time(lap.distance(t)),t)
+        def span(t):
+            return (lap.distance(t)-lap.distance(t-.05))%race.LENGTH
+        self.assertGreater(span(.06),1.9*span(.41))
+        self.assertGreater(lap.brake(.36),.55)
+        self.assertLess(lap.brake(.41),.25)
+        self.assertEqual(lap.brake(.04),0)
+        self.assertEqual(lap.grid(0),-lap.runway)
+        self.assertEqual(lap.grid(1),0)
+        self.assertAlmostEqual(2*lap.runway/lap.launch,lap.pace[0]*race.LENGTH)
+
+    def test_launch_counter_and_motion_reduction(self):
+        fx = race.fx
+        self.assertEqual([fx.red_count(t) for t in (0,.2,.6,1,1.5,2,2.4)],list(range(6))+[0])
+        svg = race.circuit_markup(self.board,self.car,self.mapping,race.FRAMES)
+        root = ET.fromstring(f'<svg xmlns:xlink="http://www.w3.org/1999/xlink">{svg}</svg>')
+        start = race.LAP.origin(24)
+        moving = root.find('g[@class="race-moving"]')
+        static = root.find('g[@class="race-still"]')
+        self.assertFalse(any(e.tag.startswith("animate") or e.tag == "set" for e in static.iter()))
+        self.assertEqual(len(moving.findall('use/set')),5)
+        self.assertTrue(all(abs(float(m.get('begin')[:-1])+float(m.get('dur')[:-1])-2.4)<.001
+                            for m in moving.findall('use/set')))
+        counter = moving.findall('rect/animate')
+        self.assertEqual(len(counter),14)
+        for anim,(digit,segment,*_) in zip(counter,fx.segments()):
+            self.assertAlmostEqual(float(anim.get('begin')[:-1]),start)
+            self.assertEqual(anim.get('dur'),f'{fx.LAPS*24}s')
+            keys = list(map(float,anim.get('keyTimes').split(';')))
+            states = list(map(int,anim.get('values').split(';')))
+            for n in range(1,fx.LAPS+1):
+                state = states[bisect.bisect_right(keys,(n-.5)/fx.LAPS)-1]
+                self.assertEqual(state,fx.active(n,digit,segment))
+        self.assertEqual(len(set(fx.GLYPHS)),10)
+        self.assertEqual(len({tuple(fx.active(n,d,s) for d,s,*_ in fx.segments())
+                              for n in range(1,100)}),99)
+
+    def test_calendar_summary_and_statistical_ties(self):
+        days = [dict(date='2026-01-0'+str(i+1),count=n) for i,n in enumerate([5,0,4,5])]
+        s = race.summary(dict(total=14,days=days))
+        self.assertEqual(s,dict(active=3, best='5 em 04/01/2026',season='2026',total='14',
+                                pace='3,50 contrib./dia',streak='2 dias seguidos'))
+        for d in days:
+            d['count'] = 0
+        self.assertEqual(race.summary(dict(total=0,days=days))['best'],'Sem atividade')
+
     def test_an_incomplete_last_column_has_no_extra_lights(self):
         for days in (364,365,366,371):
             step = race.span(days)
             for start, cells in race.tile_lights(days):
-                column = round(((start - 29 - race.STRIPE/2) % race.LENGTH) / step - .5)
+                column = round(((race.LAP.distance(start) - 29 - race.STRIPE/2) % race.LENGTH) / step - .5)
                 self.assertIn(column, range(math.ceil(days/3)))
                 d = race.column_start(column, step)
                 expected = []

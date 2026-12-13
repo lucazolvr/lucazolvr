@@ -239,3 +239,62 @@ def scene(c, straight):
     for x, y, h in [(355,630,60),(464,661,53),(143,530,50),(963,359,74),(787,353,59),
                     (489,351,53),(202,353,58),(704,533,56),(63,249,62)]:
         lamp(c,x,y,h)
+
+
+def billboard(c, x, y, slope, names, font):
+    """Backlit type on foreshortened trackside hoardings."""
+
+    scale = c.scale
+    for n, label in enumerate(names):
+        w, h = 80, 22
+        a = x + n*(w+2)
+        b = y + n*(w+2)*slope
+        p = axes(a,b,(1,slope),(-.54,.44))
+        for u in (7,w-7):
+            c.line([p(u,0,-5),p(u,0,h)], '#747781', 1.4)
+        box(c,p,0,-4,0,w,4,h,edge='#767881',top='#3d4049',front='#17181d')
+        face = [p(0,0),p(w,0),p(w,0,h),p(0,0,h)]
+        c.face(face,'#191a20','#83858c')
+        mask = Image.new('L',(w*scale,h*scale))
+        d = ImageDraw.Draw(mask)
+        if label == 'LO':
+            for i in [0,6,12]:
+                d.polygon(c.path([(16+i,16),(19+i,16),(25+i,6),(22+i,6)]),fill=255)
+        d.text(((w/2+10*(label=='LO'))*scale, h*scale/2), label, 255,
+               font=font(14*scale, True), anchor='mm')
+        dy = min(0, slope*w)
+        mask = mask.transform((w*scale, round((h+abs(slope*w))*scale)), Image.Transform.AFFINE,
+                              (1,0,0,-slope,1,dy*scale), Image.Resampling.BICUBIC)
+        c.im.paste('#c0c2ca',(round(a*scale),round((b-h+dy)*scale)),mask)
+
+
+def gantry(c, near, far, font, sign):
+    """The scoreboard hangs from a cantilever on the pit side of the stripe."""
+    x,y = far
+    for u in (-3,3):
+        c.line([(x+u,y),(x+u,y-98)],'#aaaeb9',1.5)
+    for i in range(0,91,9):
+        c.line([(x-3,y-i),(x+3,y-i-9),(x-3,y-i-9)],'#7e828a',.87)
+    c.face([(x-6,y),(x+6,y),(x+5,y-6),(x-5,y-6)],'#343640','#91949f')
+    u,v = near
+    def pt(t,h):
+        return (x+(u-x)*t, y+(v-y)*t-h)
+    c.face([pt(0,80),pt(1,80),pt(1,68),pt(0,68)],'#14151a','#989da5',1.2)
+    c.face([pt(0,80),pt(1,80),(u-5,v-101),(x-5,y-101)],'#30323a','#91939b')
+    for j in range(8):
+        c.line([pt(j/8,68),pt((j+.5)/8,80),pt((j+1)/8,68)],'#a2a5ac',1)
+    c.line([pt(0,69),pt(.29,68),pt(0,53)],'#999da7',1.45)
+    # LCD bezel and the bank of five lamps. The digits are separate sprites.
+    a,b = sign
+    for dx,dy in ((-4,-4),(0,0)):
+        c.face([(a+dx+x,b+dy+y) for x,y in [
+            (-50,-17),(-45,-22),(45,-22),(50,-17),(50,17),(45,22),(-45,22),(-50,17)]],
+            '#111218' if dx==0 else '#343640', '#a1a3ad',1)
+    c.line([(a-39,b-18),(a+39,b-18)],'#575962',.8)
+    c.line([(a-39,b+5),(a+39,b+5)],'#46474d',.8)
+    for i in range(5):
+        xx,yy = a-32+i*16, b+13
+        c.draw.ellipse(c.path([(xx-5,yy-5),(xx+5,yy+5)]),fill='#332128', outline='#6b444a',width=2)
+    c.draw.text(c.path([(a-32,b-6)])[0], 'LAP', '#e0e1e6', font=font(16*c.scale,True),anchor='lm')
+    for j in range(3):
+        c.line([(a-46+j*3,b-1),(a-43+j*3,b-11)],'#a6a8b1',1.15)

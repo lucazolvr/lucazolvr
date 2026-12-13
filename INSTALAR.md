@@ -21,7 +21,7 @@ Se as contribuições privadas forem ocultadas no perfil, as contagens da imagem
 - Os dias avançam do mais antigo ao mais recente a partir da largada. Cada trecho tem três blocos, da esquerda para a direita em relação ao sentido do percurso.
 - Cinza representa zero. Turquesa, violeta, rosa e verde-limão representam os quatro níveis crescentes de atividade retornados pelo GitHub.
 - O monoposto e as faíscas seguem o traçado das três faixas. O rastro se apaga após a passagem do carro e preserva o calendário original.
-- O README usa um SVG autocontido com 48 vistas do carro em perspectiva e partículas animadas, sem JavaScript ou imagens externas. Ele respeita movimento reduzido. O GIF alternativo tem 480 frames a 20 fps, formando uma volta de 24 segundos sem teleporte na emenda. `commit-circuit.png` é a alternativa estática.
+- O README usa um SVG autocontido com 48 vistas do carro em perspectiva e partículas animadas, sem JavaScript ou imagens externas. Ele respeita movimento reduzido. O SVG mostra a largada e repete voltas de 24 segundos. O GIF alternativo inclui a largada, a volta lançada e a desaceleração até o grid a 20 quadros por segundo. `commit-circuit.png` é a alternativa estática.
 - `assets/circuit-map.json` relaciona cada bloco à data, contagem e nível originais; `data/contributions.json` guarda a fonte e a data da atualização.
 
 ## Atualizar localmente
@@ -37,7 +37,7 @@ python3 -m venv .venv
 
 No Windows, use `.venv\Scripts\python.exe` e `.venv\Scripts\pip.exe`.
 
-Sem `--refresh`, o renderizador usa o snapshot incluído. A mesma execução gera os SVGs da apresentação, dos contatos e das tecnologias em dois tamanhos. O circuito é compartilhado pelas duas versões e concentra os dados atualizados diariamente. O gerador desenha o carro com Pillow em `scripts/monoposto.py` e usa ícones locais. A direção e as referências do redesenho estão em DESIGN.md.
+Sem `--refresh`, o renderizador usa o snapshot incluído. A mesma execução gera os SVGs da apresentação, dos contatos e das tecnologias em dois tamanhos. O circuito é compartilhado pelas duas versões e concentra os dados atualizados diariamente. O gerador desenha o carro com Pillow em `scripts/monoposto.py` e usa ícones locais. Mantenha `scripts/race_timing.py`, `scripts/race_fx.py` e `scripts/paddock.py` junto ao renderizador. A direção e as referências do redesenho estão em DESIGN.md.
 
 ## Referências
 

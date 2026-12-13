@@ -166,8 +166,8 @@ def profile_svgs(circuit):
     # All dates and counters live in one shared panel, refreshed by the workflow.
     content = f"""
 <g transform="translate(6 20) scale(.988)">{circuit}</g>
-<path d="M44 789H956" stroke="#343438"/>
-<text x="44" y="843" font-size="22" fill="#bcbdc2">O importante é o que se faz, não o que se diz.</text>
-<path d="M898 843l13-22h9l-13 22zm16 0 13-22h9l-13 22zm16 0 13-22h9l-13 22z" fill="#d4ff45"/>
+<path d="M44 866H956" stroke="#343438"/>
+<text x="44" y="920" font-size="22" fill="#bcbdc2">O importante é o que se faz, não o que se diz.</text>
+<path d="M898 920l13-22h9l-13 22zm16 0 13-22h9l-13 22zm16 0 13-22h9l-13 22z" fill="#d4ff45"/>
 """
-    yield 'profile-content.svg', panel(1000, 882, 'Circuito de Commits', content)
+    yield 'profile-content.svg', panel(1000, 958, 'Circuito de Commits', content)

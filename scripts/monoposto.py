@@ -222,3 +222,38 @@ def paint_car(scale):
                     (x*density, y*density))
         sprites.append(rendered.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS))
     return sheet.quantize(colors=256, method=Image.Quantize.FASTOCTREE), tuple(sprites)
+
+
+@lru_cache(maxsize=1)
+def rotors():
+    """Paint only the exposed faces of the near-side discs in each of the 48 views."""
+    scale = 3
+    sheet = Image.new('RGBA', (COLUMNS*WIDTH, HEIGHT*(VIEWS//COLUMNS)))
+    sprites = []
+    for index in range(VIEWS):
+        yaw = tau * index / VIEWS
+        c, s = cos(yaw), sin(yaw)
+        side = 18.25 if c > 0 else -18.25
+        image = Image.new('RGBA', (WIDTH*scale, HEIGHT*scale))
+        draw = ImageDraw.Draw(image)
+        for x,z in [(-25,8),(23.5,7.3)]:
+            def ring(radius):
+                points = []
+                for i in range(25):
+                    angle = i*tau/24
+                    a, b = x+radius*cos(angle), z+radius*sin(angle)
+                    u = ORIGIN[0]+a*c-side*s
+                    v = ORIGIN[1]+(a*s+side*c)*sin(ELEVATION)-b*cos(ELEVATION)
+                    points.append((round(u*scale),round(v*scale)))
+                return points
+            draw.polygon(ring(4.9), '#ff3206')
+            draw.line(ring(3.6), '#ffcc54', width=5)
+            draw.polygon(ring(1.7), '#701b16')
+        image = image.resize((WIDTH,HEIGHT),Image.Resampling.LANCZOS)
+        glow = Image.new('RGBA',image.size,'#ff4405')
+        glow.putalpha(image.getchannel('A').filter(ImageFilter.GaussianBlur(3.4)).point(lambda v:min(194,3*v)))
+        glow.alpha_composite(image)
+        glow.putalpha(glow.getchannel('A').point(lambda v:round(v*min(1,abs(c)*2.5))))
+        sprites.append(glow)
+        sheet.paste(glow, cell(index))
+    return sheet.quantize(colors=96,method=Image.Quantize.FASTOCTREE), tuple(sprites)
