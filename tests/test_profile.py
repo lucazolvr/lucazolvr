@@ -13,14 +13,14 @@ from render_profile import CONTACTS, STACK_ROWS, profile_svgs
 class ProfileTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.panels = dict(profile_svgs())
+        cls.panels = dict(profile_svgs('<g id="calendar"/>'))
         cls.readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
     def test_readme_has_both_layouts_and_one_calendar(self):
         images = re.findall(r'(?:src|srcset)="assets/(profile-[^"]+\.svg)"', self.readme)
         self.assertCountEqual(images, self.panels.keys())
-        self.assertEqual(self.readme.count('src="assets/commit-circuit.svg"'), 1)
-        self.assertEqual(self.readme.count('src="assets/commit-circuit.png"'), 1)
+        calendars = [name for name, svg in self.panels.items() if 'id="calendar"' in svg]
+        self.assertEqual(calendars, ["profile-content.svg"])
         for name in CONTACTS:
             self.assertRegex(self.readme,
                              rf'<a href="(?:https://|mailto:)[^"]+"><picture><source [^>]+'

@@ -104,7 +104,7 @@ def contact(name, *, compact=False):
 """)
 
 
-def profile_svgs():
+def profile_svgs(circuit):
     identity = """<g>
   <path d="M0 22L12 0H21L13 15H23L19 22ZM26 22L22 18L30 3L36 0H50L54 4L46 19L40 22ZM32 15H39L43 7H36Z" fill-rule="evenodd"/>
   <circle cx="54" cy="19" r="3.6" fill="#d4ff45"/>
@@ -163,20 +163,11 @@ def profile_svgs():
     rows.append(f'<path d="M28 {y-91}H552" stroke="#343438"/>')
     yield 'profile-stack-mobile.svg', panel(580, y-90, 'Tecnologias', '\n'.join(rows))
 
-    # The calendar is linked separately. This panel only signs off the profile.
-    quote = 'O importante é o que se faz, não o que se diz.'
-    footer = f"""
-<defs>
-  <linearGradient id="finish" x2="0" y2="1">
-    <stop stop-color="#0d0e20"/><stop offset="1" stop-color="{BACKGROUND}"/>
-  </linearGradient>
-  <linearGradient id="flag">
-    <stop stop-color="#d4ff45"/><stop offset=".5" stop-color="#ffb438"/><stop offset="1" stop-color="#f340ef"/>
-  </linearGradient>
-</defs>
-<rect width="1000" height="125" fill="url(#finish)"/>
-<path d="M38 10H962" stroke="#343438"/>
-<text x="38" y="77" font-size="28" letter-spacing="-.55" fill="#ededf2">{quote}</text>
-<path d="M886 78l17-30h13l-17 30zm23 0 17-30h13l-17 30zm23 0 17-30h13l-17 30z" fill="url(#flag)"/>
+    # All dates and counters live in one shared panel, refreshed by the workflow.
+    content = f"""
+<g transform="translate(6 20) scale(.988)">{circuit}</g>
+<path d="M44 630H956" stroke="#343438"/>
+<text x="44" y="684" font-size="22" fill="#bcbdc2">O importante é o que se faz, não o que se diz.</text>
+<path d="M898 684l13-22h9l-13 22zm16 0 13-22h9l-13 22zm16 0 13-22h9l-13 22z" fill="#d4ff45"/>
 """
-    yield 'profile-content.svg', panel(1000, 125, quote, footer)
+    yield 'profile-content.svg', panel(1000, 723, 'Circuito de Commits', content)

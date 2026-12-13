@@ -5,13 +5,13 @@ A referência visual é o [Apexline](https://f1-web.obsidianui.dev/). O cabeçal
 ## Composição
 
 - `scripts/render_formula.py` projeta o carro, as rodas, a pista e as arquibancadas em SVG. A posição das partículas é reproduzível. A animação só é ativada para quem aceita movimento.
-- `scripts/render_profile.py` monta os SVGs de apresentação, contatos, tecnologias e encerramento. Os quatro contatos têm links independentes. A grade de tecnologias reutiliza os ícones locais.
-- O README usa `picture` para escolher a composição compacta em telas de até 720 px. As duas versões apontam para a mesma pista em `assets/commit-circuit.svg`. Os painéis de apresentação e encerramento são independentes dos dados do calendário. A apresentação se concentra na identidade, nos contatos e nas tecnologias. Os projetos ficam no portfólio.
+- `scripts/render_profile.py` monta os SVGs de apresentação, contatos, tecnologias e circuito. Os quatro contatos têm links independentes. A grade de tecnologias reutiliza os ícones locais.
+- O README usa `picture` para escolher a composição compacta em telas de até 720 px. As duas versões compartilham a pista em `profile-content.svg`, o único painel do perfil que contém datas e contagens. A apresentação se concentra na identidade, nos contatos e nas tecnologias. Os projetos ficam no portfólio.
 - O bloco recolhível contém a apresentação, links e tecnologias em texto, a legenda da pista e o PNG estático.
 
 ## Circuito de Commits
 
-O kart percorre o calendário real, com um bloco por dia em três faixas. O roxo mais escuro indica zero. Os tons clareiam até o dourado nos dias de maior atividade. A contagem, os dias ativos e a maior sequência vêm do mesmo calendário. A geração preserva as 16 vistas do mascote e a preferência por movimento reduzido.
+O kart percorre o calendário real, com um bloco por dia em três faixas. Cinza indica zero. Turquesa, violeta, rosa e verde-limão representam níveis crescentes de atividade. A contagem, os dias ativos e a maior sequência vêm do mesmo calendário. A geração preserva as 16 vistas do mascote e a preferência por movimento reduzido.
 
 Para gerar os arquivos com os dados salvos, rode `python scripts/render_circuit.py`. Ao editar os painéis estáticos, inclua os SVGs comuns e compactos no mesmo commit. Consulte [INSTALAR.md](INSTALAR.md) para atualizar o calendário e [MOTION.md](MOTION.md) para os detalhes do movimento.
 
