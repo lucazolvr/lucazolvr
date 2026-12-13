@@ -219,9 +219,10 @@ def particles():
     """Short packets of light sampled behind the car along the same racing line."""
     packets = []
     rng = Random(54)
-    for index in range(21):
-        fraction = index / 21
-        lag = 42 + 146 * fraction
+    # The rear wing is closer to the centre in front and rear views.
+    for index in range(-4, 21):
+        fraction = max(0, index / 21)
+        lag = 42 + (146 * fraction if index >= 0 else 6 * index)
         spread = 3.0 + fraction * 7
         dots = []
         for _ in range(9 if index < 10 else 5):
@@ -231,6 +232,10 @@ def particles():
             dots.append((x, y, r, rng.choice(SPARK_INK)))
         packets.append((lag, (1 - fraction) ** .7, dots))
     return packets
+
+
+def exhaust_height(lag):
+    return max(0, 6 - .05*lag)
 
 
 def draw_wake(frame, mapping, distance):
@@ -248,6 +253,7 @@ def draw_wake(frame, mapping, distance):
     light.paste((0, 0, 0, 0), (0, 0, W, H))
     for i, (lag, opacity, dots) in enumerate(particles()):
         x, y, angle = pose(distance + START - lag)
+        y -= exhaust_height(lag)
         c, s = math.cos(angle), math.sin(angle)
         phase = (distance / LENGTH * 40 + i * .37) % 1
         pulse = min(1, phase * 6, (1 - phase) * 4)
@@ -263,16 +269,39 @@ def draw_wake(frame, mapping, distance):
     frame.alpha_composite(light)
 
 
+def car_heading(distance):
+    """Use the axle chord to avoid jitter from tiny tangent changes in a bend."""
+    back = pose(distance - 16)
+    front = pose(distance + 16)
+    return math.atan2(front[1] - back[1], front[0] - back[0])
+
+
+def turntable_keys(samples):
+    """Change views at the sampled turn boundaries, including the closing pose."""
+    from monoposto import cell, view_for
+
+    times, offsets = [], []
+    for k in range(samples + 1):
+        direction = view_for(car_heading(START + LENGTH*k/samples))
+        x, y = cell(direction)
+        offset = f'{-x} {-y}'
+        if not offsets or offset != offsets[-1] or k == samples:
+            offsets.append(offset)
+            times.append(f'{k/samples:.8f}')
+    return ';'.join(times), ';'.join(offsets)
+
+
 def draw_frame(board, car, mapping, progress, *, wake=True):
+    from monoposto import ORIGIN, view_for
+
     frame = board.convert("RGBA")
     distance = progress * LENGTH
     if wake:
         draw_wake(frame, mapping, distance)
-    x, y, angle = pose(distance + START)
-    rotated = car.rotate(-math.degrees(angle), resample=Image.Resampling.BICUBIC, expand=True)
-    sprite = rotated.resize((round(rotated.width / CAR_SCALE), round(rotated.height / CAR_SCALE)),
-                            Image.Resampling.LANCZOS)
-    frame.alpha_composite(sprite, (round(x-sprite.width/2), round(y-sprite.height/2)))
+    x, y, _ = pose(distance + START)
+    _, sprites = car
+    sprite = sprites[view_for(car_heading(distance + START))]
+    frame.alpha_composite(sprite, (round(x-ORIGIN[0]), round(y-ORIGIN[1])))
     return frame.convert("RGB")
 
 
@@ -304,7 +333,8 @@ def wake_markup(day_count, duration):
     sparks = []
     for i, (lag, opacity, dots) in enumerate(particles()):
         delay = duration * (1 - lag / LENGTH)
-        sparks.append(f'<g opacity="{opacity:.3f}"><animateMotion rotate="auto" calcMode="paced" '
+        sparks.append(f'<g transform="translate(0 {-exhaust_height(lag):.3f})" opacity="{opacity:.3f}">'
+                      f'<g><animateMotion rotate="auto" calcMode="paced" '
                       f'begin="-{delay:.6f}s" {clock}><mpath xlink:href="#lap"/></animateMotion>')
         cycle = (f'begin="-{(i*.37)%1*duration/40:.6f}s" dur="{duration/40:.6f}s" '
                  'repeatCount="indefinite"')
@@ -315,12 +345,14 @@ def wake_markup(day_count, duration):
         for dx, dy, radius, color in dots:
             sparks.append(f'<circle cx="{dx:.2f}" cy="{dy:.2f}" r="{radius*2:.2f}" fill="{color}" '
                           f'opacity=".22"/><circle cx="{dx:.2f}" cy="{dy:.2f}" r="{radius:.2f}" fill="{color}"/>')
-        sparks.append('</g></g>')
+        sparks.append('</g></g></g>')
     return ''.join(tiles), ''.join(sparks)
 
 
 def circuit_markup(board, car, mapping, frames):
     """Use one continuous SVG path for the car and every packet in the wake."""
+    from monoposto import WIDTH, HEIGHT, ORIGIN, COLUMNS, VIEWS
+
     def uri(image):
         buffer = io.BytesIO()
         image.save(buffer, format='PNG', optimize=True)
@@ -329,7 +361,10 @@ def circuit_markup(board, car, mapping, frames):
     duration = frames / FPS
     tiles, sparks = wake_markup(len(mapping), duration)
     x, y, _ = pose(START)
-    width, height = car.width // CAR_SCALE, car.height // CAR_SCALE
+    sheet, _ = car
+    ox, oy = ORIGIN
+    # Oversample at 120 Hz for a smooth change of heading between GIF frames.
+    times, offsets = turntable_keys(frames * 6)
     return f'''<style>
     .race-still{{display:none}}
     @media (prefers-reduced-motion:reduce){{.race-moving{{display:none}}.race-still{{display:inline}}}}
@@ -337,19 +372,27 @@ def circuit_markup(board, car, mapping, frames):
 <image width="{W}" height="{H}" xlink:href="{uri(board)}"/>
 <defs>
   <path id="lap" d="{motion_path()}"/>
-  <image id="formula-car" x="{-width/2}" y="{-height/2}" width="{width}" height="{height}" xlink:href="{uri(car)}"/>
+  <clipPath id="view-window"><rect x="{-ox}" y="{-oy}" width="{WIDTH}" height="{HEIGHT}"/></clipPath>
+  <image id="turntable" x="{-ox}" y="{-oy}" width="{WIDTH*COLUMNS}" height="{HEIGHT*(VIEWS//COLUMNS)}" xlink:href="{uri(sheet)}"/>
+  <g id="parked" clip-path="url(#view-window)"><use xlink:href="#turntable"/></g>
 </defs>
 <g class="race-moving">
   <g fill-opacity=".59" stroke-opacity=".88" stroke-width="1">{tiles}</g>
   <g transform="translate({x:.2f} {y:.2f})">
     {sparks}
     <g>
-      <animateMotion rotate="auto" calcMode="paced" dur="{duration:g}s" repeatCount="indefinite"><mpath xlink:href="#lap"/></animateMotion>
-      <use xlink:href="#formula-car"/>
+      <animateMotion rotate="0" calcMode="paced" dur="{duration:g}s" repeatCount="indefinite"><mpath xlink:href="#lap"/></animateMotion>
+      <g clip-path="url(#view-window)">
+        <g>
+          <animateTransform attributeName="transform" type="translate" calcMode="discrete"
+              keyTimes="{times}" values="{offsets}" dur="{duration:g}s" repeatCount="indefinite"/>
+          <use xlink:href="#turntable"/>
+        </g>
+      </g>
     </g>
   </g>
 </g>
-<use class="race-still" xlink:href="#formula-car" transform="translate({x:.2f} {y:.2f})"/>'''
+<use class="race-still" xlink:href="#parked" transform="translate({x:.2f} {y:.2f})"/>'''
 
 
 def write_svg(name, document):
@@ -362,7 +405,7 @@ def write_svg(name, document):
 def render_svg(board, car, mapping, frames):
     write_svg('commit-circuit.svg', f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">
 <title id="title">Circuito de Commits — Lucas de Oliveira</title>
-<desc id="desc">Um monoposto neon percorre a pista. Cada bloco representa um dia do calendário de contribuições.</desc>
+<desc id="desc">Um monoposto neon em perspectiva percorre a pista. Cada bloco representa um dia do calendário de contribuições.</desc>
 {circuit_markup(board, car, mapping, frames)}
 </svg>''')
 
@@ -381,6 +424,8 @@ def render(data, frames=FRAMES):
         write_svg(name, document)
     # One shared palette prevents background flicker and allows tiny GIF delta frames.
     swatches = draw_frame(board, car, mapping, .12)
+    for index, sprite in enumerate(car[1][::6]):
+        swatches.paste(sprite, (index * sprite.width, 0), sprite)
     for index, color in enumerate(TILE_INK + SPARK_INK):
         ImageDraw.Draw(swatches).rectangle((index*14, 0, index*14+12, 12), fill=color)
     palette = swatches.quantize(colors=256, method=Image.Quantize.MEDIANCUT)

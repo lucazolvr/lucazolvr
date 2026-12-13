@@ -11,7 +11,7 @@ A referência visual é o [Apexline](https://f1-web.obsidianui.dev/). O cabeçal
 
 ## Circuito de Commits
 
-O monoposto do cabeçalho, visto de cima, percorre o calendário real, com um bloco por dia em três faixas. Cinza indica zero. Turquesa, violeta, rosa e verde-limão representam níveis crescentes de atividade. A contagem, os dias ativos e a maior sequência vêm do mesmo calendário. O rastro combina partículas e luzes que se apagam após a passagem do carro. Para quem prefere movimento reduzido, a pista aparece com o carro parado na largada.
+Uma câmera fixa e inclinada mostra o monoposto de lado nas retas e em três quartos nas curvas. A pista tem três faixas, com um bloco para cada dia do calendário real. Cinza indica zero. Turquesa, violeta, rosa e verde-limão representam níveis crescentes de atividade. A contagem, os dias ativos e a maior sequência vêm do mesmo calendário. O rastro combina partículas e luzes que se apagam após a passagem do carro. Para quem prefere movimento reduzido, a pista aparece com o carro parado na largada.
 
 Para gerar os arquivos com os dados salvos, rode `python scripts/render_circuit.py`. Ao editar os painéis estáticos, inclua os SVGs comuns e compactos no mesmo commit. Consulte [INSTALAR.md](INSTALAR.md) para atualizar o calendário e [MOTION.md](MOTION.md) para os detalhes do movimento.
 

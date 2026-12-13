@@ -21,7 +21,7 @@ Se as contribuições privadas forem ocultadas no perfil, as contagens da imagem
 - Os dias avançam do mais antigo ao mais recente a partir da largada. Cada trecho tem três blocos, da esquerda para a direita em relação ao sentido do percurso.
 - Cinza representa zero. Turquesa, violeta, rosa e verde-limão representam os quatro níveis crescentes de atividade retornados pelo GitHub.
 - O monoposto e as faíscas seguem o traçado das três faixas. O rastro se apaga após a passagem do carro e preserva o calendário original.
-- O README usa um SVG autocontido com rotação contínua do carro e partículas animadas, sem JavaScript ou imagens externas. Ele respeita movimento reduzido. O GIF alternativo tem 480 frames a 20 fps, formando uma volta de 24 segundos sem teleporte na emenda. `commit-circuit.png` é a alternativa estática.
+- O README usa um SVG autocontido com 48 vistas do carro em perspectiva e partículas animadas, sem JavaScript ou imagens externas. Ele respeita movimento reduzido. O GIF alternativo tem 480 frames a 20 fps, formando uma volta de 24 segundos sem teleporte na emenda. `commit-circuit.png` é a alternativa estática.
 - `assets/circuit-map.json` relaciona cada bloco à data, contagem e nível originais; `data/contributions.json` guarda a fonte e a data da atualização.
 
 ## Atualizar localmente
