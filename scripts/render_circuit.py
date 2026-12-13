@@ -146,6 +146,7 @@ CURB = 39
 WALL = 45
 STRIPE = 8
 START = 229.0
+GANTRY = fx.Gantry(pose(START,56)[:2],pose(START,-56)[:2])
 
 
 def boundary(start, end, offset, lift=0, spacing=4):
@@ -266,7 +267,7 @@ def draw_board(data):
     billboard(c, 105, 206, -.52, ('React', 'TS'), font)
     billboard(c, 797, 165, .31, ('LO', 'Node.js'), font)
     mapping = draw_course(c, data)
-    gantry(c, pose(START, 48)[:2], pose(START, -50)[:2], font, fx.SIGN)
+    gantry(c, GANTRY, font)
     board = c.finish()
     draw = ImageDraw.Draw(board)
     draw.text((38, 22), "Circuito de Commits", font=font(31, True), fill=TEXT)
@@ -496,7 +497,7 @@ def draw_frame(board, car, mapping, progress, *, wake=True, number=1, since=1.):
     frame = board.convert("RGBA")
     t = progress % 1
     distance = LAP.distance(t)
-    fx.draw_sign(frame, number)
+    fx.draw_sign(frame,GANTRY, number)
     if wake:
         draw_wake(frame, mapping, t, since)
         fx.draw_crowd(frame, t, since)
@@ -508,7 +509,7 @@ def draw_frame(board, car, mapping, progress, *, wake=True, number=1, since=1.):
 
 def grid_frame(board, car, seconds, duration):
     frame = board.convert("RGBA")
-    fx.draw_sign(frame, 1, fx.red_count(seconds))
+    fx.draw_sign(frame,GANTRY, 1, fx.red_count(seconds))
     f = (seconds-LIGHTS)/(LAP.launch*duration)
     draw_car(frame,car,LAP.grid(f),0)
     return frame.convert("RGB")
@@ -595,7 +596,7 @@ def circuit_markup(board, car, mapping, frames):
   <g id="parked" clip-path="url(#view-window)"><use transform="translate({first_view})" xlink:href="#turntable"/></g>
 </defs>
 <g class="race-moving">
-  {fx.sign_markup(duration,LAP,uri)}
+  {fx.sign_markup(GANTRY,duration,LAP,uri)}
   {reflection_markup(x, y, duration)}
   <g fill-opacity=".59" stroke-opacity=".88" stroke-width="1">{tiles}</g>
   <g transform="translate({x:.2f} {y:.2f})">
@@ -619,7 +620,7 @@ def circuit_markup(board, car, mapping, frames):
     </g>
   </g>
 </g>
-<g class="race-still">{fx.sign_markup(duration,LAP,uri,static=True)}
+<g class="race-still">{fx.sign_markup(GANTRY,duration,LAP,uri,static=True)}
   <use xlink:href="#parked" transform="translate({x:.2f} {y:.2f})"/>
 </g>'''
 
@@ -661,7 +662,7 @@ def preview(board, car, mapping, frames):
         clock = stop-coast*(1-f)**2
         distance = LAP.distance(clock)
         frame = board.convert('RGBA')
-        fx.draw_sign(frame,2)
+        fx.draw_sign(frame,GANTRY,2)
         wake = frame.copy()
         draw_wake(wake,mapping,clock,1.)
         fx.draw_crowd(wake,clock)

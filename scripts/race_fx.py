@@ -11,16 +11,48 @@ from race_timing import LAPS, LIGHTS, RED_TIMES
 # lower right, bottom, lower left, upper left, middle.
 GLYPHS = ('012345','12','01643','01623','5612','05623','056234','012','0123456','012356')
 GREEN = '#d4ff45'
-SIGN = (317,379)
 FLASH = .36
 # End of the straight, the stand outside the first hairpin and the home straight.
 CAMERAS = ((.42,390,580),(1.19,461,608),(5.43,926,282),(6.3,863,299),
            (6.97,818,311),(22.44,157,485),(23.36,232,511),(23.96,308,548))
 
 
+class Gantry:
+    """A common local display plane for the cabinet, digits and start lights."""
+
+    sockets = tuple((-32+16*i,12,t) for i,t in enumerate(RED_TIMES))
+
+    def __init__(self, near, far, height=110, width=1.24, tilt=.32):
+        self.far = far
+        self.x = round((near[0]+far[0])/2)
+        self.y = round((near[1]+far[1])/2-height)
+        # The cabinet flares slightly beyond both kerbs for legibility at profile size.
+        self.a = (far[0]-near[0])*width/100
+        self.b = (far[1]-near[1])/100
+        self.c, self.d = tilt, .92
+
+    def project(self, u, v, depth=0):
+        return (self.x + self.a*u + self.c*v - depth,
+                self.y + self.b*u + self.d*v - depth*.42)
+
+    @property
+    def matrix(self):
+        return f'matrix({self.a:.8f} {self.b:.8f} {self.c:g} {self.d:g} {self.x} {self.y})'
+
+    def warp(self, image, scale=1):
+        """Map a centred texture to the same plane as the native SVG elements."""
+        a,b,c,d = self.a,self.b,self.c,self.d
+        determinant = a*d-b*c
+        r = 80*scale
+        k = image.width/(128*scale)/determinant
+        inverse = (d*k, -c*k, image.width/2-r*(d-c)*k,
+                   -b*k, a*k, image.height/2-r*(a-b)*k)
+        return image.transform((2*r, 2*r), Image.Transform.AFFINE, inverse, Image.Resampling.BICUBIC)
+
+
 def segments():
     for digit in range(2):
-        x,y = SIGN[0]+9+15*digit, SIGN[1]-14
+        x,y = 10+16*digit,-15
         for i,(u,v,w,h) in enumerate(((1,0,8,2),(9,1,2,7),(9,9,2,7),(1,15,8,2),
                                        (0,9,2,7),(0,1,2,7),(1,7,8,2))):
             yield digit, str(i), x+u, y+v, w, h
@@ -32,11 +64,6 @@ def active(number, digit, seg):
 
 def red_count(seconds):
     return sum(seconds >= t for t in RED_TIMES) if seconds < LIGHTS else 0
-
-
-def lamps():
-    for i,t in enumerate(RED_TIMES):
-        yield SIGN[0]-32+16*i, SIGN[1]+13, t
 
 
 @lru_cache(maxsize=2)
@@ -64,12 +91,24 @@ def mix(frame, image, xy, opacity):
     frame.alpha_composite(image,xy)
 
 
-def draw_sign(frame, number, reds=0):
-    draw = ImageDraw.Draw(frame)
+@lru_cache(maxsize=24)
+def projected_leds(sign, number, reds):
+    scale = 4
+    mask = Image.new('RGBA',(128*scale,80*scale))
+    draw = ImageDraw.Draw(mask)
     for digit,seg,x,y,w,h in segments():
-        draw.rectangle((x,y,x+w-1,y+h-1), GREEN if active(number,digit,seg) else '#23291a')
-    for x,y,_ in list(lamps())[:reds]:
-        frame.alpha_composite(flare(True),(x-18,y-18))
+        if active(number,digit,seg):
+            a,b = (64+x)*scale,(40+y)*scale
+            draw.rectangle((a,b,a+w*scale-1,b+h*scale-1),GREEN)
+    if reds:
+        lamp = flare(True).resize((37*scale,37*scale),Image.Resampling.BICUBIC)
+        for x,y,_ in sign.sockets[:reds]:
+            mask.alpha_composite(lamp,(round((64+x-18.5)*scale),round((40+y-18.5)*scale)))
+    return sign.warp(mask,scale).resize((160,160),Image.Resampling.LANCZOS)
+
+
+def draw_sign(frame, sign, number, reds=0):
+    frame.alpha_composite(projected_leds(sign,number,reds),(sign.x-80,sign.y-80))
 
 
 def draw_crowd(frame, t, since=1.):
@@ -79,8 +118,8 @@ def draw_crowd(frame, t, since=1.):
             mix(frame,flare(False),(x-18,y-18),min(1,age/.07,(FLASH-age)/.29))
 
 
-def sign_markup(duration, lap, uri, *, static=False):
-    parts = []
+def sign_markup(sign, duration, lap, uri, *, static=False):
+    parts = [f'<g class="timing-panel" transform="{sign.matrix}">']
     for digit,seg,x,y,w,h in segments():
         initial = int(active(1,digit,seg))
         if static and not initial:
@@ -96,14 +135,15 @@ def sign_markup(duration, lap, uri, *, static=False):
                          f'dur="{duration*LAPS:g}s" repeatCount="indefinite"/>')
         parts.append('</rect>')
     if static:
-        return ''.join(parts)
+        return ''.join(parts)+'</g>'
     parts.append('<defs>')
     for name, red in [('lamp',True),('camera',False)]:
         parts.append(f'<image id="{name}" width="37" height="37" xlink:href="{uri(flare(red))}"/>')
     parts.append('</defs>')
-    for x,y,sec in lamps():
-        parts.append(f'<use xlink:href="#lamp" x="{x-18}" y="{y-18}" opacity="0">'
+    for x,y,sec in sign.sockets:
+        parts.append(f'<use xlink:href="#lamp" x="{x-18.5}" y="{y-18.5}" opacity="0">'
                      f'<set attributeName="opacity" to="1" begin="{sec:g}s" dur="{LIGHTS-sec:.3f}s"/></use>')
+    parts.append('</g>')
     for sec,x,y in CAMERAS:
         start = lap.origin(duration)+sec*duration/24
         parts.append(f'<use xlink:href="#camera" x="{x-18}" y="{y-18}" opacity="0">'

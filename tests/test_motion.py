@@ -146,10 +146,13 @@ class MotionTests(unittest.TestCase):
         moving = root.find('g[@class="race-moving"]')
         static = root.find('g[@class="race-still"]')
         self.assertFalse(any(e.tag.startswith("animate") or e.tag == "set" for e in static.iter()))
-        self.assertEqual(len(moving.findall('use/set')),5)
+        display = moving.find('g[@class="timing-panel"]')
+        for group in (moving,static):
+            self.assertEqual(group.find('g[@class="timing-panel"]').get('transform'),race.GANTRY.matrix)
+        self.assertEqual(len(display.findall('use/set')),5)
         self.assertTrue(all(abs(float(m.get('begin')[:-1])+float(m.get('dur')[:-1])-2.4)<.001
-                            for m in moving.findall('use/set')))
-        counter = moving.findall('rect/animate')
+                            for m in display.findall('use/set')))
+        counter = display.findall('rect/animate')
         self.assertEqual(len(counter),14)
         for anim,(digit,segment,*_) in zip(counter,fx.segments()):
             self.assertAlmostEqual(float(anim.get('begin')[:-1]),start)
@@ -162,6 +165,28 @@ class MotionTests(unittest.TestCase):
         self.assertEqual(len(set(fx.GLYPHS)),10)
         self.assertEqual(len({tuple(fx.active(n,d,s) for d,s,*_ in fx.segments())
                               for n in range(1,100)}),99)
+
+    def test_gantry_lights_follow_the_display_and_clear_the_road(self):
+        g = race.GANTRY
+        left, right = g.project(-48,0), g.project(48,0)
+        self.assertLess(left[0], right[0])
+        self.assertGreater(left[1], right[1])
+        for u in (-51,51):
+            x,y = g.project(u,22)
+            tx,ty,angle = race.pose(race.START,-race.WALL)
+            self.assertLess(y,ty+math.tan(angle)*(x-tx))
+        for count in range(6):
+            frame = self.board.convert("RGBA")
+            race.fx.draw_sign(frame,g,1,reds=count)
+            for i,(u,v,_) in enumerate(g.sockets):
+                xy = tuple(round(k) for k in g.project(u,v))
+                self.assertEqual(frame.getpixel(xy)[0] > 200, i < count)
+        for number in (1,2,10,88,99):
+            leds = race.fx.projected_leds(g,number,0)
+            for digit,seg,u,v,w,h in race.fx.segments():
+                x,y = g.project(u+w/2,v+h/2)
+                pixel = leds.getpixel((int(x-g.x+80),int(y-g.y+80)))
+                self.assertEqual(pixel[3] > 100,race.fx.active(number,digit,seg))
 
     def test_calendar_summary_and_statistical_ties(self):
         days = [dict(date='2026-01-0'+str(i+1),count=n) for i,n in enumerate([5,0,4,5])]

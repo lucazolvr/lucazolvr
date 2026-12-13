@@ -268,33 +268,47 @@ def billboard(c, x, y, slope, names, font):
         c.im.paste('#c0c2ca',(round(a*scale),round((b-h+dy)*scale)),mask)
 
 
-def gantry(c, near, far, font, sign):
-    """The scoreboard hangs from a cantilever on the pit side of the stripe."""
-    x,y = far
-    for u in (-3,3):
-        c.line([(x+u,y),(x+u,y-98)],'#aaaeb9',1.5)
-    for i in range(0,91,9):
-        c.line([(x-3,y-i),(x+3,y-i-9),(x-3,y-i-9)],'#7e828a',.87)
-    c.face([(x-6,y),(x+6,y),(x+5,y-6),(x-5,y-6)],'#343640','#91949f')
-    u,v = near
-    def pt(t,h):
-        return (x+(u-x)*t, y+(v-y)*t-h)
-    c.face([pt(0,80),pt(1,80),pt(1,68),pt(0,68)],'#14151a','#989da5',1.2)
-    c.face([pt(0,80),pt(1,80),(u-5,v-101),(x-5,y-101)],'#30323a','#91939b')
-    for j in range(8):
-        c.line([pt(j/8,68),pt((j+.5)/8,80),pt((j+1)/8,68)],'#a2a5ac',1)
-    c.line([pt(0,69),pt(.29,68),pt(0,53)],'#999da7',1.45)
-    # LCD bezel and the bank of five lamps. The digits are separate sprites.
-    a,b = sign
-    for dx,dy in ((-4,-4),(0,0)):
-        c.face([(a+dx+x,b+dy+y) for x,y in [
-            (-50,-17),(-45,-22),(45,-22),(50,-17),(50,17),(45,22),(-45,22),(-50,17)]],
-            '#111218' if dx==0 else '#343640', '#a1a3ad',1)
-    c.line([(a-39,b-18),(a+39,b-18)],'#575962',.8)
-    c.line([(a-39,b+5),(a+39,b+5)],'#46474d',.8)
-    for i in range(5):
-        xx,yy = a-32+i*16, b+13
-        c.draw.ellipse(c.path([(xx-5,yy-5),(xx+5,yy+5)]),fill='#332128', outline='#6b444a',width=2)
-    c.draw.text(c.path([(a-32,b-6)])[0], 'LAP', '#e0e1e6', font=font(16*c.scale,True),anchor='lm')
+def gantry(c, sign, font):
+    """A trussed cantilever with a recessed timing panel in the crossbeam."""
+    p = sign.project
+    x,y = sign.far
+    # A single pit-wall support keeps the racing line clear in this projection.
+    top = p(46,16,5)[1]
+    n = max(1, round((y-top)/10))
+    step = (y-top)/n
+    for side in (-1,1):
+        c.line([(x+side*4,y),(x+side*4,top)],'#a3a6af',1.4)
+    for i in range(n):
+        h = y-i*step
+        c.line([(x-4,h),(x+4,h-step),(x-4,h-step)],'#767b86',.95)
+        c.line([(x-4,h),(x+4,h)],'#777b85',.65)
+    c.face([(x-7,y),(x+7,y),(x+6,y-7),(x-6,y-7)],'#343640','#91949f')
+    # Underslung triangular gusset ties the tower into the lower spar.
+    for t in (3,9):
+        c.line([p(-5,22,t),(x+3-t*.45,y-25),p(45,22,t)],'#9096a1',1.4)
+    a,b = p(-5,22,3)
+    for i in range(1,5):
+        u,v = p(-5+i*8,22,3)
+        c.line([(u,v),(u,b+(y-25-b)*(u-a)/(x+1.65-a))],'#767b85',.9)
+    # Exposed upper flange, end cap and a reinforced channel along the face.
+    c.face([p(-51,-22),p(51,-22),p(51,-22,10),p(-51,-22,10)],'#32353c','#a4a9b5',1)
+    for i in range(-50,50,10):
+        c.line([p(i,-22),p(i+5,-22,10),p(i+10,-22)],'#8c9099',.75)
+    c.face([p(-51,-22),p(-51,22),p(-51,22,10),p(-51,-22,10)],'#16171c','#878d99')
+    for j in (-22,-8,6):
+        c.line([p(-51,j,9),p(-51,j+14),p(-51,j+14,9)],'#7c828c',.7)
+    for w,h,col,line in [(51,22,'#272930','#b6bbc4'),(48,19.5,'#0a0b0f','#747884')]:
+        c.face([p(-w,-h),p(w,-h),p(w,h),p(-w,h)],col,line,.9)
+    c.line([p(-47,5),p(47,5)],'#484d56',.9)
     for j in range(3):
-        c.line([(a-46+j*3,b-1),(a-43+j*3,b-11)],'#a6a8b1',1.15)
+        u = -44+3.6*j
+        c.line([p(u,0),p(u+3.8,-13)],'#a6abb7',1.6)
+    size = c.scale
+    face = Image.new('RGBA',(128*size, 80*size))
+    d = ImageDraw.Draw(face)
+    d.text((33*size,33*size),'LAP','#f2f3f8',font=font(17*size,True),anchor='lm')
+    for dx,dy,_ in sign.sockets:
+        u,v = 64+dx,40+dy
+        d.ellipse(c.path([(u-5.4,v-5.4),(u+5.4,v+5.4)]),fill='#321f25',outline='#734d53',width=2)
+    inset = sign.warp(face, size)
+    c.im.paste(inset,((sign.x-80)*size,(sign.y-80)*size),inset)
