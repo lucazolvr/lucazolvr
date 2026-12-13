@@ -1,13 +1,12 @@
-import importlib.util
+import sys
 import json
 import math
 import unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-spec=importlib.util.spec_from_file_location('circuit',ROOT/'scripts/render_circuit.py')
-circuit=importlib.util.module_from_spec(spec)
-spec.loader.exec_module(circuit)
+sys.path.insert(0, str(ROOT / 'scripts'))
+import render_circuit as circuit
 
 
 class CircuitTests(unittest.TestCase):
@@ -25,9 +24,31 @@ class CircuitTests(unittest.TestCase):
         self.assertLess(math.dist(start[:2],end[:2]),.02)
         self.assertLess(abs(start[2]-end[2]),.03)
         for distance in range(math.ceil(circuit.LENGTH)):
-            for offset in (-36,36):
+            for offset in (-47,47):
                 x,y,_=circuit.pose(distance,offset)
-                self.assertTrue(0<x<circuit.W and 75<y<520)
+                self.assertTrue(20<x<circuit.W-20 and 100<y<circuit.H-90)
+
+    def test_every_tile_keeps_its_area_and_clears_the_finish_line(self):
+        for count in (350, 364, 365, 366, 371):
+            step = circuit.span(count)
+            for index in range(count):
+                column, lane = divmod(index, 3)
+                d = circuit.column_start(column, step)
+                relative = (d-circuit.START) % circuit.LENGTH
+                self.assertGreaterEqual(relative, circuit.STRIPE/2 - 1e-6)
+                self.assertLessEqual(relative + step, circuit.LENGTH - circuit.STRIPE/2 + 1e-6)
+                tile = circuit.road_tile(d+.8, step-1.6, *circuit.tile_limits(lane))
+                area = sum(x*v-y*u for (x,y),(u,v) in zip(tile,tile[1:]+tile[:1]))/2
+                self.assertGreater(area,180)
+
+    def test_pit_straight_and_chicane_do_not_intersect(self):
+        # Non-neighbouring sections must clear the track width in ground coordinates.
+        samples = range(0, int(circuit.LENGTH), 6)
+        ground = [(x,y/circuit.GROUND) for d in samples for x,y,_ in [circuit.pose(d)]]
+        for i, a in enumerate(ground):
+            for j in range(i+26,len(ground)):
+                if circuit.LENGTH - (samples[j] - samples[i]) > 150:
+                    self.assertGreater(math.dist(a,ground[j]), 2*circuit.WALL + 2)
 
     def test_missing_or_duplicate_dates_cannot_become_fake_activity(self):
         data=json.loads((ROOT/'data/contributions.json').read_text(encoding='utf-8'))

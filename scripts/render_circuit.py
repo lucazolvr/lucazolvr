@@ -19,11 +19,11 @@ from pathlib import Path
 from random import Random
 from urllib.request import Request, urlopen
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "https://github.com/users/lucazolvr/contributions"
-W, H, FPS, FRAMES = 1000, 610, 20, 480
+W, H, FPS, FRAMES = 1000, 760, 20, 480
 COLORS = ("#28292e", "#168889", "#9778e9", "#ff69af", "#d4ff45")
 BG, TEXT, MUTED, ACCENT = "#101012", "#f6f6f6", "#c2c2c8", "#d4ff45"
 
@@ -84,18 +84,28 @@ def cubic(a, b, c, d, t):
 
 
 SEGMENTS = (
-    ((145, 386), (270, 386), (480, 386), (610, 386)),
-    ((610, 386), (740, 386), (792, 358), (792, 296)),
-    ((792, 296), (792, 241), (735, 230), (670, 230)),
-    ((670, 230), (620, 230), (566, 230), (520, 230)),
-    ((520, 230), (449, 230), (420, 206), (420, 167)),
-    ((420, 167), (420, 126), (475, 114), (550, 114)),
-    ((550, 114), (600, 114), (659, 114), (710, 114)),
-    ((710, 114), (823, 114), (916, 132), (916, 270)),
-    ((916, 270), (916, 427), (842, 476), (690, 476)),
-    ((690, 476), (510, 476), (280, 476), (145, 476)),
-    ((145, 476), (24, 476), (24, 386), (145, 386)),
+    # Grandstand straight and the long left turn past the pit exit.
+    ((137, 392), (303, 462), (469, 532), (635, 602)),
+    ((635, 602), (715, 635.735), (776, 623), (839, 579)),
+    ((839, 579), (888, 544.778), (928, 506), (928, 454)),
+    ((928, 454), (928, 394), (864, 370), (787, 392)),
+    ((787, 392), (738, 406), (701, 423), (651, 423)),
+    # Inner switchback and the uphill sweep.
+    ((651, 423), (589, 423), (546, 399), (546, 358)),
+    ((546, 358), (546, 316), (585, 301), (644, 278)),
+    ((644, 278), (709, 252.661), (759, 238), (759, 195)),
+    ((759, 195), (759, 153), (696.8, 140.6), (632, 155)),
+    # Offset chicane on the back straight, then the final hairpin.
+    ((632, 155), (564.5, 170), (526, 221), (462, 221)),
+    ((462, 221), (404, 221), (394, 179), (336, 179)),
+    ((336, 179), (285, 179), (255, 204), (206, 229)),
+    ((206, 229), (128, 268.796), (74, 286), (74, 327)),
+    ((74, 327), (74, 357), (96, 374.711), (137, 392)),
 )
+
+
+# The path is in screen coordinates. Compute lane normals before flattening the ground.
+GROUND = .72
 
 
 def make_track():
@@ -118,8 +128,9 @@ def pose(distance, offset=0):
     a, b = POINTS[index:index+2]
     fraction = (distance-DISTANCES[index])/(DISTANCES[index+1]-DISTANCES[index])
     angle = math.atan2(b[1]-a[1], b[0]-a[0])
-    return (a[0]+(b[0]-a[0])*fraction-math.sin(angle)*offset,
-            a[1]+(b[1]-a[1])*fraction+math.cos(angle)*offset, angle)
+    yaw = math.atan2(b[1]-a[1], (b[0]-a[0])*GROUND)
+    return (a[0]+(b[0]-a[0])*fraction-math.sin(yaw)*offset,
+            a[1]+(b[1]-a[1])*fraction+math.cos(yaw)*offset*GROUND, angle)
 
 
 def road_tile(distance, length, low, high):
@@ -127,66 +138,140 @@ def road_tile(distance, length, low, high):
         pose(distance+length*step/4, high)[:2] for step in range(4, -1, -1)]
 
 
-def draw_board(data, *, transparent=False):
-    board = Image.new("RGBA", (W, H)) if transparent else Image.new("RGB", (W, H), BG)
-    draw = ImageDraw.Draw(board)
-    # Sparse print texture concentrated around the actual road, not a rectangular backdrop.
-    if not transparent:
-        for y in range(100, 525, 8):
-            for x in range(30, 970, 8):
-                intensity = math.exp(-((x-710)/340)**2-((y-330)/180)**2)
-                if intensity > .16:
-                    color = tuple(round(a+(b-a)*intensity*.34) for a, b in zip((16,16,18),(100,100,106)))
-                    draw.rectangle((x,y,x+1,y+1), fill=color)
-    draw.text((38, 27), "Circuito de Commits", font=font(32, True), fill=TEXT)
-    draw.text((38, 69), "Cada bloco representa um dia.", font=font(18), fill=MUTED)
-    draw.text((38, 139), f'{data["total"]:,}'.replace(',', '.'), font=font(52, True), fill=ACCENT)
-    draw.text((39, 200), "contribuições no período", font=font(19), fill=TEXT)
-    active_days = sum(day['count'] > 0 for day in data['days'])
-    current_streak = longest_streak = 0
-    for day in data['days']:
-        current_streak = current_streak+1 if day['count'] else 0
-        longest_streak = max(longest_streak,current_streak)
-    draw.text((39, 232), str(active_days), font=font(26, True), fill=TEXT)
-    draw.text((173, 232), f'{longest_streak} dias', font=font(26, True), fill=TEXT)
-    draw.text((39, 264), "dias ativos", font=font(17), fill=MUTED)
-    draw.text((173, 264), "maior sequência", font=font(17), fill=MUTED)
-    draw.line(POINTS, fill="#09090c", width=76, joint="curve")
-    # Discrete curbs, continuously following the racing line.
-    for index in range(math.ceil(LENGTH/13)):
-        d = index*13
+LANE = 23
+CURB = 39
+WALL = 45
+STRIPE = 8
+START = 229.0
+
+
+def boundary(start, end, offset, lift=0, spacing=4):
+    steps = max(1, math.ceil((end-start)/spacing))
+    points = [pose(start+(end-start)*i/steps,offset) for i in range(steps+1)]
+    return [(x,y-lift) for x,y,_ in points]
+
+
+def span(day_count):
+    return (LENGTH - STRIPE) / math.ceil(day_count/3)
+
+
+def column_start(column, step):
+    # Reserve a gap at the line, so even the first and last days are fully visible.
+    return (START + STRIPE/2 + step*column) % LENGTH
+
+
+def tile_limits(lane):
+    return (-1.5 + lane)*LANE + .85, (-.5 + lane)*LANE - .85
+
+
+def draw_course(c, data):
+    days = data['days']
+    # Recessed base and extruded edge. The nearer side catches a little light.
+    for z, width, color in [(-12, 94, '#09090b'),(-8,92,'#27282e'),(-4,92,'#383b40'),(0,92,'#141519')]:
         for side in (-1, 1):
-            draw.polygon(road_tile(d, 11, side*34-2, side*34+2), fill="#b4b6bd" if index % 5 == 0 else "#54555d")
-    columns = math.ceil(len(data["days"])/3)
-    step = LENGTH/columns
+            c.line(boundary(0,LENGTH,side*width/2,z),color,1.2)
+        for d in range(0,math.ceil(LENGTH),14):
+            strip = road_tile(d,14.45,-width/2,width/2)
+            c.face([(x,y-z) for x,y in strip],color)
+    for side in (-1,1):
+        for offset, color in [(46,'#53565e'),(42,'#63666e'),(35,'#989aa1')]:
+            c.line(boundary(0,LENGTH,side*offset), color, .88)
+        # Alternating graphite and silver kerbs on the bends.
+        n = round(LENGTH/11)
+        for i in range(n):
+            d = i*LENGTH/n
+            if d < 515:
+                continue
+            color = '#96989f' if i % 2 else '#31333a'
+            c.face(road_tile(d,LENGTH/n-.3, side*CURB-2.6, side*CURB+2.6),color)
     mapping = []
-    for index, day in enumerate(data["days"]):
+    step = span(len(days))
+    for index, day in enumerate(days):
         column, lane = divmod(index, 3)
-        d, low = column*step+1, -27+lane*18
-        draw.polygon(road_tile(d, step-2, low, low+16), fill=COLORS[day["level"]])
-        mapping.append(dict(**day, column=column, lane=lane, distance=round(d, 3)))
-    # A small start/finish stripe crossing all three contribution lanes.
-    for row in range(10):
-        for col in range(2):
-            draw.polygon(road_tile(47+col*4, 4, -29+row*6, -23+row*6),
-                         fill="#f6f6f6" if (row+col)%2 else "#17171b")
-    draw.text((145, 308), "LARGADA / CHEGADA", font=font(13, True), fill=ACCENT)
-    draw.text((38, 533), "MENOS", font=font(13, True), fill=MUTED)
+        d = column_start(column, step)
+        low, high = tile_limits(lane)
+        vertices = road_tile(d+.8, step-1.6, low, high)
+        level = day['level']
+        # A bevel on the far edges and a dark seam on the other two.
+        c.face(vertices, COLORS[level])
+        c.line(vertices[:5], ('#505259','#58c6c6','#c3a8ff','#ffacd6','#ecffa0')[level], .72)
+        c.line(vertices[4:6], ('#34363d','#36a8ac','#ad90fe','#ff92c9','#dcff6c')[level], .7)
+        c.line(vertices[5:], ('#1d1e23','#105f62','#654bb2','#c14884','#95b72d')[level], 1.2)
+        mapping.append(dict(**day, column=column, lane=lane, distance=round((d+.8)%LENGTH,3)))
+    for i in range(14):
+        for j in range(2):
+            c.face(road_tile(START-STRIPE/2+j*STRIPE/2,STRIPE/2,-35+i*5,-30+i*5), '#f6f6f6' if (i+j)%2 else '#0b0c0f')
+    # Staggered grid slots on the straight.
+    for i in range(9):
+        d = START-17-22*i
+        s = -1 if i%2 else 1
+        c.line([pose(k,l*s)[:2] for k,l in [(d-8,13),(d,13),(d,31),(d-8,31)]],
+               '#a5a7ae', .84)
+    for side,begin,end in walls():
+        height = 6 if side>0 else 9
+        upper = boundary(begin,end,side*WALL,height)
+        base = boundary(begin,end,side*WALL)
+        for i in range(len(base)-1):
+            c.face([base[i],base[i+1],upper[i+1],upper[i]],'#23252a')
+        for h, col, width in [(0,'#45474e',.7),(height-2,'#60626b',.65),(height,'#999ba3',1.05)]:
+            c.line(boundary(begin,end,side*WALL,h),col,width)
+        for k in range(int(begin),int(end),16):
+            x,y,_=pose(k,side*WALL)
+            c.line([(x,y),(x,y-height)],'#75777d',.65)
+    # Raised wire fencing along selected outside edges.
+    for a,b in [(35,363),(587,902),(1530,1815),(2140,2410)]:
+        for z in (13,19):
+            c.line(boundary(a,b,WALL,z),'#63666d',.6)
+        for d in range(a,b,16):
+            x,y,_=pose(d,WALL)
+            c.line([(x,y-6),(x,y-19),(x+1.5,y-22)],'#73767e',.76)
+    return mapping
+
+
+def walls():
+    return [(1,0,LENGTH),(-1,73,440),(-1,516,LENGTH-6)]
+
+
+def draw_board(data):
+    if __package__:
+        from .paddock import Canvas, scene
+    else:
+        from paddock import Canvas, scene
+
+    c = Canvas(W,H,BG)
+    scene(c, lambda d, offset: pose(d,offset)[:2])
+    mapping = draw_course(c, data)
+    board = c.finish()
+    draw = ImageDraw.Draw(board)
+    draw.text((38, 22), "Circuito de Commits", font=font(31, True), fill=TEXT)
+    draw.text((39, 68), "Cada bloco representa um dia.", font=font(18), fill=MUTED)
+    active_days = sum(day['count'] > 0 for day in data['days'])
+    streak = longest = 0
+    for day in data['days']:
+        streak = streak+1 if day['count'] else 0
+        longest = max(longest,streak)
+    stats = [(466, f'{data["total"]:,}'.replace(',', '.'), "contribuições", ACCENT),
+             (656, str(active_days), "dias ativos", TEXT),
+             (814, f'{longest} dias', "maior sequência", TEXT)]
+    for x, value, label, color in stats:
+        draw.line((x-27,31,x-27,87), fill='#393a3f')
+        draw.text((x,22), value, font=font(33,True),fill=color)
+        draw.text((x,68), label, font=font(17),fill=MUTED)
+    draw.text((38, 699), "MENOS", font=font(14, True), fill=MUTED)
     for index, color in enumerate(COLORS):
-        draw.rounded_rectangle((107+index*24,532,124+index*24,549),radius=3,fill=color)
-    draw.text((238, 533), "MAIS", font=font(13, True), fill=MUTED)
-    days = data["days"]
+        draw.rounded_rectangle((111+index*26,698,130+index*26,717),radius=3,fill=color)
+    draw.text((250, 699), "MAIS", font=font(14, True), fill=MUTED)
     def fmt(value):
         return date.fromisoformat(value).strftime('%d/%m/%Y')
+    days = data["days"]
     period = f'{len(days)} dias  ·  {fmt(days[0]["date"])} — {fmt(days[-1]["date"])}'
-    draw.text((W-38-draw.textlength(period,font=font(17)),532),period,font=font(17),fill=MUTED)
-    updated = fmt(data["updatedAt"][:10])
-    draw.text((38, 574), f'github.com/lucazolvr · Atualizado em {updated}', font=font(17), fill=MUTED)
+    draw.text((W-38,697),period,font=font(17),fill=MUTED,anchor='ra')
+    draw.text((38, 731), f'github.com/lucazolvr · Atualizado em {fmt(data["updatedAt"][:10])}',
+              font=font(14),fill=MUTED)
     return board, mapping
 
 
 CAR_SCALE = 4
-START = 47.0
 TRAIL = 202.0
 TILE_INK = ("#ff57a7", "#ac7bff", "#38e2fa", "#ffb438", "#caff43", "#688dff")
 SPARK_INK = ("#fffca8", "#ffb838", "#ff489e", "#ff7de8", "#bf89ff", "#72efff")
@@ -196,7 +281,7 @@ SPARK_INK = ("#fffca8", "#ffb838", "#ff489e", "#ff7de8", "#bf89ff", "#72efff")
 def tile_lights(day_count):
     """Anchor colour to real tile edges. Never invent a cell for a missing day."""
     lights = []
-    step = LENGTH / math.ceil(day_count / 3)
+    step = span(day_count)
     for column in range(math.ceil(day_count / 3)):
         cells = []
         for lane in range(3):
@@ -204,13 +289,13 @@ def tile_lights(day_count):
                 break
             if lane != 1 and (column + lane * 2) % 5 < 3:
                 continue
-            low = -27 + lane * 18
-            vertices = road_tile(column * step + 2, step - 4, low + 1, low + 15)
+            low, high = tile_limits(lane)
+            vertices = road_tile(column_start(column, step) + 1.5, step - 3, low + .7, high - .7)
             color = TILE_INK[(column * 5 + lane * 2 + column // 3) % len(TILE_INK)]
             cells.append((vertices, color))
         if cells:
             # Light up as the rear axle crosses, then cool over several columns.
-            lights.append((((column + .5) * step + 29 - START) % LENGTH, cells))
+            lights.append(((column_start(column, step) + step/2 + 29 - START) % LENGTH, cells))
     return lights
 
 
@@ -238,7 +323,77 @@ def exhaust_height(lag):
     return max(0, 6 - .05*lag)
 
 
+# Colour is confined to the edge of the kerbs and the exposed faces of the rails.
+# One set of strips drives the GIF alpha mask and the native SVG luminance mask.
+REFLECTIONS = ((-34,'#fe47da'), (0,'#ff9c41'), (34,'#dbff35'))
+LIGHT_RADIUS = 66
+
+
+@lru_cache(maxsize=1)
+def rail_strips():
+    strips = []
+    for side, begin, end in walls():
+        z = 6 if side > 0 else 9
+        for offset, height, width, brightness in [
+                (WALL,z/2,7,100), (WALL,z,2.2,255), (39,0,3.8,137)]:
+            strips.append((boundary(begin,end,side*offset,height,5),width,brightness))
+    return strips
+
+
+@lru_cache(maxsize=1)
+def light_mask():
+    mask = Image.new("L", (W*2,H*2))
+    draw = ImageDraw.Draw(mask)
+    for points,width,value in rail_strips():
+        draw.line([(round(2*x),round(2*y)) for x,y in points],fill=value,width=round(width*2))
+    return mask.resize((W,H),Image.Resampling.LANCZOS)
+
+
+@lru_cache(maxsize=1)
+def falloff():
+    r = LIGHT_RADIUS
+    image = Image.new("L",(r*2,r*2))
+    image.putdata([round(255*min(1, max(0,(r-math.hypot(x-r,y-r))/(r-24))))
+                   for y in range(2*r) for x in range(2*r)])
+    return image
+
+
+def reflect(frame, distance):
+    x, y, angle = pose(START + distance)
+    r = LIGHT_RADIUS
+    for shift, color in REFLECTIONS:
+        u = round(x + shift*math.cos(angle))
+        v = round(y + shift*math.sin(angle)-4)
+        bounds = u-r, v-r, u+r, v+r
+        alpha = ImageChops.multiply(light_mask().crop(bounds), falloff())
+        frame.paste(color, bounds, alpha)
+
+
+@lru_cache(maxsize=1)
+def reflection_defs():
+    parts = [f'<mask id="rails" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}">']
+    for points,width,value in rail_strips():
+        path = ' '.join(f'{x:.1f},{y:.1f}' for x,y in points)
+        parts.append(f'<polyline points="{path}" stroke="rgb({value},{value},{value})" '
+                     f'stroke-width="{width}" fill="none"/>')
+    parts.append('</mask>')
+    for i, (_, color) in enumerate(REFLECTIONS):
+        parts.append(f'<radialGradient id="bounce-{i}"><stop offset=".36" stop-color="{color}"/>'
+                     f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></radialGradient>')
+    return ''.join(parts)
+
+
+def reflection_markup(x, y, duration):
+    lights = ''.join(f'<circle cx="{shift}" cy="0" r="{LIGHT_RADIUS}" fill="url(#bounce-{i})"/>'
+                     for i,(shift, _) in enumerate(REFLECTIONS))
+    return (f'<g mask="url(#rails)"><g transform="translate({x:.2f} {y-4:.2f})">'
+            f'<g opacity="0"><set attributeName="opacity" to="1" begin="0s" dur="indefinite"/>'
+            f'<animateMotion rotate="auto" calcMode="paced" dur="{duration:g}s" repeatCount="indefinite">'
+            f'<mpath xlink:href="#lap"/></animateMotion>{lights}</g></g></g>')
+
+
 def draw_wake(frame, mapping, distance):
+    reflect(frame, distance)
     light = Image.new("RGBA", frame.size)
     draw = ImageDraw.Draw(light)
     for start, cells in tile_lights(len(mapping)):
@@ -358,6 +513,8 @@ def circuit_markup(board, car, mapping, frames):
         image.save(buffer, format='PNG', optimize=True)
         return 'data:image/png;base64,' + base64.b64encode(buffer.getvalue()).decode('ascii')
 
+    # Indexed backdrop keeps both self-contained SVGs compact.
+    backdrop = board.quantize(colors=256, method=Image.Quantize.MEDIANCUT)
     duration = frames / FPS
     tiles, sparks = wake_markup(len(mapping), duration)
     x, y, _ = pose(START)
@@ -369,14 +526,16 @@ def circuit_markup(board, car, mapping, frames):
     .race-still{{display:none}}
     @media (prefers-reduced-motion:reduce){{.race-moving{{display:none}}.race-still{{display:inline}}}}
 </style>
-<image width="{W}" height="{H}" xlink:href="{uri(board)}"/>
+<image width="{W}" height="{H}" xlink:href="{uri(backdrop)}"/>
 <defs>
+  {reflection_defs()}
   <path id="lap" d="{motion_path()}"/>
   <clipPath id="view-window"><rect x="{-ox}" y="{-oy}" width="{WIDTH}" height="{HEIGHT}"/></clipPath>
   <image id="turntable" x="{-ox}" y="{-oy}" width="{WIDTH*COLUMNS}" height="{HEIGHT*(VIEWS//COLUMNS)}" xlink:href="{uri(sheet)}"/>
   <g id="parked" clip-path="url(#view-window)"><use xlink:href="#turntable"/></g>
 </defs>
 <g class="race-moving">
+  {reflection_markup(x, y, duration)}
   <g fill-opacity=".59" stroke-opacity=".88" stroke-width="1">{tiles}</g>
   <g transform="translate({x:.2f} {y:.2f})">
     {sparks}
@@ -402,11 +561,11 @@ def write_svg(name, document):
     temporary.replace(target)
 
 
-def render_svg(board, car, mapping, frames):
+def render_svg(markup):
     write_svg('commit-circuit.svg', f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">
 <title id="title">Circuito de Commits — Lucas de Oliveira</title>
-<desc id="desc">Um monoposto neon em perspectiva percorre a pista. Cada bloco representa um dia do calendário de contribuições.</desc>
-{circuit_markup(board, car, mapping, frames)}
+<desc id="desc">Um monoposto neon passa pelos boxes e arquibancadas. Cada placa representa um dia do calendário de contribuições.</desc>
+{markup}
 </svg>''')
 
 
@@ -418,9 +577,9 @@ def render(data, frames=FRAMES):
     car = paint_car(CAR_SCALE)
     still = draw_frame(board, car, mapping, 0, wake=False)
     still.save(ROOT/'assets/commit-circuit.png', optimize=True)
-    render_svg(board, car, mapping, frames)
-    panel_board, _ = draw_board(data, transparent=True)
-    for name, document in profile_svgs(circuit_markup(panel_board, car, mapping, frames)):
+    markup = circuit_markup(board, car, mapping, frames)
+    render_svg(markup)
+    for name, document in profile_svgs(markup):
         write_svg(name, document)
     # One shared palette prevents background flicker and allows tiny GIF delta frames.
     swatches = draw_frame(board, car, mapping, .12)

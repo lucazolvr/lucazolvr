@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from PIL import ImageChops
+from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -29,15 +29,18 @@ class MotionTests(unittest.TestCase):
 
     def test_lights_are_local_and_leave_the_calendar_intact(self):
         original = self.board.copy()
-        for t in (0, .14, .38, .90):
+        for t in (0, .14, .38, .52, .70, .90):
             still = race.draw_frame(self.board, self.car, self.mapping, t, wake=False)
             moving = race.draw_frame(self.board, self.car, self.mapping, t)
             change = ImageChops.difference(still, moving).getbbox()
             self.assertIsNotNone(change)
             x, y, u, v = change
-            self.assertGreater(y, 75)
-            self.assertLess(v, 520)
-            self.assertLess(math.hypot(u-x, v-y), race.TRAIL + 70)
+            self.assertGreater(y, 100)
+            self.assertLess(v, race.H - 90)
+            # The trailing tiles and the nose reflection have different extents.
+            self.assertLess(math.hypot(u-x, v-y), race.TRAIL + 3*race.LIGHT_RADIUS)
+            cx, cy, _ = race.pose(race.START+t*race.LENGTH)
+            self.assertLess(max(abs(u-cx),abs(x-cx),abs(v-cy),abs(y-cy)), race.TRAIL+65)
         self.assertIsNone(ImageChops.difference(original, self.board).getbbox())
 
     def test_svg_motions_share_one_closed_path(self):
@@ -46,8 +49,10 @@ class MotionTests(unittest.TestCase):
         path = root.find('.//path[@id="lap"]').get('d')
         self.assertTrue(path.startswith('M0,0L') and path.endswith('Z'))
         motions = root.findall('.//animateMotion')
-        self.assertEqual(len(motions), len(race.particles()) + 1)
-        # Only the sparks follow the tangent. Rotating the sprite would tip its wheels.
+        self.assertEqual(len(motions), len(race.particles()) + 2)
+        self.assertIsNotNone(root.find('.//mask[@id="rails"]'))
+        self.assertIsNotNone(root.find('.//g[@mask="url(#rails)"]//animateMotion'))
+        # The sparks and reflections follow the tangent. Rotating the sprite would tip its wheels.
         self.assertTrue(all(m.get('rotate') == 'auto' for m in motions[:-1]))
         self.assertEqual(motions[-1].get('rotate'), '0')
         for motion in motions:
@@ -98,18 +103,31 @@ class MotionTests(unittest.TestCase):
             self.assertLess(end[0], side[0]*.65)
             self.assertLess(end[1], side[0]*.8)
 
+    def test_rail_reflections_are_local_and_never_repaint_the_track(self):
+        mask = race.light_mask()
+        for d in (0, 620, 975, 1650, 2250):
+            frame = Image.new("RGB", self.board.size)
+            race.reflect(frame, d)
+            x0,y0,x1,y1 = frame.getbbox()
+            self.assertLessEqual(max(x1-x0, y1-y0), 2*(race.LIGHT_RADIUS+34))
+            spill = ImageChops.multiply(frame.convert('L'),mask.point(lambda v: 255 if not v else 0))
+            self.assertIsNone(spill.getbbox())
+            x,y,_ = race.pose(d + race.START)
+            self.assertEqual(frame.getpixel((round(x),round(y))), (0,0,0))
+
     def test_an_incomplete_last_column_has_no_extra_lights(self):
-        for days in (364, 365, 366):
+        for days in (364,365,366,371):
+            step = race.span(days)
             for start, cells in race.tile_lights(days):
-                position = (start + race.START - 29) % race.LENGTH
-                column = int(position / race.LENGTH * math.ceil(days / 3))
-                for vertices, _ in cells:
-                    x, y, angle = race.pose(position)
-                    offset = sum((b-y)*math.cos(angle) - (a-x)*math.sin(angle)
-                                 for a, b in vertices) / len(vertices)
-                    lane = round((offset + 19) / 18)
-                    self.assertIn(lane, range(3))
-                    self.assertLess(3 * column + lane, days)
+                column = round(((start - 29 - race.STRIPE/2) % race.LENGTH) / step - .5)
+                self.assertIn(column, range(math.ceil(days/3)))
+                d = race.column_start(column, step)
+                expected = []
+                for lane in range(min(3,days - 3*column)):
+                    low,high = race.tile_limits(lane)
+                    expected.append(race.road_tile(d+1.5, step-3, low+.7, high-.7))
+                for vertices,_ in cells:
+                    self.assertIn(vertices,expected)
 
 
 if __name__ == '__main__':

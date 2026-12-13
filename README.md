@@ -2,7 +2,7 @@
   <picture><source media="(max-width: 720px)" srcset="assets/profile-intro-mobile.svg" /><img src="assets/profile-intro.svg" align="top" width="100%" alt="Lucas de Oliveira · @lucazolvr · Desenvolvedor web e mobile" /></picture><br />
   <a href="https://lucazolvr.tech"><picture><source media="(max-width: 720px)" srcset="assets/profile-contact-portfolio-mobile.svg" /><img src="assets/profile-contact-portfolio.svg" align="top" width="25%" alt="Portfólio" /></picture></a><a href="https://www.linkedin.com/in/lucazolvr/"><picture><source media="(max-width: 720px)" srcset="assets/profile-contact-linkedin-mobile.svg" /><img src="assets/profile-contact-linkedin.svg" align="top" width="25%" alt="LinkedIn" /></picture></a><a href="mailto:lucazolvr@gmail.com"><picture><source media="(max-width: 720px)" srcset="assets/profile-contact-email-mobile.svg" /><img src="assets/profile-contact-email.svg" align="top" width="25%" alt="E-mail" /></picture></a><a href="https://www.instagram.com/lucazolvr/"><picture><source media="(max-width: 720px)" srcset="assets/profile-contact-instagram-mobile.svg" /><img src="assets/profile-contact-instagram.svg" align="top" width="25%" alt="Instagram" /></picture></a><br />
   <picture><source media="(max-width: 720px)" srcset="assets/profile-stack-mobile.svg" /><img src="assets/profile-stack.svg" align="top" width="100%" alt="Tecnologias que uso em desenvolvimento web e mobile. Lista em texto abaixo." /></picture><br />
-  <img src="assets/profile-content.svg" align="top" width="100%" alt="Circuito de Commits. O monoposto neon aparece em perspectiva e deixa um rastro de luz nas curvas. Cada bloco da pista representa um dia do calendário de contribuições." />
+  <img src="assets/profile-content.svg" align="top" width="100%" alt="Circuito de Commits. O monoposto neon passa pelos boxes e pelas arquibancadas, deixando um rastro de luz. Cada placa da pista representa um dia de contribuições." />
 </p>
 
 <details>
@@ -19,7 +19,7 @@
   </ul>
   <h3>Circuito de Commits</h3>
   <p>Cada bloco da pista representa um dia do meu calendário de contribuições no GitHub. A contagem inclui as contribuições privadas anonimizadas que aparecem no perfil.</p>
-  <p>O cinza marca dias sem atividade. Turquesa, violeta, rosa e verde-limão indicam os quatro níveis de atividade, do menor ao maior. As luzes que acompanham o carro são temporárias.</p>
+  <p>O cinza marca dias sem atividade. Turquesa, violeta, rosa e verde-limão indicam os quatro níveis de atividade, do menor ao maior. O rastro e os reflexos nas barreiras se apagam depois que o carro passa.</p>
   <img src="assets/commit-circuit.png" width="100%" alt="Circuito de Commits com o monoposto neon parado na linha de largada." />
   <p><a href="https://github.com/lucazolvr?tab=overview">Ver atividade no GitHub</a></p>
   <p><em>O importante é o que se faz, não o que se diz.</em></p>
