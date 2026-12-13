@@ -22,8 +22,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "https://github.com/users/lucazolvr/contributions"
 W, H, FPS, FRAMES = 1000, 610, 20, 480
-COLORS = ("#28213f", "#503777", "#8857bd", "#cba2ef", "#f1ce83")
-BG, TEXT, MUTED, GOLD = "#0d0e20", "#f2edf9", "#bdb2d2", "#efd08f"
+COLORS = ("#28292e", "#168889", "#9778e9", "#ff69af", "#d4ff45")
+BG, TEXT, MUTED, ACCENT = "#101012", "#f6f6f6", "#c2c2c8", "#d4ff45"
 
 
 def font(size, bold=False):
@@ -132,28 +132,27 @@ def draw_board(data, *, transparent=False):
             for x in range(30, 970, 8):
                 intensity = math.exp(-((x-710)/340)**2-((y-330)/180)**2)
                 if intensity > .16:
-                    color = tuple(round(a+(b-a)*intensity*.34) for a, b in zip((13,14,32),(103,66,147)))
+                    color = tuple(round(a+(b-a)*intensity*.34) for a, b in zip((16,16,18),(100,100,106)))
                     draw.rectangle((x,y,x+1,y+1), fill=color)
-    draw.text((38, 27), "Circuito de Commits", font=font(30, True), fill=TEXT)
-    draw.text((38, 69), "Contribuições que constroem o caminho.", font=font(16), fill=MUTED)
-    draw.text((38, 139), f'{data["total"]:,}'.replace(',', '.'), font=font(47, True), fill=GOLD)
-    draw.text((39, 197), "contribuições no período", font=font(16), fill=TEXT)
+    draw.text((38, 27), "Circuito de Commits", font=font(32, True), fill=TEXT)
+    draw.text((38, 69), "Cada bloco representa um dia.", font=font(18), fill=MUTED)
+    draw.text((38, 139), f'{data["total"]:,}'.replace(',', '.'), font=font(52, True), fill=ACCENT)
+    draw.text((39, 200), "contribuições no período", font=font(19), fill=TEXT)
     active_days = sum(day['count'] > 0 for day in data['days'])
     current_streak = longest_streak = 0
     for day in data['days']:
         current_streak = current_streak+1 if day['count'] else 0
         longest_streak = max(longest_streak,current_streak)
-    draw.text((39, 232), str(active_days), font=font(24, True), fill="#cba2ef")
-    draw.text((186, 232), f'{longest_streak} dias', font=font(24, True), fill="#cba2ef")
-    draw.text((39, 264), "dias ativos", font=font(12), fill=MUTED)
-    draw.text((186, 264), "maior sequência", font=font(12), fill=MUTED)
-    draw.text((39, 292), f'{len(data["days"])} dias · um bloco por dia', font=font(12), fill=MUTED)
-    draw.line(POINTS, fill="#0a0918", width=76, joint="curve")
+    draw.text((39, 232), str(active_days), font=font(26, True), fill=TEXT)
+    draw.text((173, 232), f'{longest_streak} dias', font=font(26, True), fill=TEXT)
+    draw.text((39, 264), "dias ativos", font=font(17), fill=MUTED)
+    draw.text((173, 264), "maior sequência", font=font(17), fill=MUTED)
+    draw.line(POINTS, fill="#09090c", width=76, joint="curve")
     # Discrete curbs, continuously following the racing line.
     for index in range(math.ceil(LENGTH/13)):
         d = index*13
         for side in (-1, 1):
-            draw.polygon(road_tile(d, 11, side*34-2, side*34+2), fill=GOLD if index % 5 == 0 else "#7c58aa")
+            draw.polygon(road_tile(d, 11, side*34-2, side*34+2), fill="#b4b6bd" if index % 5 == 0 else "#54555d")
     columns = math.ceil(len(data["days"])/3)
     step = LENGTH/columns
     mapping = []
@@ -166,19 +165,19 @@ def draw_board(data, *, transparent=False):
     for row in range(10):
         for col in range(2):
             draw.polygon(road_tile(47+col*4, 4, -29+row*6, -23+row*6),
-                         fill="#f5eaff" if (row+col)%2 else "#171126")
-    draw.text((163, 311), "LARGADA / CHEGADA", font=font(11, True), fill=GOLD)
-    draw.text((38, 533), "MENOS", font=font(11, True), fill=MUTED)
+                         fill="#f6f6f6" if (row+col)%2 else "#17171b")
+    draw.text((145, 308), "LARGADA / CHEGADA", font=font(13, True), fill=ACCENT)
+    draw.text((38, 533), "MENOS", font=font(13, True), fill=MUTED)
     for index, color in enumerate(COLORS):
-        draw.rounded_rectangle((93+index*24,532,110+index*24,549),radius=3,fill=color)
-    draw.text((222, 533), "MAIS", font=font(11, True), fill=MUTED)
+        draw.rounded_rectangle((107+index*24,532,124+index*24,549),radius=3,fill=color)
+    draw.text((238, 533), "MAIS", font=font(13, True), fill=MUTED)
     days = data["days"]
     def fmt(value):
         return date.fromisoformat(value).strftime('%d/%m/%Y')
-    period = f'{fmt(days[0]["date"])} — {fmt(days[-1]["date"])}'
-    draw.text((W-38-draw.textlength(period,font=font(13)),534),period,font=font(13),fill=MUTED)
+    period = f'{len(days)} dias  ·  {fmt(days[0]["date"])} — {fmt(days[-1]["date"])}'
+    draw.text((W-38-draw.textlength(period,font=font(17)),532),period,font=font(17),fill=MUTED)
     updated = fmt(data["updatedAt"][:10])
-    draw.text((38, 574), f'github.com/lucazolvr · Atualizado em {updated}', font=font(12), fill=MUTED)
+    draw.text((38, 574), f'github.com/lucazolvr · Atualizado em {updated}', font=font(17), fill=MUTED)
     return board, mapping
 
 
@@ -201,7 +200,7 @@ def draw_frame(board, sprites, progress):
     for age in range(5, 0, -1):
         tx, ty, _ = pose(distance-age*6)
         size = 1 if age > 3 else 2
-        draw.rectangle((tx-size,ty-size,tx+size,ty+size), fill=GOLD if age%2 else "#a479d4")
+        draw.rectangle((tx-size,ty-size,tx+size,ty+size), fill=ACCENT if age%2 else "#ff69af")
     sprite = sprites[direction]
     # Baseline is registered at y=174 of the 192px source cells.
     frame.alpha_composite(sprite, (round(x-43),round(y-174/192*86+math.sin(progress*math.tau*36)*.6)))
