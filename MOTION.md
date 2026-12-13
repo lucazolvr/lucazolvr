@@ -1,7 +1,13 @@
-# Motion — Circuito de Commits do perfil
+# Movimento do Circuito de Commits
 
-Preservar o gato, o kart e as 16 vistas aprovadas no portfólio. A pista é a própria visualização dos dados: um dia por bloco, três faixas, percurso cronológico fechado. Não colocar um circuito em volta de um calendário retangular.
+O monoposto do cabeçalho aparece de cima, com o bico verde-limão e a asa traseira magenta. O desenho é gerado em `scripts/monoposto.py` com resolução quatro vezes maior para preservar os detalhes nas curvas.
 
-Um único relógio controla o percurso e a suspensão de menos de um pixel. Parametrização por distância mantém a velocidade constante, inclusive nas curvas; a volta se fecha sem teleportar. Nenhum clarão, mudança aleatória por frame ou fundo pulsante. Só o kart e um pequeno escape de pixels se movem.
+## Uma volta
 
-Destino: SVG autocontido dentro de README do GitHub, com interpolação SMIL e sprites embutidos, sem JavaScript, canvas ou recursos externos. O SVG troca para uma imagem estática em `prefers-reduced-motion`. Também gerar GIF e fornecer PNG estático no README. O site não é alterado.
+O carro leva 24 segundos para completar a volta. O SVG posiciona e gira o carro com `animateMotion` no traçado definido por `SEGMENTS`. A reta é dividida na linha de largada para que a animação possa recomeçar sem salto. O GIF usa a mesma linha, amostrada por distância em 480 quadros a 20 fps.
+
+## Rastro
+
+Cada grupo de faíscas segue o percurso com um pequeno atraso. As partículas se afastam da asa traseira e perdem intensidade. Os blocos de luz ficam presos ao asfalto e se apagam em cerca de 1,7 segundo. O efeito é desenhado por cima do calendário. Cada dia conserva a data, a contagem e a cor de contribuição originais. O último trecho só acende os blocos que correspondem a dias reais.
+
+O perfil e a pista independente compartilham a animação em SVG, sem JavaScript ou recursos externos. Com `prefers-reduced-motion`, a versão estática exibe o carro na largada sem o rastro. O PNG no README oferece a mesma leitura.

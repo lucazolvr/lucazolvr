@@ -14,10 +14,12 @@ import io
 import math
 import re
 from datetime import date, datetime, timezone
+from functools import lru_cache
 from pathlib import Path
+from random import Random
 from urllib.request import Request, urlopen
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "https://github.com/users/lucazolvr/contributions"
@@ -81,22 +83,24 @@ def cubic(a, b, c, d, t):
     return tuple((1-t)**3*a[k]+3*(1-t)**2*t*b[k]+3*(1-t)*t*t*c[k]+t**3*d[k] for k in (0, 1))
 
 
+SEGMENTS = (
+    ((145, 386), (270, 386), (480, 386), (610, 386)),
+    ((610, 386), (740, 386), (792, 358), (792, 296)),
+    ((792, 296), (792, 241), (735, 230), (670, 230)),
+    ((670, 230), (620, 230), (566, 230), (520, 230)),
+    ((520, 230), (449, 230), (420, 206), (420, 167)),
+    ((420, 167), (420, 126), (475, 114), (550, 114)),
+    ((550, 114), (600, 114), (659, 114), (710, 114)),
+    ((710, 114), (823, 114), (916, 132), (916, 270)),
+    ((916, 270), (916, 427), (842, 476), (690, 476)),
+    ((690, 476), (510, 476), (280, 476), (145, 476)),
+    ((145, 476), (24, 476), (24, 386), (145, 386)),
+)
+
+
 def make_track():
-    # Closed racing line with an infield chicane; sampled by distance for a seamless lap.
-    segments = [
-        ((145, 386), (270, 386), (480, 386), (610, 386)),
-        ((610, 386), (740, 386), (792, 358), (792, 296)),
-        ((792, 296), (792, 241), (735, 230), (670, 230)),
-        ((670, 230), (620, 230), (566, 230), (520, 230)),
-        ((520, 230), (449, 230), (420, 206), (420, 167)),
-        ((420, 167), (420, 126), (475, 114), (550, 114)),
-        ((550, 114), (600, 114), (659, 114), (710, 114)),
-        ((710, 114), (823, 114), (916, 132), (916, 270)),
-        ((916, 270), (916, 427), (842, 476), (690, 476)),
-        ((690, 476), (510, 476), (280, 476), (145, 476)),
-        ((145, 476), (24, 476), (24, 386), (145, 386)),
-    ]
-    points = [cubic(*segment, step/100) for segment in segments for step in range(100)]
+    # Closed racing line with an infield chicane, sampled by distance.
+    points = [cubic(*segment, step/100) for segment in SEGMENTS for step in range(100)]
     points.append(points[0])
     distances = [0.0]
     for a, b in zip(points, points[1:]):
@@ -181,66 +185,171 @@ def draw_board(data, *, transparent=False):
     return board, mapping
 
 
-def load_sprites():
-    # Same authored 16-direction cat/kart turntable as the portfolio.
-    sprites = []
-    for index in range(16):
-        with Image.open(ROOT/f'assets/kart/direction-{index:02}.webp') as source:
-            sprites.append(source.convert("RGBA").resize((86,86), Image.Resampling.NEAREST))
-    return sprites
+CAR_SCALE = 4
+START = 47.0
+TRAIL = 202.0
+TILE_INK = ("#ff57a7", "#ac7bff", "#38e2fa", "#ffb438", "#caff43", "#688dff")
+SPARK_INK = ("#fffca8", "#ffb838", "#ff489e", "#ff7de8", "#bf89ff", "#72efff")
 
 
-def draw_frame(board, sprites, progress):
-    frame = board.copy().convert("RGBA")
-    draw = ImageDraw.Draw(frame)
-    distance = progress*LENGTH+47
-    x, y, angle = pose(distance)
-    direction = round(math.degrees(angle)/22.5) % 16
-    # Follow the track tangent with a small pixel exhaust, never a screen-wide effect.
-    for age in range(5, 0, -1):
-        tx, ty, _ = pose(distance-age*6)
-        size = 1 if age > 3 else 2
-        draw.rectangle((tx-size,ty-size,tx+size,ty+size), fill=ACCENT if age%2 else "#ff69af")
-    sprite = sprites[direction]
-    # Baseline is registered at y=174 of the 192px source cells.
-    frame.alpha_composite(sprite, (round(x-43),round(y-174/192*86+math.sin(progress*math.tau*36)*.6)))
+@lru_cache(maxsize=4)
+def tile_lights(day_count):
+    """Anchor colour to real tile edges. Never invent a cell for a missing day."""
+    lights = []
+    step = LENGTH / math.ceil(day_count / 3)
+    for column in range(math.ceil(day_count / 3)):
+        cells = []
+        for lane in range(3):
+            if column * 3 + lane >= day_count:
+                break
+            if lane != 1 and (column + lane * 2) % 5 < 3:
+                continue
+            low = -27 + lane * 18
+            vertices = road_tile(column * step + 2, step - 4, low + 1, low + 15)
+            color = TILE_INK[(column * 5 + lane * 2 + column // 3) % len(TILE_INK)]
+            cells.append((vertices, color))
+        if cells:
+            # Light up as the rear axle crosses, then cool over several columns.
+            lights.append((((column + .5) * step + 29 - START) % LENGTH, cells))
+    return lights
+
+
+@lru_cache(maxsize=1)
+def particles():
+    """Short packets of light sampled behind the car along the same racing line."""
+    packets = []
+    rng = Random(54)
+    for index in range(21):
+        fraction = index / 21
+        lag = 42 + 146 * fraction
+        spread = 3.0 + fraction * 7
+        dots = []
+        for _ in range(9 if index < 10 else 5):
+            x = rng.uniform(-4.5, 4.5)
+            y = max(-17, min(17, rng.gauss(0, spread)))
+            r = rng.uniform(.68, 1.95) * (1 - .4 * fraction)
+            dots.append((x, y, r, rng.choice(SPARK_INK)))
+        packets.append((lag, (1 - fraction) ** .7, dots))
+    return packets
+
+
+def draw_wake(frame, mapping, distance):
+    light = Image.new("RGBA", frame.size)
+    draw = ImageDraw.Draw(light)
+    for start, cells in tile_lights(len(mapping)):
+        age = (distance - start) % LENGTH
+        if age >= TRAIL:
+            continue
+        strength = min(age / 12, (TRAIL - age) / (TRAIL - 12))
+        for vertices, color in cells:
+            draw.polygon(vertices, fill=color + f'{round(150 * strength):02x}',
+                         outline=color + f'{round(225 * strength):02x}')
+    frame.alpha_composite(light)
+    light.paste((0, 0, 0, 0), (0, 0, W, H))
+    for i, (lag, opacity, dots) in enumerate(particles()):
+        x, y, angle = pose(distance + START - lag)
+        c, s = math.cos(angle), math.sin(angle)
+        phase = (distance / LENGTH * 40 + i * .37) % 1
+        pulse = min(1, phase * 6, (1 - phase) * 4)
+        drift = 6 - 20 * phase
+        for dx, dy, r, color in dots:
+            u, v = x + (dx+drift)*c - dy*s, y + (dx+drift)*s + dy*c
+            draw.ellipse((u-r, v-r, u+r, v+r), fill=color + f'{round(255 * opacity * pulse):02x}')
+    # Only blur the short wake. The rest of the board stays perfectly still.
+    x0, y0, x1, y1 = light.getbbox()
+    bounds = (x0-6, y0-6, x1+6, y1+6)
+    glow = light.crop(bounds).filter(ImageFilter.GaussianBlur(2))
+    frame.alpha_composite(glow, bounds[:2])
+    frame.alpha_composite(light)
+
+
+def draw_frame(board, car, mapping, progress, *, wake=True):
+    frame = board.convert("RGBA")
+    distance = progress * LENGTH
+    if wake:
+        draw_wake(frame, mapping, distance)
+    x, y, angle = pose(distance + START)
+    rotated = car.rotate(-math.degrees(angle), resample=Image.Resampling.BICUBIC, expand=True)
+    sprite = rotated.resize((round(rotated.width / CAR_SCALE), round(rotated.height / CAR_SCALE)),
+                            Image.Resampling.LANCZOS)
+    frame.alpha_composite(sprite, (round(x-sprite.width/2), round(y-sprite.height/2)))
     return frame.convert("RGB")
 
 
-def circuit_markup(board, sprites, frames):
-    """SVG layers shared by the standalone circuit and the profile panel."""
+def motion_path():
+    """Start at the stripe, splitting the straight so the closing tangent is continuous."""
+    x, y, _ = pose(START)
+
+    def point(pair):
+        return f'{pair[0]-x:.2f},{pair[1]-y:.2f}'
+
+    path = 'M0,0L' + point(SEGMENTS[0][-1])
+    for segment in SEGMENTS[1:]:
+        path += 'C' + ' '.join(point(p) for p in segment[1:])
+    return path + 'Z'
+
+
+def wake_markup(day_count, duration):
+    # A single repeating timeline, including the tail of the previous lap at t=0.
+    clock = f'dur="{duration:g}s" repeatCount="indefinite"'
+    tiles = []
+    for start, cells in tile_lights(day_count):
+        delay = duration * (1 - start / LENGTH)
+        tiles.append(f'<g opacity="0"><animate attributeName="opacity" begin="-{delay:.6f}s" '
+                     f'values="0;1;0;0" keyTimes="0;{12/LENGTH:.7f};{TRAIL/LENGTH:.7f};1" {clock}/>')
+        for vertices, color in cells:
+            points = ' '.join(f'{x:.1f},{y:.1f}' for x, y in vertices)
+            tiles.append(f'<polygon points="{points}" fill="{color}" stroke="{color}"/>')
+        tiles.append('</g>')
+    sparks = []
+    for i, (lag, opacity, dots) in enumerate(particles()):
+        delay = duration * (1 - lag / LENGTH)
+        sparks.append(f'<g opacity="{opacity:.3f}"><animateMotion rotate="auto" calcMode="paced" '
+                      f'begin="-{delay:.6f}s" {clock}><mpath xlink:href="#lap"/></animateMotion>')
+        cycle = (f'begin="-{(i*.37)%1*duration/40:.6f}s" dur="{duration/40:.6f}s" '
+                 'repeatCount="indefinite"')
+        sparks.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1;1;0" '
+                      f'keyTimes="0;.16667;.75;1" {cycle}/>'
+                      f'<animateTransform attributeName="transform" type="translate" '
+                      f'from="6 0" to="-14 0" {cycle}/>')
+        for dx, dy, radius, color in dots:
+            sparks.append(f'<circle cx="{dx:.2f}" cy="{dy:.2f}" r="{radius*2:.2f}" fill="{color}" '
+                          f'opacity=".22"/><circle cx="{dx:.2f}" cy="{dy:.2f}" r="{radius:.2f}" fill="{color}"/>')
+        sparks.append('</g></g>')
+    return ''.join(tiles), ''.join(sparks)
+
+
+def circuit_markup(board, car, mapping, frames):
+    """Use one continuous SVG path for the car and every packet in the wake."""
     def uri(image):
         buffer = io.BytesIO()
-        image.save(buffer,format='PNG',optimize=True)
-        return 'data:image/png;base64,'+base64.b64encode(buffer.getvalue()).decode('ascii')
-    duration=frames/FPS
-    positions, directions = [], []
-    for index in range(frames+1):
-        progress=index/frames
-        x,y,angle=pose(progress*LENGTH+47)
-        positions.append(f'{x-43:.2f} {y-174/192*86+math.sin(progress*math.tau*36)*.6:.2f}')
-        directions.append(round(math.degrees(angle)/22.5)%16)
-    pieces=['<style>.kart-still{display:none} @media(prefers-reduced-motion:reduce){.kart-moving{display:none}.kart-still{display:inline}}</style>',
-            f'<image width="{W}" height="{H}" xlink:href="{uri(board)}"/>',
-            '<defs>']
-    for direction, sprite in enumerate(sprites):
-        pieces.append(f'<image id="kart-{direction}" width="86" height="86" style="image-rendering:pixelated" xlink:href="{uri(sprite)}"/>')
-    pieces.extend([
-        '</defs>',
-        '<g class="kart-moving">',
-        f'<g transform="translate({positions[0]})"><animateTransform attributeName="transform" type="translate" values="{";".join(positions)}" dur="{duration}s" calcMode="linear" repeatCount="indefinite"/>',
-    ])
-    for direction in range(len(sprites)):
-        # Retain only direction changes to keep the SVG small.
-        keys=[0]+[i for i in range(1,frames+1) if directions[i]!=directions[i-1]]
-        if keys[-1]!=frames:
-            keys.append(frames)
-        values=';'.join('1' if directions[i]==direction else '0' for i in keys)
-        times=';'.join(f'{i/frames:.6f}' for i in keys)
-        opacity=1 if direction==directions[0] else 0
-        pieces.append(f'<use xlink:href="#kart-{direction}" opacity="{opacity}"><animate attributeName="opacity" values="{values}" keyTimes="{times}" calcMode="discrete" dur="{duration}s" repeatCount="indefinite"/></use>')
-    pieces.extend(['</g></g>', f'<use class="kart-still" xlink:href="#kart-{directions[0]}" transform="translate({positions[0]})"/>'])
-    return '\n'.join(pieces)
+        image.save(buffer, format='PNG', optimize=True)
+        return 'data:image/png;base64,' + base64.b64encode(buffer.getvalue()).decode('ascii')
+
+    duration = frames / FPS
+    tiles, sparks = wake_markup(len(mapping), duration)
+    x, y, _ = pose(START)
+    width, height = car.width // CAR_SCALE, car.height // CAR_SCALE
+    return f'''<style>
+    .race-still{{display:none}}
+    @media (prefers-reduced-motion:reduce){{.race-moving{{display:none}}.race-still{{display:inline}}}}
+</style>
+<image width="{W}" height="{H}" xlink:href="{uri(board)}"/>
+<defs>
+  <path id="lap" d="{motion_path()}"/>
+  <image id="formula-car" x="{-width/2}" y="{-height/2}" width="{width}" height="{height}" xlink:href="{uri(car)}"/>
+</defs>
+<g class="race-moving">
+  <g fill-opacity=".59" stroke-opacity=".88" stroke-width="1">{tiles}</g>
+  <g transform="translate({x:.2f} {y:.2f})">
+    {sparks}
+    <g>
+      <animateMotion rotate="auto" calcMode="paced" dur="{duration:g}s" repeatCount="indefinite"><mpath xlink:href="#lap"/></animateMotion>
+      <use xlink:href="#formula-car"/>
+    </g>
+  </g>
+</g>
+<use class="race-still" xlink:href="#formula-car" transform="translate({x:.2f} {y:.2f})"/>'''
 
 
 def write_svg(name, document):
@@ -250,32 +359,33 @@ def write_svg(name, document):
     temporary.replace(target)
 
 
-def render_svg(board, sprites, frames):
+def render_svg(board, car, mapping, frames):
     write_svg('commit-circuit.svg', f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">
 <title id="title">Circuito de Commits — Lucas de Oliveira</title>
-<desc id="desc">Cada bloco da pista representa um dia real do calendário de contribuições.</desc>
-{circuit_markup(board, sprites, frames)}
+<desc id="desc">Um monoposto neon percorre a pista. Cada bloco representa um dia do calendário de contribuições.</desc>
+{circuit_markup(board, car, mapping, frames)}
 </svg>''')
 
 
 def render(data, frames=FRAMES):
     from render_profile import profile_svgs
+    from monoposto import paint_car
 
     board, mapping = draw_board(validate(data))
-    sprites = load_sprites()
-    still = draw_frame(board,sprites,0)
+    car = paint_car(CAR_SCALE)
+    still = draw_frame(board, car, mapping, 0, wake=False)
     still.save(ROOT/'assets/commit-circuit.png', optimize=True)
-    render_svg(board,sprites,frames)
+    render_svg(board, car, mapping, frames)
     panel_board, _ = draw_board(data, transparent=True)
-    for name, document in profile_svgs(circuit_markup(panel_board, sprites, frames)):
+    for name, document in profile_svgs(circuit_markup(panel_board, car, mapping, frames)):
         write_svg(name, document)
     # One shared palette prevents background flicker and allows tiny GIF delta frames.
-    swatches = board.copy()
-    for index, sprite in enumerate(sprites):
-        swatches.paste(sprite,(index%8*110,index//8*100),sprite)
+    swatches = draw_frame(board, car, mapping, .12)
+    for index, color in enumerate(TILE_INK + SPARK_INK):
+        ImageDraw.Draw(swatches).rectangle((index*14, 0, index*14+12, 12), fill=color)
     palette = swatches.quantize(colors=256, method=Image.Quantize.MEDIANCUT)
-    sequence = [draw_frame(board,sprites,index/frames).quantize(palette=palette,dither=Image.Dither.NONE)
-                for index in range(frames)]
+    sequence = [draw_frame(board, car, mapping, index/frames).quantize(
+        palette=palette, dither=Image.Dither.NONE) for index in range(frames)]
     temporary = ROOT/'assets/commit-circuit.tmp.gif'
     sequence[0].save(temporary,save_all=True,append_images=sequence[1:],duration=round(1000/FPS),
                      loop=0,disposal=1,optimize=True)
