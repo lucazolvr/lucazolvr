@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from render_header import pixel_field
+from render_formula import scene
 
 ASSETS = Path(__file__).resolve().parents[1] / 'assets'
 SVG = 'http://www.w3.org/2000/svg'
@@ -27,13 +27,8 @@ STACK_ROWS = (
         ('PostgreSQL', 'postgresql'), ('MySQL', 'mysql'), ('Redis', 'redis'), ('Prisma', 'prisma'),
     )),
 )
-NEW_LOGOS = {'html5', 'css3', 'vitejs', 'threejs', 'spring', 'django', 'postman', 'mysql', 'redis', 'prisma'}
-CONTACT_TOP = 248
-CONTACT_HEIGHT = 112
-CONTENT_TOP = CONTACT_TOP + CONTACT_HEIGHT
-PANEL_HEIGHT = 1636 + CONTACT_HEIGHT
-CIRCUIT_Y = 923 + CONTACT_HEIGHT
 CONTACTS = ('portfolio', 'linkedin', 'email', 'instagram')
+BACKGROUND = '#101012'
 
 
 def scope_icon_ids(icon, filename):
@@ -48,119 +43,140 @@ def scope_icon_ids(icon, filename):
                 element.set(key, re.sub(r'url\(#([^)]+)\)', rf'url(#{filename}-\1)', value))
 
 
-def stack_row(label, entries, top):
-    pieces = [f'<text class="group-label" x="500" y="{top - 17}">{escape(label)}</text>']
+def stack_row(label, entries, y, *, compact=False):
+    items = [f'<path d="M44 {y-52}H956" stroke="#313135"/>',
+             f'<text x="44" y="{y+4}" fill="#f2f2f2" font-size="20">{escape(label)}</text>']
+    if compact:
+        items = [f'<path d="M28 {y-91}H552" stroke="#343438"/>',
+                 f'<text x="28" y="{y-51}" font-size="24" fill="#f2f2f2">{escape(label)}</text>']
     for index, (name, filename) in enumerate(entries):
-        center = 500 + (index - (len(entries) - 1) / 2) * 121
-        icon = ET.parse(ASSETS / 'stack' / f'{filename}.svg').getroot()
+        x, line = 302 + 102 * index, y
+        if compact:
+            cols = 3 if len(entries) == 6 else 4
+            x = round(22 + (index % cols + .5) * 536 / cols)
+            line += index // cols * 92
+        source = ET.parse(ASSETS / 'stack' / f'{filename}.svg').getroot()
+        icon = source.find(f'{{{SVG}}}svg')
+        if icon is None:
+            icon = source
         scope_icon_ids(icon, filename)
-        if filename in NEW_LOGOS:
-            icon.attrib.update(x='12', y='12', width='40', height='40')
-            if filename in {'threejs', 'prisma'}:
-                icon.set('style', 'filter:brightness(0) invert(.9)')
-            if filename == 'django':
-                icon.set('fill', '#aee5c7')
-            artwork = ET.tostring(icon, encoding='unicode')
-            pieces.append(f'<g transform="translate({center - 32} {top})"><rect width="64" height="64" rx="12" fill="#191c2b"/>{artwork}</g>')
-        else:
-            icon.attrib.update(x=str(center - 32), y=str(top))
-            if filename == 'fastify':
-                icon.find(f'{{{SVG}}}rect').set('fill', '#bda9df')
-            pieces.append(ET.tostring(icon, encoding='unicode'))
-        pieces.append(f'<text class="tech-name" x="{center}" y="{top + 88}">{escape(name)}</text>')
-    return '\n'.join(pieces)
+        icon.attrib.update(x=str(x - 19), y=str(line - 26 if compact else line - 32), width='38', height='38')
+        if filename == 'nextjs':
+            icon.find(f'{{{SVG}}}circle').attrib.update(fill='#050506', stroke='#888a8c')
+        if filename in {'django', 'threejs', 'prisma', 'fastify', 'mysql'}:
+            for part in icon.iter():
+                if part.get('fill') != 'none' and (part is icon or 'fill' in part.attrib):
+                    part.set('fill', '#e2e4e9')
+        items.append(ET.tostring(icon, encoding='unicode'))
+        items.append(f'<text x="{x}" y="{line+(41 if compact else 30)}" font-size="{19 if compact else 15}" fill="#caccd2" '
+                     f'text-anchor="middle">{escape(name)}</text>')
+    return '\n'.join(items)
 
 
-def panel_slice(x, y, width, height, content, *, wave=False):
-    # Every image samples the same surface coordinates, including the contact links.
-    wave_artwork = f'<g id="panel-wave" shape-rendering="crispEdges">{pixel_field()}</g>' if wave else ''
-    return f'''<svg xmlns="{SVG}" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="{x} {y} {width} {height}">
-<defs>
-  <clipPath id="panel-clip"><rect width="1000" height="{PANEL_HEIGHT}" rx="28"/></clipPath>
-  <linearGradient id="panel-surface" x2=".26" y2="1">
-    <stop stop-color="#101023"/><stop offset=".51" stop-color="#111024"/><stop offset="1" stop-color="#16112a"/>
-  </linearGradient>
-  <radialGradient id="panel-violet">
-    <stop stop-color="#7449c6" stop-opacity=".38"/><stop offset="1" stop-color="#7449c6" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="panel-gold">
-    <stop stop-color="#ddb17b" stop-opacity=".23"/><stop offset="1" stop-color="#ddb17b" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="panel-rule">
-    <stop stop-color="#c0a2e6" stop-opacity=".07"/><stop offset=".5" stop-color="#c0a2e6" stop-opacity=".42"/>
-    <stop offset="1" stop-color="#c0a2e6" stop-opacity=".07"/>
-  </linearGradient>
-  <pattern id="panel-dots" width="12" height="12" patternUnits="userSpaceOnUse">
-    <rect width="1.5" height="1.5" fill="#baa0ed" opacity=".14"/>
-  </pattern>
-{wave_artwork}
-</defs>
-<g clip-path="url(#panel-clip)">
-  <rect width="1000" height="{PANEL_HEIGHT}" fill="url(#panel-surface)"/>
-  <ellipse cx="123" cy="170" rx="415" ry="315" fill="url(#panel-violet)"/>
-  <ellipse cx="849" cy="525" rx="455" ry="434" fill="url(#panel-violet)"/>
-  <ellipse cx="222" cy="{CIRCUIT_Y + 373}" rx="482" ry="365" fill="url(#panel-violet)"/>
-  <ellipse cx="821" cy="{PANEL_HEIGHT - 166}" rx="398" ry="226" fill="url(#panel-gold)"/>
-  <rect width="1000" height="{PANEL_HEIGHT}" fill="url(#panel-dots)"/>
-  {content}
+def panel(width, height, label, artwork):
+    return f"""<svg xmlns="{SVG}" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}"
+  viewBox="0 0 {width} {height}" role="img" aria-label="{escape(label)}">
+<title>{escape(label)}</title>
+<rect width="{width}" height="{height}" fill="{BACKGROUND}"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#f6f6f6">
+{artwork}
 </g>
-<rect x=".5" y=".5" width="999" height="{PANEL_HEIGHT - 1}" rx="27.5" fill="none" stroke="#46365e"/>
-</svg>'''
+</svg>"""
 
 
-PANEL_STYLES = '''<style>
-  .panel-text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; }
-  .group-label { font-size: 19px; font-weight: 700; fill: #ddc6fa; }
-  .tech-name { font-size: 16px; fill: #e5d9f5; }
-  .pixel-motion { animation: panel-drift 11s ease-in-out infinite alternate; }
-  .pixel-footer { animation-delay: -5s; }
-  @keyframes panel-drift { from { transform: translateY(-4px) } to { transform: translateY(0) } }
-  @media (prefers-reduced-motion: reduce) { .pixel-motion { animation: none } }
-</style>'''
+def contact(name, *, compact=False):
+    source = ET.parse(ASSETS / f'contact-{name}.svg').getroot()
+    icon = source.find(f'{{{SVG}}}svg')
+    icon.attrib.update(x='27', y='22', width='24', height='24', stroke='#ddff54')
+    label = source.findtext(f'{{{SVG}}}title')
+    if compact:
+        icon.attrib.update(x='55', y='16', width='35', height='35')
+        return panel(145, 100, label, f"""
+<rect x="5" y="4" width="135" height="92" rx="10" fill="#19191b" stroke="#404044"/>
+{ET.tostring(icon, encoding='unicode')}
+<text x="72.5" y="78" text-anchor="middle" font-size="20" font-weight="bold">{label}</text>
+""")
+    return panel(250, 68, label, f"""
+<rect x="9" y="4" width="232" height="60" rx="9" fill="#19191b" stroke="#404044"/>
+{ET.tostring(icon, encoding='unicode')}
+<text x="65" y="41" font-size="21" font-weight="bold">{label}</text>
+<path d="M209 41l13-13m-12 0h12v12" stroke="#aeafb5" stroke-width="1.8" fill="none"/>
+""")
 
 
-def profile_svgs(circuit):
-    intro = f'''{PANEL_STYLES}
-  <g class="pixel-motion" opacity=".67">
-    <use xlink:href="#panel-wave" transform="translate(0 236) scale(1 -1)"/>
-  </g>
-  <g class="panel-text">
-    <path d="M500 36l6 6-6 6-6-6z" fill="#efd08f"/>
-    <text x="500" y="110" font-size="58" font-weight="700" fill="#f5effc">Lucas de Oliveira</text>
-    <text x="500" y="152" font-size="25" fill="#efd08f">Desenvolvedor web e mobile</text>
-    <text x="500" y="200" font-size="20" fill="#ddd3ed">Construo interfaces, aplicativos e integrações
-      <tspan x="500" dy="28">com atenção à experiência de quem usa.</tspan>
-    </text>
-  </g>'''
-    yield 'profile-intro.svg', panel_slice(0, 0, 1000, CONTACT_TOP, intro, wave=True)
+def profile_svgs():
+    identity = """<g>
+  <path d="M0 22L12 0H21L13 15H23L19 22ZM26 22L22 18L30 3L36 0H50L54 4L46 19L40 22ZM32 15H39L43 7H36Z" fill-rule="evenodd"/>
+  <circle cx="54" cy="19" r="3.6" fill="#d4ff45"/>
+  <text x="71" y="19" font-size="23" font-weight="bold" letter-spacing="-.8">@lucazolvr</text>
+</g>"""
+    artwork = scene()
+    intro = f"""{artwork}
+<g transform="translate(44 41)">{identity}</g>
+<g font-size="82" letter-spacing="-3.8" font-weight="bold">
+  <text x="40" y="167">Lucas de</text>
+  <text x="40" y="243">Oliveira<tspan dx="3" fill="#d4ff45">.</tspan></text>
+</g>
+<text x="44" y="300" font-size="25" letter-spacing="-.7" fill="#defd71">Desenvolvedor web e mobile</text>
+<text x="44" y="351" font-size="20" fill="#c2c2c8">
+  Construo interfaces, aplicativos e integrações
+  <tspan x="44" dy="28">com atenção à experiência de quem usa.</tspan>
+</text>"""
+    yield 'profile-intro.svg', panel(1000, 421, 'Lucas de Oliveira, desenvolvedor web e mobile', intro)
 
-    for index, name in enumerate(CONTACTS):
-        badge = ET.parse(ASSETS / f'contact-{name}.svg').getroot()
-        scale = 1.54
-        x = index * 250
-        left = x + (250 - int(badge.attrib['width']) * scale) / 2
-        top = CONTACT_TOP + (CONTACT_HEIGHT - int(badge.attrib['height']) * scale) / 2
-        artwork = ET.tostring(badge, encoding='unicode')
-        contact = f'<g transform="translate({left} {top}) scale({scale})">{artwork}</g>'
-        yield f'profile-contact-{name}.svg', panel_slice(x, CONTACT_TOP, 250, CONTACT_HEIGHT, contact)
+    mobile = f"""
+<defs><clipPath id="track-window"><rect y="116" width="580" height="360"/></clipPath></defs>
+<g clip-path="url(#track-window)">
+<g transform="translate(0 116) scale(.918) translate(-340 -6)">
+  {artwork}
+  <defs>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="{BACKGROUND}"/><stop offset=".18" stop-color="{BACKGROUND}" stop-opacity="0"/>
+      <stop offset=".83" stop-color="{BACKGROUND}" stop-opacity="0"/><stop offset="1" stop-color="{BACKGROUND}"/>
+    </linearGradient>
+  </defs>
+  <rect x="340" y="6" width="632" height="392" fill="url(#shade)"/>
+</g></g>
+<g transform="translate(28 28)">{identity}</g>
+<text x="25" y="118" font-size="59" letter-spacing="-2.7" font-weight="bold">Lucas de Oliveira<tspan dx="2" fill="#d4ff45">.</tspan></text>
+<text x="28" y="506" font-size="31" letter-spacing="-.8" fill="#defd71">Desenvolvedor web e mobile</text>
+<text x="28" y="555" font-size="24" fill="#c2c2c8">
+  Construo interfaces, aplicativos e integrações
+  <tspan x="28" dy="33">com atenção à experiência de quem usa.</tspan>
+</text>"""
+    yield 'profile-intro-mobile.svg', panel(580, 625, 'Lucas de Oliveira, desenvolvedor web e mobile', mobile)
+    for name in CONTACTS:
+        yield f'profile-contact-{name}.svg', contact(name)
+        yield f'profile-contact-{name}-mobile.svg', contact(name, compact=True)
 
-    stack = '\n'.join(stack_row(label, entries, 367 + CONTACT_HEIGHT + index * 138)
+    stack = '\n'.join(stack_row(label, entries, 159 + index * 106)
                       for index, (label, entries) in enumerate(STACK_ROWS))
-    body = f'''{PANEL_STYLES}
-  <g opacity=".42" transform="translate(1000 {PANEL_HEIGHT - 240}) scale(-1 1)">
-    <g class="pixel-motion pixel-footer"><use xlink:href="#panel-wave"/></g>
-  </g>
-  <g fill="url(#panel-rule)">
-    <rect x="64" y="{280 + CONTACT_HEIGHT}" width="872" height="1"/>
-    <rect x="64" y="{CIRCUIT_Y - 20}" width="872" height="1"/>
-    <rect x="64" y="{PANEL_HEIGHT - 127}" width="872" height="1"/>
-  </g>
-  <g class="panel-text">
-    <text x="500" y="{320 + CONTACT_HEIGHT}" font-size="28" font-weight="700" fill="#f5effc">Tecnologias</text>
-    {stack}
-  </g>
-  <g transform="translate(25 {CIRCUIT_Y}) scale(.95)">
-    {circuit}
-  </g>
-  <text class="panel-text" x="500" y="{PANEL_HEIGHT - 70}" font-size="21" font-style="italic" fill="#eee1f9">O importante é o que se faz, não o que se diz.</text>'''
-    yield 'profile-content.svg', panel_slice(0, CONTENT_TOP, 1000, PANEL_HEIGHT - CONTENT_TOP, body, wave=True)
+    heading = '<text x="43" y="78" font-size="34" letter-spacing="-1.2" font-weight="bold">Tecnologias</text>'
+    yield 'profile-stack.svg', panel(1000, 533, 'Tecnologias',
+                                    heading + stack + '<path d="M44 531H956" stroke="#343438"/>')
+
+    rows = ['<text x="28" y="73" font-size="38" letter-spacing="-1" font-weight="bold">Tecnologias</text>']
+    y = 196
+    for label, entries in STACK_ROWS:
+        rows.append(stack_row(label, entries, y, compact=True))
+        y += 257 if len(entries) > 4 else 165
+    rows.append(f'<path d="M28 {y-91}H552" stroke="#343438"/>')
+    yield 'profile-stack-mobile.svg', panel(580, y-90, 'Tecnologias', '\n'.join(rows))
+
+    # The calendar is linked separately. This panel only signs off the profile.
+    quote = 'O importante é o que se faz, não o que se diz.'
+    footer = f"""
+<defs>
+  <linearGradient id="finish" x2="0" y2="1">
+    <stop stop-color="#0d0e20"/><stop offset="1" stop-color="{BACKGROUND}"/>
+  </linearGradient>
+  <linearGradient id="flag">
+    <stop stop-color="#d4ff45"/><stop offset=".5" stop-color="#ffb438"/><stop offset="1" stop-color="#f340ef"/>
+  </linearGradient>
+</defs>
+<rect width="1000" height="125" fill="url(#finish)"/>
+<path d="M38 10H962" stroke="#343438"/>
+<text x="38" y="77" font-size="28" letter-spacing="-.55" fill="#ededf2">{quote}</text>
+<path d="M886 78l17-30h13l-17 30zm23 0 17-30h13l-17 30zm23 0 17-30h13l-17 30z" fill="url(#flag)"/>
+"""
+    yield 'profile-content.svg', panel(1000, 125, quote, footer)

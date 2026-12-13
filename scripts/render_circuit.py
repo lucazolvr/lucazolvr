@@ -267,8 +267,7 @@ def render(data, frames=FRAMES):
     still = draw_frame(board,sprites,0)
     still.save(ROOT/'assets/commit-circuit.png', optimize=True)
     render_svg(board,sprites,frames)
-    panel_board, _ = draw_board(data, transparent=True)
-    for name, document in profile_svgs(circuit_markup(panel_board, sprites, frames)):
+    for name, document in profile_svgs():
         write_svg(name, document)
     # One shared palette prevents background flicker and allows tiny GIF delta frames.
     swatches = board.copy()
