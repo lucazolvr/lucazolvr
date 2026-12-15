@@ -1,7 +1,7 @@
 {
   "source": "https://github.com/users/lucazolvr/contributions",
-  "total": 1936,
-  "dayCount": 366,
+  "total": 1965,
+  "dayCount": 367,
   "days": [
     {
       "date": "2025-12-14",
@@ -33,7 +33,7 @@
       "level": 0,
       "column": 1,
       "lane": 0,
-      "distance": 254.543
+      "distance": 254.374
     },
     {
       "date": "2025-12-18",
@@ -41,7 +41,7 @@
       "level": 1,
       "column": 1,
       "lane": 1,
-      "distance": 254.543
+      "distance": 254.374
     },
     {
       "date": "2025-12-19",
@@ -49,7 +49,7 @@
       "level": 0,
       "column": 1,
       "lane": 2,
-      "distance": 254.543
+      "distance": 254.374
     },
     {
       "date": "2025-12-20",
@@ -57,7 +57,7 @@
       "level": 0,
       "column": 2,
       "lane": 0,
-      "distance": 275.286
+      "distance": 274.948
     },
     {
       "date": "2025-12-21",
@@ -65,7 +65,7 @@
       "level": 0,
       "column": 2,
       "lane": 1,
-      "distance": 275.286
+      "distance": 274.948
     },
     {
       "date": "2025-12-22",
@@ -73,7 +73,7 @@
       "level": 0,
       "column": 2,
       "lane": 2,
-      "distance": 275.286
+      "distance": 274.948
     },
     {
       "date": "2025-12-23",
@@ -81,7 +81,7 @@
       "level": 0,
       "column": 3,
       "lane": 0,
-      "distance": 296.029
+      "distance": 295.523
     },
     {
       "date": "2025-12-24",
@@ -89,7 +89,7 @@
       "level": 0,
       "column": 3,
       "lane": 1,
-      "distance": 296.029
+      "distance": 295.523
     },
     {
       "date": "2025-12-25",
@@ -97,7 +97,7 @@
       "level": 0,
       "column": 3,
       "lane": 2,
-      "distance": 296.029
+      "distance": 295.523
     },
     {
       "date": "2025-12-26",
@@ -105,7 +105,7 @@
       "level": 0,
       "column": 4,
       "lane": 0,
-      "distance": 316.772
+      "distance": 316.097
     },
     {
       "date": "2025-12-27",
@@ -113,7 +113,7 @@
       "level": 0,
       "column": 4,
       "lane": 1,
-      "distance": 316.772
+      "distance": 316.097
     },
     {
       "date": "2025-12-28",
@@ -121,7 +121,7 @@
       "level": 0,
       "column": 4,
       "lane": 2,
-      "distance": 316.772
+      "distance": 316.097
     },
     {
       "date": "2025-12-29",
@@ -129,7 +129,7 @@
       "level": 0,
       "column": 5,
       "lane": 0,
-      "distance": 337.514
+      "distance": 336.671
     },
     {
       "date": "2025-12-30",
@@ -137,7 +137,7 @@
       "level": 0,
       "column": 5,
       "lane": 1,
-      "distance": 337.514
+      "distance": 336.671
     },
     {
       "date": "2025-12-31",
@@ -145,7 +145,7 @@
       "level": 0,
       "column": 5,
       "lane": 2,
-      "distance": 337.514
+      "distance": 336.671
     },
     {
       "date": "2026-01-01",
@@ -153,7 +153,7 @@
       "level": 0,
       "column": 6,
       "lane": 0,
-      "distance": 358.257
+      "distance": 357.245
     },
     {
       "date": "2026-01-02",
@@ -161,7 +161,7 @@
       "level": 0,
       "column": 6,
       "lane": 1,
-      "distance": 358.257
+      "distance": 357.245
     },
     {
       "date": "2026-01-03",
@@ -169,7 +169,7 @@
       "level": 0,
       "column": 6,
       "lane": 2,
-      "distance": 358.257
+      "distance": 357.245
     },
     {
       "date": "2026-01-04",
@@ -177,7 +177,7 @@
       "level": 0,
       "column": 7,
       "lane": 0,
-      "distance": 379.0
+      "distance": 377.82
     },
     {
       "date": "2026-01-05",
@@ -185,7 +185,7 @@
       "level": 1,
       "column": 7,
       "lane": 1,
-      "distance": 379.0
+      "distance": 377.82
     },
     {
       "date": "2026-01-06",
@@ -193,7 +193,7 @@
       "level": 0,
       "column": 7,
       "lane": 2,
-      "distance": 379.0
+      "distance": 377.82
     },
     {
       "date": "2026-01-07",
@@ -201,7 +201,7 @@
       "level": 1,
       "column": 8,
       "lane": 0,
-      "distance": 399.743
+      "distance": 398.394
     },
     {
       "date": "2026-01-08",
@@ -209,7 +209,7 @@
       "level": 1,
       "column": 8,
       "lane": 1,
-      "distance": 399.743
+      "distance": 398.394
     },
     {
       "date": "2026-01-09",
@@ -217,7 +217,7 @@
       "level": 0,
       "column": 8,
       "lane": 2,
-      "distance": 399.743
+      "distance": 398.394
     },
     {
       "date": "2026-01-10",
@@ -225,7 +225,7 @@
       "level": 0,
       "column": 9,
       "lane": 0,
-      "distance": 420.486
+      "distance": 418.968
     },
     {
       "date": "2026-01-11",
@@ -233,7 +233,7 @@
       "level": 0,
       "column": 9,
       "lane": 1,
-      "distance": 420.486
+      "distance": 418.968
     },
     {
       "date": "2026-01-12",
@@ -241,7 +241,7 @@
       "level": 0,
       "column": 9,
       "lane": 2,
-      "distance": 420.486
+      "distance": 418.968
     },
     {
       "date": "2026-01-13",
@@ -249,7 +249,7 @@
       "level": 0,
       "column": 10,
       "lane": 0,
-      "distance": 441.229
+      "distance": 439.542
     },
     {
       "date": "2026-01-14",
@@ -257,7 +257,7 @@
       "level": 0,
       "column": 10,
       "lane": 1,
-      "distance": 441.229
+      "distance": 439.542
     },
     {
       "date": "2026-01-15",
@@ -265,7 +265,7 @@
       "level": 0,
       "column": 10,
       "lane": 2,
-      "distance": 441.229
+      "distance": 439.542
     },
     {
       "date": "2026-01-16",
@@ -273,7 +273,7 @@
       "level": 0,
       "column": 11,
       "lane": 0,
-      "distance": 461.972
+      "distance": 460.117
     },
     {
       "date": "2026-01-17",
@@ -281,7 +281,7 @@
       "level": 0,
       "column": 11,
       "lane": 1,
-      "distance": 461.972
+      "distance": 460.117
     },
     {
       "date": "2026-01-18",
@@ -289,7 +289,7 @@
       "level": 0,
       "column": 11,
       "lane": 2,
-      "distance": 461.972
+      "distance": 460.117
     },
     {
       "date": "2026-01-19",
@@ -297,7 +297,7 @@
       "level": 0,
       "column": 12,
       "lane": 0,
-      "distance": 482.715
+      "distance": 480.691
     },
     {
       "date": "2026-01-20",
@@ -305,7 +305,7 @@
       "level": 1,
       "column": 12,
       "lane": 1,
-      "distance": 482.715
+      "distance": 480.691
     },
     {
       "date": "2026-01-21",
@@ -313,7 +313,7 @@
       "level": 0,
       "column": 12,
       "lane": 2,
-      "distance": 482.715
+      "distance": 480.691
     },
     {
       "date": "2026-01-22",
@@ -321,7 +321,7 @@
       "level": 0,
       "column": 13,
       "lane": 0,
-      "distance": 503.458
+      "distance": 501.265
     },
     {
       "date": "2026-01-23",
@@ -329,7 +329,7 @@
       "level": 0,
       "column": 13,
       "lane": 1,
-      "distance": 503.458
+      "distance": 501.265
     },
     {
       "date": "2026-01-24",
@@ -337,7 +337,7 @@
       "level": 0,
       "column": 13,
       "lane": 2,
-      "distance": 503.458
+      "distance": 501.265
     },
     {
       "date": "2026-01-25",
@@ -345,7 +345,7 @@
       "level": 0,
       "column": 14,
       "lane": 0,
-      "distance": 524.2
+      "distance": 521.839
     },
     {
       "date": "2026-01-26",
@@ -353,7 +353,7 @@
       "level": 1,
       "column": 14,
       "lane": 1,
-      "distance": 524.2
+      "distance": 521.839
     },
     {
       "date": "2026-01-27",
@@ -361,7 +361,7 @@
       "level": 0,
       "column": 14,
       "lane": 2,
-      "distance": 524.2
+      "distance": 521.839
     },
     {
       "date": "2026-01-28",
@@ -369,7 +369,7 @@
       "level": 0,
       "column": 15,
       "lane": 0,
-      "distance": 544.943
+      "distance": 542.414
     },
     {
       "date": "2026-01-29",
@@ -377,7 +377,7 @@
       "level": 0,
       "column": 15,
       "lane": 1,
-      "distance": 544.943
+      "distance": 542.414
     },
     {
       "date": "2026-01-30",
@@ -385,7 +385,7 @@
       "level": 0,
       "column": 15,
       "lane": 2,
-      "distance": 544.943
+      "distance": 542.414
     },
     {
       "date": "2026-01-31",
@@ -393,7 +393,7 @@
       "level": 0,
       "column": 16,
       "lane": 0,
-      "distance": 565.686
+      "distance": 562.988
     },
     {
       "date": "2026-02-01",
@@ -401,7 +401,7 @@
       "level": 0,
       "column": 16,
       "lane": 1,
-      "distance": 565.686
+      "distance": 562.988
     },
     {
       "date": "2026-02-02",
@@ -409,7 +409,7 @@
       "level": 0,
       "column": 16,
       "lane": 2,
-      "distance": 565.686
+      "distance": 562.988
     },
     {
       "date": "2026-02-03",
@@ -417,7 +417,7 @@
       "level": 0,
       "column": 17,
       "lane": 0,
-      "distance": 586.429
+      "distance": 583.562
     },
     {
       "date": "2026-02-04",
@@ -425,7 +425,7 @@
       "level": 0,
       "column": 17,
       "lane": 1,
-      "distance": 586.429
+      "distance": 583.562
     },
     {
       "date": "2026-02-05",
@@ -433,7 +433,7 @@
       "level": 0,
       "column": 17,
       "lane": 2,
-      "distance": 586.429
+      "distance": 583.562
     },
     {
       "date": "2026-02-06",
@@ -441,7 +441,7 @@
       "level": 0,
       "column": 18,
       "lane": 0,
-      "distance": 607.172
+      "distance": 604.136
     },
     {
       "date": "2026-02-07",
@@ -449,7 +449,7 @@
       "level": 0,
       "column": 18,
       "lane": 1,
-      "distance": 607.172
+      "distance": 604.136
     },
     {
       "date": "2026-02-08",
@@ -457,7 +457,7 @@
       "level": 0,
       "column": 18,
       "lane": 2,
-      "distance": 607.172
+      "distance": 604.136
     },
     {
       "date": "2026-02-09",
@@ -465,7 +465,7 @@
       "level": 0,
       "column": 19,
       "lane": 0,
-      "distance": 627.915
+      "distance": 624.711
     },
     {
       "date": "2026-02-10",
@@ -473,7 +473,7 @@
       "level": 0,
       "column": 19,
       "lane": 1,
-      "distance": 627.915
+      "distance": 624.711
     },
     {
       "date": "2026-02-11",
@@ -481,7 +481,7 @@
       "level": 0,
       "column": 19,
       "lane": 2,
-      "distance": 627.915
+      "distance": 624.711
     },
     {
       "date": "2026-02-12",
@@ -489,7 +489,7 @@
       "level": 0,
       "column": 20,
       "lane": 0,
-      "distance": 648.658
+      "distance": 645.285
     },
     {
       "date": "2026-02-13",
@@ -497,7 +497,7 @@
       "level": 0,
       "column": 20,
       "lane": 1,
-      "distance": 648.658
+      "distance": 645.285
     },
     {
       "date": "2026-02-14",
@@ -505,7 +505,7 @@
       "level": 0,
       "column": 20,
       "lane": 2,
-      "distance": 648.658
+      "distance": 645.285
     },
     {
       "date": "2026-02-15",
@@ -513,7 +513,7 @@
       "level": 0,
       "column": 21,
       "lane": 0,
-      "distance": 669.401
+      "distance": 665.859
     },
     {
       "date": "2026-02-16",
@@ -521,7 +521,7 @@
       "level": 0,
       "column": 21,
       "lane": 1,
-      "distance": 669.401
+      "distance": 665.859
     },
     {
       "date": "2026-02-17",
@@ -529,7 +529,7 @@
       "level": 0,
       "column": 21,
       "lane": 2,
-      "distance": 669.401
+      "distance": 665.859
     },
     {
       "date": "2026-02-18",
@@ -537,7 +537,7 @@
       "level": 0,
       "column": 22,
       "lane": 0,
-      "distance": 690.144
+      "distance": 686.433
     },
     {
       "date": "2026-02-19",
@@ -545,7 +545,7 @@
       "level": 0,
       "column": 22,
       "lane": 1,
-      "distance": 690.144
+      "distance": 686.433
     },
     {
       "date": "2026-02-20",
@@ -553,7 +553,7 @@
       "level": 0,
       "column": 22,
       "lane": 2,
-      "distance": 690.144
+      "distance": 686.433
     },
     {
       "date": "2026-02-21",
@@ -561,7 +561,7 @@
       "level": 0,
       "column": 23,
       "lane": 0,
-      "distance": 710.886
+      "distance": 707.008
     },
     {
       "date": "2026-02-22",
@@ -569,7 +569,7 @@
       "level": 0,
       "column": 23,
       "lane": 1,
-      "distance": 710.886
+      "distance": 707.008
     },
     {
       "date": "2026-02-23",
@@ -577,7 +577,7 @@
       "level": 0,
       "column": 23,
       "lane": 2,
-      "distance": 710.886
+      "distance": 707.008
     },
     {
       "date": "2026-02-24",
@@ -585,7 +585,7 @@
       "level": 0,
       "column": 24,
       "lane": 0,
-      "distance": 731.629
+      "distance": 727.582
     },
     {
       "date": "2026-02-25",
@@ -593,7 +593,7 @@
       "level": 1,
       "column": 24,
       "lane": 1,
-      "distance": 731.629
+      "distance": 727.582
     },
     {
       "date": "2026-02-26",
@@ -601,7 +601,7 @@
       "level": 0,
       "column": 24,
       "lane": 2,
-      "distance": 731.629
+      "distance": 727.582
     },
     {
       "date": "2026-02-27",
@@ -609,7 +609,7 @@
       "level": 0,
       "column": 25,
       "lane": 0,
-      "distance": 752.372
+      "distance": 748.156
     },
     {
       "date": "2026-02-28",
@@ -617,7 +617,7 @@
       "level": 0,
       "column": 25,
       "lane": 1,
-      "distance": 752.372
+      "distance": 748.156
     },
     {
       "date": "2026-03-01",
@@ -625,7 +625,7 @@
       "level": 0,
       "column": 25,
       "lane": 2,
-      "distance": 752.372
+      "distance": 748.156
     },
     {
       "date": "2026-03-02",
@@ -633,7 +633,7 @@
       "level": 1,
       "column": 26,
       "lane": 0,
-      "distance": 773.115
+      "distance": 768.73
     },
     {
       "date": "2026-03-03",
@@ -641,7 +641,7 @@
       "level": 0,
       "column": 26,
       "lane": 1,
-      "distance": 773.115
+      "distance": 768.73
     },
     {
       "date": "2026-03-04",
@@ -649,7 +649,7 @@
       "level": 1,
       "column": 26,
       "lane": 2,
-      "distance": 773.115
+      "distance": 768.73
     },
     {
       "date": "2026-03-05",
@@ -657,7 +657,7 @@
       "level": 0,
       "column": 27,
       "lane": 0,
-      "distance": 793.858
+      "distance": 789.305
     },
     {
       "date": "2026-03-06",
@@ -665,7 +665,7 @@
       "level": 1,
       "column": 27,
       "lane": 1,
-      "distance": 793.858
+      "distance": 789.305
     },
     {
       "date": "2026-03-07",
@@ -673,7 +673,7 @@
       "level": 1,
       "column": 27,
       "lane": 2,
-      "distance": 793.858
+      "distance": 789.305
     },
     {
       "date": "2026-03-08",
@@ -681,7 +681,7 @@
       "level": 4,
       "column": 28,
       "lane": 0,
-      "distance": 814.601
+      "distance": 809.879
     },
     {
       "date": "2026-03-09",
@@ -689,7 +689,7 @@
       "level": 0,
       "column": 28,
       "lane": 1,
-      "distance": 814.601
+      "distance": 809.879
     },
     {
       "date": "2026-03-10",
@@ -697,7 +697,7 @@
       "level": 0,
       "column": 28,
       "lane": 2,
-      "distance": 814.601
+      "distance": 809.879
     },
     {
       "date": "2026-03-11",
@@ -705,7 +705,7 @@
       "level": 0,
       "column": 29,
       "lane": 0,
-      "distance": 835.344
+      "distance": 830.453
     },
     {
       "date": "2026-03-12",
@@ -713,7 +713,7 @@
       "level": 0,
       "column": 29,
       "lane": 1,
-      "distance": 835.344
+      "distance": 830.453
     },
     {
       "date": "2026-03-13",
@@ -721,7 +721,7 @@
       "level": 0,
       "column": 29,
       "lane": 2,
-      "distance": 835.344
+      "distance": 830.453
     },
     {
       "date": "2026-03-14",
@@ -729,7 +729,7 @@
       "level": 0,
       "column": 30,
       "lane": 0,
-      "distance": 856.087
+      "distance": 851.027
     },
     {
       "date": "2026-03-15",
@@ -737,7 +737,7 @@
       "level": 0,
       "column": 30,
       "lane": 1,
-      "distance": 856.087
+      "distance": 851.027
     },
     {
       "date": "2026-03-16",
@@ -745,7 +745,7 @@
       "level": 0,
       "column": 30,
       "lane": 2,
-      "distance": 856.087
+      "distance": 851.027
     },
     {
       "date": "2026-03-17",
@@ -753,7 +753,7 @@
       "level": 0,
       "column": 31,
       "lane": 0,
-      "distance": 876.83
+      "distance": 871.602
     },
     {
       "date": "2026-03-18",
@@ -761,7 +761,7 @@
       "level": 0,
       "column": 31,
       "lane": 1,
-      "distance": 876.83
+      "distance": 871.602
     },
     {
       "date": "2026-03-19",
@@ -769,7 +769,7 @@
       "level": 0,
       "column": 31,
       "lane": 2,
-      "distance": 876.83
+      "distance": 871.602
     },
     {
       "date": "2026-03-20",
@@ -777,7 +777,7 @@
       "level": 0,
       "column": 32,
       "lane": 0,
-      "distance": 897.573
+      "distance": 892.176
     },
     {
       "date": "2026-03-21",
@@ -785,7 +785,7 @@
       "level": 0,
       "column": 32,
       "lane": 1,
-      "distance": 897.573
+      "distance": 892.176
     },
     {
       "date": "2026-03-22",
@@ -793,7 +793,7 @@
       "level": 1,
       "column": 32,
       "lane": 2,
-      "distance": 897.573
+      "distance": 892.176
     },
     {
       "date": "2026-03-23",
@@ -801,7 +801,7 @@
       "level": 0,
       "column": 33,
       "lane": 0,
-      "distance": 918.315
+      "distance": 912.75
     },
     {
       "date": "2026-03-24",
@@ -809,7 +809,7 @@
       "level": 0,
       "column": 33,
       "lane": 1,
-      "distance": 918.315
+      "distance": 912.75
     },
     {
       "date": "2026-03-25",
@@ -817,7 +817,7 @@
       "level": 0,
       "column": 33,
       "lane": 2,
-      "distance": 918.315
+      "distance": 912.75
     },
     {
       "date": "2026-03-26",
@@ -825,7 +825,7 @@
       "level": 0,
       "column": 34,
       "lane": 0,
-      "distance": 939.058
+      "distance": 933.324
     },
     {
       "date": "2026-03-27",
@@ -833,7 +833,7 @@
       "level": 0,
       "column": 34,
       "lane": 1,
-      "distance": 939.058
+      "distance": 933.324
     },
     {
       "date": "2026-03-28",
@@ -841,7 +841,7 @@
       "level": 0,
       "column": 34,
       "lane": 2,
-      "distance": 939.058
+      "distance": 933.324
     },
     {
       "date": "2026-03-29",
@@ -849,7 +849,7 @@
       "level": 0,
       "column": 35,
       "lane": 0,
-      "distance": 959.801
+      "distance": 953.899
     },
     {
       "date": "2026-03-30",
@@ -857,7 +857,7 @@
       "level": 0,
       "column": 35,
       "lane": 1,
-      "distance": 959.801
+      "distance": 953.899
     },
     {
       "date": "2026-03-31",
@@ -865,7 +865,7 @@
       "level": 0,
       "column": 35,
       "lane": 2,
-      "distance": 959.801
+      "distance": 953.899
     },
     {
       "date": "2026-04-01",
@@ -873,7 +873,7 @@
       "level": 0,
       "column": 36,
       "lane": 0,
-      "distance": 980.544
+      "distance": 974.473
     },
     {
       "date": "2026-04-02",
@@ -881,7 +881,7 @@
       "level": 0,
       "column": 36,
       "lane": 1,
-      "distance": 980.544
+      "distance": 974.473
     },
     {
       "date": "2026-04-03",
@@ -889,7 +889,7 @@
       "level": 0,
       "column": 36,
       "lane": 2,
-      "distance": 980.544
+      "distance": 974.473
     },
     {
       "date": "2026-04-04",
@@ -897,7 +897,7 @@
       "level": 0,
       "column": 37,
       "lane": 0,
-      "distance": 1001.287
+      "distance": 995.047
     },
     {
       "date": "2026-04-05",
@@ -905,7 +905,7 @@
       "level": 0,
       "column": 37,
       "lane": 1,
-      "distance": 1001.287
+      "distance": 995.047
     },
     {
       "date": "2026-04-06",
@@ -913,7 +913,7 @@
       "level": 0,
       "column": 37,
       "lane": 2,
-      "distance": 1001.287
+      "distance": 995.047
     },
     {
       "date": "2026-04-07",
@@ -921,7 +921,7 @@
       "level": 0,
       "column": 38,
       "lane": 0,
-      "distance": 1022.03
+      "distance": 1015.621
     },
     {
       "date": "2026-04-08",
@@ -929,7 +929,7 @@
       "level": 0,
       "column": 38,
       "lane": 1,
-      "distance": 1022.03
+      "distance": 1015.621
     },
     {
       "date": "2026-04-09",
@@ -937,7 +937,7 @@
       "level": 1,
       "column": 38,
       "lane": 2,
-      "distance": 1022.03
+      "distance": 1015.621
     },
     {
       "date": "2026-04-10",
@@ -945,7 +945,7 @@
       "level": 0,
       "column": 39,
       "lane": 0,
-      "distance": 1042.773
+      "distance": 1036.196
     },
     {
       "date": "2026-04-11",
@@ -953,7 +953,7 @@
       "level": 1,
       "column": 39,
       "lane": 1,
-      "distance": 1042.773
+      "distance": 1036.196
     },
     {
       "date": "2026-04-12",
@@ -961,7 +961,7 @@
       "level": 0,
       "column": 39,
       "lane": 2,
-      "distance": 1042.773
+      "distance": 1036.196
     },
     {
       "date": "2026-04-13",
@@ -969,7 +969,7 @@
       "level": 1,
       "column": 40,
       "lane": 0,
-      "distance": 1063.516
+      "distance": 1056.77
     },
     {
       "date": "2026-04-14",
@@ -977,7 +977,7 @@
       "level": 1,
       "column": 40,
       "lane": 1,
-      "distance": 1063.516
+      "distance": 1056.77
     },
     {
       "date": "2026-04-15",
@@ -985,7 +985,7 @@
       "level": 0,
       "column": 40,
       "lane": 2,
-      "distance": 1063.516
+      "distance": 1056.77
     },
     {
       "date": "2026-04-16",
@@ -993,7 +993,7 @@
       "level": 1,
       "column": 41,
       "lane": 0,
-      "distance": 1084.259
+      "distance": 1077.344
     },
     {
       "date": "2026-04-17",
@@ -1001,7 +1001,7 @@
       "level": 1,
       "column": 41,
       "lane": 1,
-      "distance": 1084.259
+      "distance": 1077.344
     },
     {
       "date": "2026-04-18",
@@ -1009,7 +1009,7 @@
       "level": 1,
       "column": 41,
       "lane": 2,
-      "distance": 1084.259
+      "distance": 1077.344
     },
     {
       "date": "2026-04-19",
@@ -1017,7 +1017,7 @@
       "level": 0,
       "column": 42,
       "lane": 0,
-      "distance": 1105.001
+      "distance": 1097.918
     },
     {
       "date": "2026-04-20",
@@ -1025,7 +1025,7 @@
       "level": 0,
       "column": 42,
       "lane": 1,
-      "distance": 1105.001
+      "distance": 1097.918
     },
     {
       "date": "2026-04-21",
@@ -1033,7 +1033,7 @@
       "level": 0,
       "column": 42,
       "lane": 2,
-      "distance": 1105.001
+      "distance": 1097.918
     },
     {
       "date": "2026-04-22",
@@ -1041,7 +1041,7 @@
       "level": 0,
       "column": 43,
       "lane": 0,
-      "distance": 1125.744
+      "distance": 1118.493
     },
     {
       "date": "2026-04-23",
@@ -1049,7 +1049,7 @@
       "level": 0,
       "column": 43,
       "lane": 1,
-      "distance": 1125.744
+      "distance": 1118.493
     },
     {
       "date": "2026-04-24",
@@ -1057,7 +1057,7 @@
       "level": 0,
       "column": 43,
       "lane": 2,
-      "distance": 1125.744
+      "distance": 1118.493
     },
     {
       "date": "2026-04-25",
@@ -1065,7 +1065,7 @@
       "level": 0,
       "column": 44,
       "lane": 0,
-      "distance": 1146.487
+      "distance": 1139.067
     },
     {
       "date": "2026-04-26",
@@ -1073,7 +1073,7 @@
       "level": 0,
       "column": 44,
       "lane": 1,
-      "distance": 1146.487
+      "distance": 1139.067
     },
     {
       "date": "2026-04-27",
@@ -1081,7 +1081,7 @@
       "level": 0,
       "column": 44,
       "lane": 2,
-      "distance": 1146.487
+      "distance": 1139.067
     },
     {
       "date": "2026-04-28",
@@ -1089,7 +1089,7 @@
       "level": 1,
       "column": 45,
       "lane": 0,
-      "distance": 1167.23
+      "distance": 1159.641
     },
     {
       "date": "2026-04-29",
@@ -1097,7 +1097,7 @@
       "level": 2,
       "column": 45,
       "lane": 1,
-      "distance": 1167.23
+      "distance": 1159.641
     },
     {
       "date": "2026-04-30",
@@ -1105,7 +1105,7 @@
       "level": 4,
       "column": 45,
       "lane": 2,
-      "distance": 1167.23
+      "distance": 1159.641
     },
     {
       "date": "2026-05-01",
@@ -1113,7 +1113,7 @@
       "level": 2,
       "column": 46,
       "lane": 0,
-      "distance": 1187.973
+      "distance": 1180.215
     },
     {
       "date": "2026-05-02",
@@ -1121,7 +1121,7 @@
       "level": 1,
       "column": 46,
       "lane": 1,
-      "distance": 1187.973
+      "distance": 1180.215
     },
     {
       "date": "2026-05-03",
@@ -1129,7 +1129,7 @@
       "level": 1,
       "column": 46,
       "lane": 2,
-      "distance": 1187.973
+      "distance": 1180.215
     },
     {
       "date": "2026-05-04",
@@ -1137,7 +1137,7 @@
       "level": 0,
       "column": 47,
       "lane": 0,
-      "distance": 1208.716
+      "distance": 1200.79
     },
     {
       "date": "2026-05-05",
@@ -1145,7 +1145,7 @@
       "level": 1,
       "column": 47,
       "lane": 1,
-      "distance": 1208.716
+      "distance": 1200.79
     },
     {
       "date": "2026-05-06",
@@ -1153,7 +1153,7 @@
       "level": 1,
       "column": 47,
       "lane": 2,
-      "distance": 1208.716
+      "distance": 1200.79
     },
     {
       "date": "2026-05-07",
@@ -1161,7 +1161,7 @@
       "level": 1,
       "column": 48,
       "lane": 0,
-      "distance": 1229.459
+      "distance": 1221.364
     },
     {
       "date": "2026-05-08",
@@ -1169,7 +1169,7 @@
       "level": 0,
       "column": 48,
       "lane": 1,
-      "distance": 1229.459
+      "distance": 1221.364
     },
     {
       "date": "2026-05-09",
@@ -1177,7 +1177,7 @@
       "level": 1,
       "column": 48,
       "lane": 2,
-      "distance": 1229.459
+      "distance": 1221.364
     },
     {
       "date": "2026-05-10",
@@ -1185,7 +1185,7 @@
       "level": 2,
       "column": 49,
       "lane": 0,
-      "distance": 1250.202
+      "distance": 1241.938
     },
     {
       "date": "2026-05-11",
@@ -1193,7 +1193,7 @@
       "level": 1,
       "column": 49,
       "lane": 1,
-      "distance": 1250.202
+      "distance": 1241.938
     },
     {
       "date": "2026-05-12",
@@ -1201,7 +1201,7 @@
       "level": 2,
       "column": 49,
       "lane": 2,
-      "distance": 1250.202
+      "distance": 1241.938
     },
     {
       "date": "2026-05-13",
@@ -1209,7 +1209,7 @@
       "level": 1,
       "column": 50,
       "lane": 0,
-      "distance": 1270.945
+      "distance": 1262.512
     },
     {
       "date": "2026-05-14",
@@ -1217,7 +1217,7 @@
       "level": 0,
       "column": 50,
       "lane": 1,
-      "distance": 1270.945
+      "distance": 1262.512
     },
     {
       "date": "2026-05-15",
@@ -1225,7 +1225,7 @@
       "level": 0,
       "column": 50,
       "lane": 2,
-      "distance": 1270.945
+      "distance": 1262.512
     },
     {
       "date": "2026-05-16",
@@ -1233,7 +1233,7 @@
       "level": 1,
       "column": 51,
       "lane": 0,
-      "distance": 1291.687
+      "distance": 1283.087
     },
     {
       "date": "2026-05-17",
@@ -1241,7 +1241,7 @@
       "level": 1,
       "column": 51,
       "lane": 1,
-      "distance": 1291.687
+      "distance": 1283.087
     },
     {
       "date": "2026-05-18",
@@ -1249,7 +1249,7 @@
       "level": 1,
       "column": 51,
       "lane": 2,
-      "distance": 1291.687
+      "distance": 1283.087
     },
     {
       "date": "2026-05-19",
@@ -1257,7 +1257,7 @@
       "level": 2,
       "column": 52,
       "lane": 0,
-      "distance": 1312.43
+      "distance": 1303.661
     },
     {
       "date": "2026-05-20",
@@ -1265,7 +1265,7 @@
       "level": 1,
       "column": 52,
       "lane": 1,
-      "distance": 1312.43
+      "distance": 1303.661
     },
     {
       "date": "2026-05-21",
@@ -1273,7 +1273,7 @@
       "level": 1,
       "column": 52,
       "lane": 2,
-      "distance": 1312.43
+      "distance": 1303.661
     },
     {
       "date": "2026-05-22",
@@ -1281,7 +1281,7 @@
       "level": 1,
       "column": 53,
       "lane": 0,
-      "distance": 1333.173
+      "distance": 1324.235
     },
     {
       "date": "2026-05-23",
@@ -1289,7 +1289,7 @@
       "level": 1,
       "column": 53,
       "lane": 1,
-      "distance": 1333.173
+      "distance": 1324.235
     },
     {
       "date": "2026-05-24",
@@ -1297,7 +1297,7 @@
       "level": 0,
       "column": 53,
       "lane": 2,
-      "distance": 1333.173
+      "distance": 1324.235
     },
     {
       "date": "2026-05-25",
@@ -1305,7 +1305,7 @@
       "level": 1,
       "column": 54,
       "lane": 0,
-      "distance": 1353.916
+      "distance": 1344.809
     },
     {
       "date": "2026-05-26",
@@ -1313,7 +1313,7 @@
       "level": 2,
       "column": 54,
       "lane": 1,
-      "distance": 1353.916
+      "distance": 1344.809
     },
     {
       "date": "2026-05-27",
@@ -1321,7 +1321,7 @@
       "level": 1,
       "column": 54,
       "lane": 2,
-      "distance": 1353.916
+      "distance": 1344.809
     },
     {
       "date": "2026-05-28",
@@ -1329,7 +1329,7 @@
       "level": 0,
       "column": 55,
       "lane": 0,
-      "distance": 1374.659
+      "distance": 1365.384
     },
     {
       "date": "2026-05-29",
@@ -1337,7 +1337,7 @@
       "level": 1,
       "column": 55,
       "lane": 1,
-      "distance": 1374.659
+      "distance": 1365.384
     },
     {
       "date": "2026-05-30",
@@ -1345,7 +1345,7 @@
       "level": 0,
       "column": 55,
       "lane": 2,
-      "distance": 1374.659
+      "distance": 1365.384
     },
     {
       "date": "2026-05-31",
@@ -1353,7 +1353,7 @@
       "level": 1,
       "column": 56,
       "lane": 0,
-      "distance": 1395.402
+      "distance": 1385.958
     },
     {
       "date": "2026-06-01",
@@ -1361,7 +1361,7 @@
       "level": 1,
       "column": 56,
       "lane": 1,
-      "distance": 1395.402
+      "distance": 1385.958
     },
     {
       "date": "2026-06-02",
@@ -1369,7 +1369,7 @@
       "level": 2,
       "column": 56,
       "lane": 2,
-      "distance": 1395.402
+      "distance": 1385.958
     },
     {
       "date": "2026-06-03",
@@ -1377,7 +1377,7 @@
       "level": 1,
       "column": 57,
       "lane": 0,
-      "distance": 1416.145
+      "distance": 1406.532
     },
     {
       "date": "2026-06-04",
@@ -1385,7 +1385,7 @@
       "level": 0,
       "column": 57,
       "lane": 1,
-      "distance": 1416.145
+      "distance": 1406.532
     },
     {
       "date": "2026-06-05",
@@ -1393,7 +1393,7 @@
       "level": 0,
       "column": 57,
       "lane": 2,
-      "distance": 1416.145
+      "distance": 1406.532
     },
     {
       "date": "2026-06-06",
@@ -1401,7 +1401,7 @@
       "level": 0,
       "column": 58,
       "lane": 0,
-      "distance": 1436.888
+      "distance": 1427.106
     },
     {
       "date": "2026-06-07",
@@ -1409,7 +1409,7 @@
       "level": 0,
       "column": 58,
       "lane": 1,
-      "distance": 1436.888
+      "distance": 1427.106
     },
     {
       "date": "2026-06-08",
@@ -1417,7 +1417,7 @@
       "level": 0,
       "column": 58,
       "lane": 2,
-      "distance": 1436.888
+      "distance": 1427.106
     },
     {
       "date": "2026-06-09",
@@ -1425,7 +1425,7 @@
       "level": 2,
       "column": 59,
       "lane": 0,
-      "distance": 1457.631
+      "distance": 1447.681
     },
     {
       "date": "2026-06-10",
@@ -1433,7 +1433,7 @@
       "level": 1,
       "column": 59,
       "lane": 1,
-      "distance": 1457.631
+      "distance": 1447.681
     },
     {
       "date": "2026-06-11",
@@ -1441,7 +1441,7 @@
       "level": 0,
       "column": 59,
       "lane": 2,
-      "distance": 1457.631
+      "distance": 1447.681
     },
     {
       "date": "2026-06-12",
@@ -1449,7 +1449,7 @@
       "level": 0,
       "column": 60,
       "lane": 0,
-      "distance": 1478.373
+      "distance": 1468.255
     },
     {
       "date": "2026-06-13",
@@ -1457,7 +1457,7 @@
       "level": 0,
       "column": 60,
       "lane": 1,
-      "distance": 1478.373
+      "distance": 1468.255
     },
     {
       "date": "2026-06-14",
@@ -1465,7 +1465,7 @@
       "level": 0,
       "column": 60,
       "lane": 2,
-      "distance": 1478.373
+      "distance": 1468.255
     },
     {
       "date": "2026-06-15",
@@ -1473,7 +1473,7 @@
       "level": 0,
       "column": 61,
       "lane": 0,
-      "distance": 1499.116
+      "distance": 1488.829
     },
     {
       "date": "2026-06-16",
@@ -1481,7 +1481,7 @@
       "level": 0,
       "column": 61,
       "lane": 1,
-      "distance": 1499.116
+      "distance": 1488.829
     },
     {
       "date": "2026-06-17",
@@ -1489,7 +1489,7 @@
       "level": 0,
       "column": 61,
       "lane": 2,
-      "distance": 1499.116
+      "distance": 1488.829
     },
     {
       "date": "2026-06-18",
@@ -1497,7 +1497,7 @@
       "level": 0,
       "column": 62,
       "lane": 0,
-      "distance": 1519.859
+      "distance": 1509.403
     },
     {
       "date": "2026-06-19",
@@ -1505,7 +1505,7 @@
       "level": 0,
       "column": 62,
       "lane": 1,
-      "distance": 1519.859
+      "distance": 1509.403
     },
     {
       "date": "2026-06-20",
@@ -1513,7 +1513,7 @@
       "level": 2,
       "column": 62,
       "lane": 2,
-      "distance": 1519.859
+      "distance": 1509.403
     },
     {
       "date": "2026-06-21",
@@ -1521,7 +1521,7 @@
       "level": 2,
       "column": 63,
       "lane": 0,
-      "distance": 1540.602
+      "distance": 1529.978
     },
     {
       "date": "2026-06-22",
@@ -1529,7 +1529,7 @@
       "level": 0,
       "column": 63,
       "lane": 1,
-      "distance": 1540.602
+      "distance": 1529.978
     },
     {
       "date": "2026-06-23",
@@ -1537,7 +1537,7 @@
       "level": 0,
       "column": 63,
       "lane": 2,
-      "distance": 1540.602
+      "distance": 1529.978
     },
     {
       "date": "2026-06-24",
@@ -1545,7 +1545,7 @@
       "level": 0,
       "column": 64,
       "lane": 0,
-      "distance": 1561.345
+      "distance": 1550.552
     },
     {
       "date": "2026-06-25",
@@ -1553,7 +1553,7 @@
       "level": 0,
       "column": 64,
       "lane": 1,
-      "distance": 1561.345
+      "distance": 1550.552
     },
     {
       "date": "2026-06-26",
@@ -1561,7 +1561,7 @@
       "level": 0,
       "column": 64,
       "lane": 2,
-      "distance": 1561.345
+      "distance": 1550.552
     },
     {
       "date": "2026-06-27",
@@ -1569,7 +1569,7 @@
       "level": 0,
       "column": 65,
       "lane": 0,
-      "distance": 1582.088
+      "distance": 1571.126
     },
     {
       "date": "2026-06-28",
@@ -1577,7 +1577,7 @@
       "level": 0,
       "column": 65,
       "lane": 1,
-      "distance": 1582.088
+      "distance": 1571.126
     },
     {
       "date": "2026-06-29",
@@ -1585,7 +1585,7 @@
       "level": 0,
       "column": 65,
       "lane": 2,
-      "distance": 1582.088
+      "distance": 1571.126
     },
     {
       "date": "2026-06-30",
@@ -1593,7 +1593,7 @@
       "level": 0,
       "column": 66,
       "lane": 0,
-      "distance": 1602.831
+      "distance": 1591.7
     },
     {
       "date": "2026-07-01",
@@ -1601,7 +1601,7 @@
       "level": 0,
       "column": 66,
       "lane": 1,
-      "distance": 1602.831
+      "distance": 1591.7
     },
     {
       "date": "2026-07-02",
@@ -1609,7 +1609,7 @@
       "level": 0,
       "column": 66,
       "lane": 2,
-      "distance": 1602.831
+      "distance": 1591.7
     },
     {
       "date": "2026-07-03",
@@ -1617,7 +1617,7 @@
       "level": 0,
       "column": 67,
       "lane": 0,
-      "distance": 1623.574
+      "distance": 1612.275
     },
     {
       "date": "2026-07-04",
@@ -1625,7 +1625,7 @@
       "level": 0,
       "column": 67,
       "lane": 1,
-      "distance": 1623.574
+      "distance": 1612.275
     },
     {
       "date": "2026-07-05",
@@ -1633,7 +1633,7 @@
       "level": 0,
       "column": 67,
       "lane": 2,
-      "distance": 1623.574
+      "distance": 1612.275
     },
     {
       "date": "2026-07-06",
@@ -1641,7 +1641,7 @@
       "level": 0,
       "column": 68,
       "lane": 0,
-      "distance": 1644.317
+      "distance": 1632.849
     },
     {
       "date": "2026-07-07",
@@ -1649,7 +1649,7 @@
       "level": 0,
       "column": 68,
       "lane": 1,
-      "distance": 1644.317
+      "distance": 1632.849
     },
     {
       "date": "2026-07-08",
@@ -1657,7 +1657,7 @@
       "level": 0,
       "column": 68,
       "lane": 2,
-      "distance": 1644.317
+      "distance": 1632.849
     },
     {
       "date": "2026-07-09",
@@ -1665,7 +1665,7 @@
       "level": 0,
       "column": 69,
       "lane": 0,
-      "distance": 1665.059
+      "distance": 1653.423
     },
     {
       "date": "2026-07-10",
@@ -1673,7 +1673,7 @@
       "level": 0,
       "column": 69,
       "lane": 1,
-      "distance": 1665.059
+      "distance": 1653.423
     },
     {
       "date": "2026-07-11",
@@ -1681,7 +1681,7 @@
       "level": 0,
       "column": 69,
       "lane": 2,
-      "distance": 1665.059
+      "distance": 1653.423
     },
     {
       "date": "2026-07-12",
@@ -1689,7 +1689,7 @@
       "level": 0,
       "column": 70,
       "lane": 0,
-      "distance": 1685.802
+      "distance": 1673.997
     },
     {
       "date": "2026-07-13",
@@ -1697,7 +1697,7 @@
       "level": 0,
       "column": 70,
       "lane": 1,
-      "distance": 1685.802
+      "distance": 1673.997
     },
     {
       "date": "2026-07-14",
@@ -1705,7 +1705,7 @@
       "level": 0,
       "column": 70,
       "lane": 2,
-      "distance": 1685.802
+      "distance": 1673.997
     },
     {
       "date": "2026-07-15",
@@ -1713,7 +1713,7 @@
       "level": 0,
       "column": 71,
       "lane": 0,
-      "distance": 1706.545
+      "distance": 1694.572
     },
     {
       "date": "2026-07-16",
@@ -1721,7 +1721,7 @@
       "level": 0,
       "column": 71,
       "lane": 1,
-      "distance": 1706.545
+      "distance": 1694.572
     },
     {
       "date": "2026-07-17",
@@ -1729,7 +1729,7 @@
       "level": 0,
       "column": 71,
       "lane": 2,
-      "distance": 1706.545
+      "distance": 1694.572
     },
     {
       "date": "2026-07-18",
@@ -1737,7 +1737,7 @@
       "level": 0,
       "column": 72,
       "lane": 0,
-      "distance": 1727.288
+      "distance": 1715.146
     },
     {
       "date": "2026-07-19",
@@ -1745,7 +1745,7 @@
       "level": 1,
       "column": 72,
       "lane": 1,
-      "distance": 1727.288
+      "distance": 1715.146
     },
     {
       "date": "2026-07-20",
@@ -1753,7 +1753,7 @@
       "level": 2,
       "column": 72,
       "lane": 2,
-      "distance": 1727.288
+      "distance": 1715.146
     },
     {
       "date": "2026-07-21",
@@ -1761,7 +1761,7 @@
       "level": 1,
       "column": 73,
       "lane": 0,
-      "distance": 1748.031
+      "distance": 1735.72
     },
     {
       "date": "2026-07-22",
@@ -1769,7 +1769,7 @@
       "level": 0,
       "column": 73,
       "lane": 1,
-      "distance": 1748.031
+      "distance": 1735.72
     },
     {
       "date": "2026-07-23",
@@ -1777,7 +1777,7 @@
       "level": 0,
       "column": 73,
       "lane": 2,
-      "distance": 1748.031
+      "distance": 1735.72
     },
     {
       "date": "2026-07-24",
@@ -1785,7 +1785,7 @@
       "level": 0,
       "column": 74,
       "lane": 0,
-      "distance": 1768.774
+      "distance": 1756.294
     },
     {
       "date": "2026-07-25",
@@ -1793,7 +1793,7 @@
       "level": 0,
       "column": 74,
       "lane": 1,
-      "distance": 1768.774
+      "distance": 1756.294
     },
     {
       "date": "2026-07-26",
@@ -1801,7 +1801,7 @@
       "level": 0,
       "column": 74,
       "lane": 2,
-      "distance": 1768.774
+      "distance": 1756.294
     },
     {
       "date": "2026-07-27",
@@ -1809,7 +1809,7 @@
       "level": 0,
       "column": 75,
       "lane": 0,
-      "distance": 1789.517
+      "distance": 1776.869
     },
     {
       "date": "2026-07-28",
@@ -1817,7 +1817,7 @@
       "level": 1,
       "column": 75,
       "lane": 1,
-      "distance": 1789.517
+      "distance": 1776.869
     },
     {
       "date": "2026-07-29",
@@ -1825,7 +1825,7 @@
       "level": 0,
       "column": 75,
       "lane": 2,
-      "distance": 1789.517
+      "distance": 1776.869
     },
     {
       "date": "2026-07-30",
@@ -1833,7 +1833,7 @@
       "level": 0,
       "column": 76,
       "lane": 0,
-      "distance": 1810.26
+      "distance": 1797.443
     },
     {
       "date": "2026-07-31",
@@ -1841,7 +1841,7 @@
       "level": 0,
       "column": 76,
       "lane": 1,
-      "distance": 1810.26
+      "distance": 1797.443
     },
     {
       "date": "2026-08-01",
@@ -1849,7 +1849,7 @@
       "level": 0,
       "column": 76,
       "lane": 2,
-      "distance": 1810.26
+      "distance": 1797.443
     },
     {
       "date": "2026-08-02",
@@ -1857,7 +1857,7 @@
       "level": 0,
       "column": 77,
       "lane": 0,
-      "distance": 1831.003
+      "distance": 1818.017
     },
     {
       "date": "2026-08-03",
@@ -1865,7 +1865,7 @@
       "level": 0,
       "column": 77,
       "lane": 1,
-      "distance": 1831.003
+      "distance": 1818.017
     },
     {
       "date": "2026-08-04",
@@ -1873,7 +1873,7 @@
       "level": 0,
       "column": 77,
       "lane": 2,
-      "distance": 1831.003
+      "distance": 1818.017
     },
     {
       "date": "2026-08-05",
@@ -1881,7 +1881,7 @@
       "level": 0,
       "column": 78,
       "lane": 0,
-      "distance": 1851.745
+      "distance": 1838.591
     },
     {
       "date": "2026-08-06",
@@ -1889,7 +1889,7 @@
       "level": 0,
       "column": 78,
       "lane": 1,
-      "distance": 1851.745
+      "distance": 1838.591
     },
     {
       "date": "2026-08-07",
@@ -1897,7 +1897,7 @@
       "level": 0,
       "column": 78,
       "lane": 2,
-      "distance": 1851.745
+      "distance": 1838.591
     },
     {
       "date": "2026-08-08",
@@ -1905,7 +1905,7 @@
       "level": 0,
       "column": 79,
       "lane": 0,
-      "distance": 1872.488
+      "distance": 1859.166
     },
     {
       "date": "2026-08-09",
@@ -1913,7 +1913,7 @@
       "level": 0,
       "column": 79,
       "lane": 1,
-      "distance": 1872.488
+      "distance": 1859.166
     },
     {
       "date": "2026-08-10",
@@ -1921,7 +1921,7 @@
       "level": 0,
       "column": 79,
       "lane": 2,
-      "distance": 1872.488
+      "distance": 1859.166
     },
     {
       "date": "2026-08-11",
@@ -1929,7 +1929,7 @@
       "level": 0,
       "column": 80,
       "lane": 0,
-      "distance": 1893.231
+      "distance": 1879.74
     },
     {
       "date": "2026-08-12",
@@ -1937,7 +1937,7 @@
       "level": 0,
       "column": 80,
       "lane": 1,
-      "distance": 1893.231
+      "distance": 1879.74
     },
     {
       "date": "2026-08-13",
@@ -1945,7 +1945,7 @@
       "level": 0,
       "column": 80,
       "lane": 2,
-      "distance": 1893.231
+      "distance": 1879.74
     },
     {
       "date": "2026-08-14",
@@ -1953,7 +1953,7 @@
       "level": 0,
       "column": 81,
       "lane": 0,
-      "distance": 1913.974
+      "distance": 1900.314
     },
     {
       "date": "2026-08-15",
@@ -1961,7 +1961,7 @@
       "level": 0,
       "column": 81,
       "lane": 1,
-      "distance": 1913.974
+      "distance": 1900.314
     },
     {
       "date": "2026-08-16",
@@ -1969,7 +1969,7 @@
       "level": 0,
       "column": 81,
       "lane": 2,
-      "distance": 1913.974
+      "distance": 1900.314
     },
     {
       "date": "2026-08-17",
@@ -1977,7 +1977,7 @@
       "level": 0,
       "column": 82,
       "lane": 0,
-      "distance": 1934.717
+      "distance": 1920.888
     },
     {
       "date": "2026-08-18",
@@ -1985,7 +1985,7 @@
       "level": 0,
       "column": 82,
       "lane": 1,
-      "distance": 1934.717
+      "distance": 1920.888
     },
     {
       "date": "2026-08-19",
@@ -1993,7 +1993,7 @@
       "level": 0,
       "column": 82,
       "lane": 2,
-      "distance": 1934.717
+      "distance": 1920.888
     },
     {
       "date": "2026-08-20",
@@ -2001,7 +2001,7 @@
       "level": 0,
       "column": 83,
       "lane": 0,
-      "distance": 1955.46
+      "distance": 1941.463
     },
     {
       "date": "2026-08-21",
@@ -2009,7 +2009,7 @@
       "level": 0,
       "column": 83,
       "lane": 1,
-      "distance": 1955.46
+      "distance": 1941.463
     },
     {
       "date": "2026-08-22",
@@ -2017,7 +2017,7 @@
       "level": 0,
       "column": 83,
       "lane": 2,
-      "distance": 1955.46
+      "distance": 1941.463
     },
     {
       "date": "2026-08-23",
@@ -2025,7 +2025,7 @@
       "level": 0,
       "column": 84,
       "lane": 0,
-      "distance": 1976.203
+      "distance": 1962.037
     },
     {
       "date": "2026-08-24",
@@ -2033,7 +2033,7 @@
       "level": 0,
       "column": 84,
       "lane": 1,
-      "distance": 1976.203
+      "distance": 1962.037
     },
     {
       "date": "2026-08-25",
@@ -2041,7 +2041,7 @@
       "level": 0,
       "column": 84,
       "lane": 2,
-      "distance": 1976.203
+      "distance": 1962.037
     },
     {
       "date": "2026-08-26",
@@ -2049,7 +2049,7 @@
       "level": 0,
       "column": 85,
       "lane": 0,
-      "distance": 1996.946
+      "distance": 1982.611
     },
     {
       "date": "2026-08-27",
@@ -2057,7 +2057,7 @@
       "level": 0,
       "column": 85,
       "lane": 1,
-      "distance": 1996.946
+      "distance": 1982.611
     },
     {
       "date": "2026-08-28",
@@ -2065,7 +2065,7 @@
       "level": 0,
       "column": 85,
       "lane": 2,
-      "distance": 1996.946
+      "distance": 1982.611
     },
     {
       "date": "2026-08-29",
@@ -2073,7 +2073,7 @@
       "level": 0,
       "column": 86,
       "lane": 0,
-      "distance": 2017.689
+      "distance": 2003.185
     },
     {
       "date": "2026-08-30",
@@ -2081,7 +2081,7 @@
       "level": 0,
       "column": 86,
       "lane": 1,
-      "distance": 2017.689
+      "distance": 2003.185
     },
     {
       "date": "2026-08-31",
@@ -2089,7 +2089,7 @@
       "level": 0,
       "column": 86,
       "lane": 2,
-      "distance": 2017.689
+      "distance": 2003.185
     },
     {
       "date": "2026-09-01",
@@ -2097,7 +2097,7 @@
       "level": 0,
       "column": 87,
       "lane": 0,
-      "distance": 2038.431
+      "distance": 2023.76
     },
     {
       "date": "2026-09-02",
@@ -2105,7 +2105,7 @@
       "level": 0,
       "column": 87,
       "lane": 1,
-      "distance": 2038.431
+      "distance": 2023.76
     },
     {
       "date": "2026-09-03",
@@ -2113,7 +2113,7 @@
       "level": 0,
       "column": 87,
       "lane": 2,
-      "distance": 2038.431
+      "distance": 2023.76
     },
     {
       "date": "2026-09-04",
@@ -2121,7 +2121,7 @@
       "level": 0,
       "column": 88,
       "lane": 0,
-      "distance": 2059.174
+      "distance": 2044.334
     },
     {
       "date": "2026-09-05",
@@ -2129,7 +2129,7 @@
       "level": 0,
       "column": 88,
       "lane": 1,
-      "distance": 2059.174
+      "distance": 2044.334
     },
     {
       "date": "2026-09-06",
@@ -2137,7 +2137,7 @@
       "level": 0,
       "column": 88,
       "lane": 2,
-      "distance": 2059.174
+      "distance": 2044.334
     },
     {
       "date": "2026-09-07",
@@ -2145,7 +2145,7 @@
       "level": 0,
       "column": 89,
       "lane": 0,
-      "distance": 2079.917
+      "distance": 2064.908
     },
     {
       "date": "2026-09-08",
@@ -2153,7 +2153,7 @@
       "level": 1,
       "column": 89,
       "lane": 1,
-      "distance": 2079.917
+      "distance": 2064.908
     },
     {
       "date": "2026-09-09",
@@ -2161,7 +2161,7 @@
       "level": 2,
       "column": 89,
       "lane": 2,
-      "distance": 2079.917
+      "distance": 2064.908
     },
     {
       "date": "2026-09-10",
@@ -2169,7 +2169,7 @@
       "level": 1,
       "column": 90,
       "lane": 0,
-      "distance": 2100.66
+      "distance": 2085.482
     },
     {
       "date": "2026-09-11",
@@ -2177,7 +2177,7 @@
       "level": 2,
       "column": 90,
       "lane": 1,
-      "distance": 2100.66
+      "distance": 2085.482
     },
     {
       "date": "2026-09-12",
@@ -2185,7 +2185,7 @@
       "level": 1,
       "column": 90,
       "lane": 2,
-      "distance": 2100.66
+      "distance": 2085.482
     },
     {
       "date": "2026-09-13",
@@ -2193,7 +2193,7 @@
       "level": 1,
       "column": 91,
       "lane": 0,
-      "distance": 2121.403
+      "distance": 2106.057
     },
     {
       "date": "2026-09-14",
@@ -2201,7 +2201,7 @@
       "level": 1,
       "column": 91,
       "lane": 1,
-      "distance": 2121.403
+      "distance": 2106.057
     },
     {
       "date": "2026-09-15",
@@ -2209,7 +2209,7 @@
       "level": 1,
       "column": 91,
       "lane": 2,
-      "distance": 2121.403
+      "distance": 2106.057
     },
     {
       "date": "2026-09-16",
@@ -2217,7 +2217,7 @@
       "level": 0,
       "column": 92,
       "lane": 0,
-      "distance": 2142.146
+      "distance": 2126.631
     },
     {
       "date": "2026-09-17",
@@ -2225,7 +2225,7 @@
       "level": 1,
       "column": 92,
       "lane": 1,
-      "distance": 2142.146
+      "distance": 2126.631
     },
     {
       "date": "2026-09-18",
@@ -2233,7 +2233,7 @@
       "level": 1,
       "column": 92,
       "lane": 2,
-      "distance": 2142.146
+      "distance": 2126.631
     },
     {
       "date": "2026-09-19",
@@ -2241,7 +2241,7 @@
       "level": 1,
       "column": 93,
       "lane": 0,
-      "distance": 2162.889
+      "distance": 2147.205
     },
     {
       "date": "2026-09-20",
@@ -2249,7 +2249,7 @@
       "level": 1,
       "column": 93,
       "lane": 1,
-      "distance": 2162.889
+      "distance": 2147.205
     },
     {
       "date": "2026-09-21",
@@ -2257,7 +2257,7 @@
       "level": 1,
       "column": 93,
       "lane": 2,
-      "distance": 2162.889
+      "distance": 2147.205
     },
     {
       "date": "2026-09-22",
@@ -2265,7 +2265,7 @@
       "level": 0,
       "column": 94,
       "lane": 0,
-      "distance": 2183.632
+      "distance": 2167.779
     },
     {
       "date": "2026-09-23",
@@ -2273,7 +2273,7 @@
       "level": 2,
       "column": 94,
       "lane": 1,
-      "distance": 2183.632
+      "distance": 2167.779
     },
     {
       "date": "2026-09-24",
@@ -2281,7 +2281,7 @@
       "level": 1,
       "column": 94,
       "lane": 2,
-      "distance": 2183.632
+      "distance": 2167.779
     },
     {
       "date": "2026-09-25",
@@ -2289,7 +2289,7 @@
       "level": 0,
       "column": 95,
       "lane": 0,
-      "distance": 2204.375
+      "distance": 2188.354
     },
     {
       "date": "2026-09-26",
@@ -2297,7 +2297,7 @@
       "level": 1,
       "column": 95,
       "lane": 1,
-      "distance": 2204.375
+      "distance": 2188.354
     },
     {
       "date": "2026-09-27",
@@ -2305,7 +2305,7 @@
       "level": 0,
       "column": 95,
       "lane": 2,
-      "distance": 2204.375
+      "distance": 2188.354
     },
     {
       "date": "2026-09-28",
@@ -2313,7 +2313,7 @@
       "level": 0,
       "column": 96,
       "lane": 0,
-      "distance": 2225.118
+      "distance": 2208.928
     },
     {
       "date": "2026-09-29",
@@ -2321,7 +2321,7 @@
       "level": 0,
       "column": 96,
       "lane": 1,
-      "distance": 2225.118
+      "distance": 2208.928
     },
     {
       "date": "2026-09-30",
@@ -2329,7 +2329,7 @@
       "level": 1,
       "column": 96,
       "lane": 2,
-      "distance": 2225.118
+      "distance": 2208.928
     },
     {
       "date": "2026-10-01",
@@ -2337,7 +2337,7 @@
       "level": 0,
       "column": 97,
       "lane": 0,
-      "distance": 2245.86
+      "distance": 2229.502
     },
     {
       "date": "2026-10-02",
@@ -2345,7 +2345,7 @@
       "level": 1,
       "column": 97,
       "lane": 1,
-      "distance": 2245.86
+      "distance": 2229.502
     },
     {
       "date": "2026-10-03",
@@ -2353,7 +2353,7 @@
       "level": 1,
       "column": 97,
       "lane": 2,
-      "distance": 2245.86
+      "distance": 2229.502
     },
     {
       "date": "2026-10-04",
@@ -2361,7 +2361,7 @@
       "level": 1,
       "column": 98,
       "lane": 0,
-      "distance": 2266.603
+      "distance": 2250.076
     },
     {
       "date": "2026-10-05",
@@ -2369,7 +2369,7 @@
       "level": 1,
       "column": 98,
       "lane": 1,
-      "distance": 2266.603
+      "distance": 2250.076
     },
     {
       "date": "2026-10-06",
@@ -2377,7 +2377,7 @@
       "level": 0,
       "column": 98,
       "lane": 2,
-      "distance": 2266.603
+      "distance": 2250.076
     },
     {
       "date": "2026-10-07",
@@ -2385,7 +2385,7 @@
       "level": 1,
       "column": 99,
       "lane": 0,
-      "distance": 2287.346
+      "distance": 2270.651
     },
     {
       "date": "2026-10-08",
@@ -2393,7 +2393,7 @@
       "level": 0,
       "column": 99,
       "lane": 1,
-      "distance": 2287.346
+      "distance": 2270.651
     },
     {
       "date": "2026-10-09",
@@ -2401,7 +2401,7 @@
       "level": 0,
       "column": 99,
       "lane": 2,
-      "distance": 2287.346
+      "distance": 2270.651
     },
     {
       "date": "2026-10-10",
@@ -2409,7 +2409,7 @@
       "level": 1,
       "column": 100,
       "lane": 0,
-      "distance": 2308.089
+      "distance": 2291.225
     },
     {
       "date": "2026-10-11",
@@ -2417,7 +2417,7 @@
       "level": 1,
       "column": 100,
       "lane": 1,
-      "distance": 2308.089
+      "distance": 2291.225
     },
     {
       "date": "2026-10-12",
@@ -2425,7 +2425,7 @@
       "level": 0,
       "column": 100,
       "lane": 2,
-      "distance": 2308.089
+      "distance": 2291.225
     },
     {
       "date": "2026-10-13",
@@ -2433,7 +2433,7 @@
       "level": 0,
       "column": 101,
       "lane": 0,
-      "distance": 2328.832
+      "distance": 2311.799
     },
     {
       "date": "2026-10-14",
@@ -2441,7 +2441,7 @@
       "level": 0,
       "column": 101,
       "lane": 1,
-      "distance": 2328.832
+      "distance": 2311.799
     },
     {
       "date": "2026-10-15",
@@ -2449,7 +2449,7 @@
       "level": 0,
       "column": 101,
       "lane": 2,
-      "distance": 2328.832
+      "distance": 2311.799
     },
     {
       "date": "2026-10-16",
@@ -2457,7 +2457,7 @@
       "level": 0,
       "column": 102,
       "lane": 0,
-      "distance": 2349.575
+      "distance": 2332.373
     },
     {
       "date": "2026-10-17",
@@ -2465,7 +2465,7 @@
       "level": 0,
       "column": 102,
       "lane": 1,
-      "distance": 2349.575
+      "distance": 2332.373
     },
     {
       "date": "2026-10-18",
@@ -2473,7 +2473,7 @@
       "level": 0,
       "column": 102,
       "lane": 2,
-      "distance": 2349.575
+      "distance": 2332.373
     },
     {
       "date": "2026-10-19",
@@ -2481,7 +2481,7 @@
       "level": 0,
       "column": 103,
       "lane": 0,
-      "distance": 2370.318
+      "distance": 2352.948
     },
     {
       "date": "2026-10-20",
@@ -2489,7 +2489,7 @@
       "level": 1,
       "column": 103,
       "lane": 1,
-      "distance": 2370.318
+      "distance": 2352.948
     },
     {
       "date": "2026-10-21",
@@ -2497,7 +2497,7 @@
       "level": 2,
       "column": 103,
       "lane": 2,
-      "distance": 2370.318
+      "distance": 2352.948
     },
     {
       "date": "2026-10-22",
@@ -2505,7 +2505,7 @@
       "level": 1,
       "column": 104,
       "lane": 0,
-      "distance": 2391.061
+      "distance": 2373.522
     },
     {
       "date": "2026-10-23",
@@ -2513,7 +2513,7 @@
       "level": 1,
       "column": 104,
       "lane": 1,
-      "distance": 2391.061
+      "distance": 2373.522
     },
     {
       "date": "2026-10-24",
@@ -2521,7 +2521,7 @@
       "level": 0,
       "column": 104,
       "lane": 2,
-      "distance": 2391.061
+      "distance": 2373.522
     },
     {
       "date": "2026-10-25",
@@ -2529,7 +2529,7 @@
       "level": 0,
       "column": 105,
       "lane": 0,
-      "distance": 2411.804
+      "distance": 2394.096
     },
     {
       "date": "2026-10-26",
@@ -2537,7 +2537,7 @@
       "level": 0,
       "column": 105,
       "lane": 1,
-      "distance": 2411.804
+      "distance": 2394.096
     },
     {
       "date": "2026-10-27",
@@ -2545,7 +2545,7 @@
       "level": 1,
       "column": 105,
       "lane": 2,
-      "distance": 2411.804
+      "distance": 2394.096
     },
     {
       "date": "2026-10-28",
@@ -2553,7 +2553,7 @@
       "level": 2,
       "column": 106,
       "lane": 0,
-      "distance": 2432.546
+      "distance": 2414.67
     },
     {
       "date": "2026-10-29",
@@ -2561,7 +2561,7 @@
       "level": 1,
       "column": 106,
       "lane": 1,
-      "distance": 2432.546
+      "distance": 2414.67
     },
     {
       "date": "2026-10-30",
@@ -2569,7 +2569,7 @@
       "level": 4,
       "column": 106,
       "lane": 2,
-      "distance": 2432.546
+      "distance": 2414.67
     },
     {
       "date": "2026-10-31",
@@ -2577,7 +2577,7 @@
       "level": 0,
       "column": 107,
       "lane": 0,
-      "distance": 2453.289
+      "distance": 2435.245
     },
     {
       "date": "2026-11-01",
@@ -2585,7 +2585,7 @@
       "level": 0,
       "column": 107,
       "lane": 1,
-      "distance": 2453.289
+      "distance": 2435.245
     },
     {
       "date": "2026-11-02",
@@ -2593,7 +2593,7 @@
       "level": 0,
       "column": 107,
       "lane": 2,
-      "distance": 2453.289
+      "distance": 2435.245
     },
     {
       "date": "2026-11-03",
@@ -2601,7 +2601,7 @@
       "level": 1,
       "column": 108,
       "lane": 0,
-      "distance": 2474.032
+      "distance": 2455.819
     },
     {
       "date": "2026-11-04",
@@ -2609,7 +2609,7 @@
       "level": 1,
       "column": 108,
       "lane": 1,
-      "distance": 2474.032
+      "distance": 2455.819
     },
     {
       "date": "2026-11-05",
@@ -2617,7 +2617,7 @@
       "level": 2,
       "column": 108,
       "lane": 2,
-      "distance": 2474.032
+      "distance": 2455.819
     },
     {
       "date": "2026-11-06",
@@ -2625,7 +2625,7 @@
       "level": 3,
       "column": 109,
       "lane": 0,
-      "distance": 2494.775
+      "distance": 2476.393
     },
     {
       "date": "2026-11-07",
@@ -2633,7 +2633,7 @@
       "level": 3,
       "column": 109,
       "lane": 1,
-      "distance": 2494.775
+      "distance": 2476.393
     },
     {
       "date": "2026-11-08",
@@ -2641,7 +2641,7 @@
       "level": 1,
       "column": 109,
       "lane": 2,
-      "distance": 2494.775
+      "distance": 2476.393
     },
     {
       "date": "2026-11-09",
@@ -2649,7 +2649,7 @@
       "level": 2,
       "column": 110,
       "lane": 0,
-      "distance": 2515.518
+      "distance": 2496.967
     },
     {
       "date": "2026-11-10",
@@ -2657,7 +2657,7 @@
       "level": 1,
       "column": 110,
       "lane": 1,
-      "distance": 2515.518
+      "distance": 2496.967
     },
     {
       "date": "2026-11-11",
@@ -2665,7 +2665,7 @@
       "level": 3,
       "column": 110,
       "lane": 2,
-      "distance": 2515.518
+      "distance": 2496.967
     },
     {
       "date": "2026-11-12",
@@ -2673,7 +2673,7 @@
       "level": 1,
       "column": 111,
       "lane": 0,
-      "distance": 2536.261
+      "distance": 2517.542
     },
     {
       "date": "2026-11-13",
@@ -2681,7 +2681,7 @@
       "level": 1,
       "column": 111,
       "lane": 1,
-      "distance": 2536.261
+      "distance": 2517.542
     },
     {
       "date": "2026-11-14",
@@ -2689,7 +2689,7 @@
       "level": 1,
       "column": 111,
       "lane": 2,
-      "distance": 2536.261
+      "distance": 2517.542
     },
     {
       "date": "2026-11-15",
@@ -2697,7 +2697,7 @@
       "level": 1,
       "column": 112,
       "lane": 0,
-      "distance": 18.371
+      "distance": 2538.116
     },
     {
       "date": "2026-11-16",
@@ -2705,7 +2705,7 @@
       "level": 1,
       "column": 112,
       "lane": 1,
-      "distance": 18.371
+      "distance": 2538.116
     },
     {
       "date": "2026-11-17",
@@ -2713,7 +2713,7 @@
       "level": 0,
       "column": 112,
       "lane": 2,
-      "distance": 18.371
+      "distance": 2538.116
     },
     {
       "date": "2026-11-18",
@@ -2721,7 +2721,7 @@
       "level": 1,
       "column": 113,
       "lane": 0,
-      "distance": 39.114
+      "distance": 20.058
     },
     {
       "date": "2026-11-19",
@@ -2729,7 +2729,7 @@
       "level": 1,
       "column": 113,
       "lane": 1,
-      "distance": 39.114
+      "distance": 20.058
     },
     {
       "date": "2026-11-20",
@@ -2737,7 +2737,7 @@
       "level": 1,
       "column": 113,
       "lane": 2,
-      "distance": 39.114
+      "distance": 20.058
     },
     {
       "date": "2026-11-21",
@@ -2745,7 +2745,7 @@
       "level": 1,
       "column": 114,
       "lane": 0,
-      "distance": 59.857
+      "distance": 40.632
     },
     {
       "date": "2026-11-22",
@@ -2753,7 +2753,7 @@
       "level": 2,
       "column": 114,
       "lane": 1,
-      "distance": 59.857
+      "distance": 40.632
     },
     {
       "date": "2026-11-23",
@@ -2761,7 +2761,7 @@
       "level": 2,
       "column": 114,
       "lane": 2,
-      "distance": 59.857
+      "distance": 40.632
     },
     {
       "date": "2026-11-24",
@@ -2769,7 +2769,7 @@
       "level": 1,
       "column": 115,
       "lane": 0,
-      "distance": 80.6
+      "distance": 61.206
     },
     {
       "date": "2026-11-25",
@@ -2777,7 +2777,7 @@
       "level": 0,
       "column": 115,
       "lane": 1,
-      "distance": 80.6
+      "distance": 61.206
     },
     {
       "date": "2026-11-26",
@@ -2785,7 +2785,7 @@
       "level": 1,
       "column": 115,
       "lane": 2,
-      "distance": 80.6
+      "distance": 61.206
     },
     {
       "date": "2026-11-27",
@@ -2793,7 +2793,7 @@
       "level": 0,
       "column": 116,
       "lane": 0,
-      "distance": 101.343
+      "distance": 81.78
     },
     {
       "date": "2026-11-28",
@@ -2801,7 +2801,7 @@
       "level": 2,
       "column": 116,
       "lane": 1,
-      "distance": 101.343
+      "distance": 81.78
     },
     {
       "date": "2026-11-29",
@@ -2809,7 +2809,7 @@
       "level": 4,
       "column": 116,
       "lane": 2,
-      "distance": 101.343
+      "distance": 81.78
     },
     {
       "date": "2026-11-30",
@@ -2817,7 +2817,7 @@
       "level": 2,
       "column": 117,
       "lane": 0,
-      "distance": 122.086
+      "distance": 102.355
     },
     {
       "date": "2026-12-01",
@@ -2825,7 +2825,7 @@
       "level": 1,
       "column": 117,
       "lane": 1,
-      "distance": 122.086
+      "distance": 102.355
     },
     {
       "date": "2026-12-02",
@@ -2833,7 +2833,7 @@
       "level": 3,
       "column": 117,
       "lane": 2,
-      "distance": 122.086
+      "distance": 102.355
     },
     {
       "date": "2026-12-03",
@@ -2841,7 +2841,7 @@
       "level": 4,
       "column": 118,
       "lane": 0,
-      "distance": 142.828
+      "distance": 122.929
     },
     {
       "date": "2026-12-04",
@@ -2849,7 +2849,7 @@
       "level": 1,
       "column": 118,
       "lane": 1,
-      "distance": 142.828
+      "distance": 122.929
     },
     {
       "date": "2026-12-05",
@@ -2857,7 +2857,7 @@
       "level": 3,
       "column": 118,
       "lane": 2,
-      "distance": 142.828
+      "distance": 122.929
     },
     {
       "date": "2026-12-06",
@@ -2865,7 +2865,7 @@
       "level": 1,
       "column": 119,
       "lane": 0,
-      "distance": 163.571
+      "distance": 143.503
     },
     {
       "date": "2026-12-07",
@@ -2873,7 +2873,7 @@
       "level": 3,
       "column": 119,
       "lane": 1,
-      "distance": 163.571
+      "distance": 143.503
     },
     {
       "date": "2026-12-08",
@@ -2881,7 +2881,7 @@
       "level": 1,
       "column": 119,
       "lane": 2,
-      "distance": 163.571
+      "distance": 143.503
     },
     {
       "date": "2026-12-09",
@@ -2889,7 +2889,7 @@
       "level": 0,
       "column": 120,
       "lane": 0,
-      "distance": 184.314
+      "distance": 164.077
     },
     {
       "date": "2026-12-10",
@@ -2897,7 +2897,7 @@
       "level": 1,
       "column": 120,
       "lane": 1,
-      "distance": 184.314
+      "distance": 164.077
     },
     {
       "date": "2026-12-11",
@@ -2905,7 +2905,7 @@
       "level": 1,
       "column": 120,
       "lane": 2,
-      "distance": 184.314
+      "distance": 164.077
     },
     {
       "date": "2026-12-12",
@@ -2913,7 +2913,7 @@
       "level": 3,
       "column": 121,
       "lane": 0,
-      "distance": 205.057
+      "distance": 184.652
     },
     {
       "date": "2026-12-13",
@@ -2921,15 +2921,23 @@
       "level": 2,
       "column": 121,
       "lane": 1,
-      "distance": 205.057
+      "distance": 184.652
     },
     {
       "date": "2026-12-14",
-      "count": 0,
-      "level": 0,
+      "count": 26,
+      "level": 2,
       "column": 121,
       "lane": 2,
-      "distance": 205.057
+      "distance": 184.652
+    },
+    {
+      "date": "2026-12-15",
+      "count": 3,
+      "level": 1,
+      "column": 122,
+      "lane": 0,
+      "distance": 205.226
     }
   ]
 }
